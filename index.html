@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboards</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1115;
+      --panel: #161a22;
+      --border: #262c38;
+      --text: #e8ecf1;
+      --muted: #98a2b3;
+      --accent: #6aa9ff;
+      --chip: #202633;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7f9;
+        --panel: #ffffff;
+        --border: #e2e6ee;
+        --text: #151922;
+        --muted: #5d6675;
+        --accent: #1d63dc;
+        --chip: #eef2f7;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 4px 0 0;
+    }
+    input[type="search"] {
+      width: 260px;
+      max-width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .meta {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+    .tag {
+      background: var(--chip);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .empty {
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Dashboards</h1>
+        <p class="sub" id="count">Loading…</p>
+      </div>
+      <input type="search" id="search" placeholder="Filter by title, description, or tag…" />
+    </header>
+    <section class="grid" id="list"></section>
+  </main>
+  <script>
+    let items = [];
+    const listEl = document.getElementById("list");
+    const countEl = document.getElementById("count");
+    const searchEl = document.getElementById("search");
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = items.filter((d) => {
+        if (!q) return true;
+        const hay = [d.title, d.description, d.date, ...(d.tags || [])].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      countEl.textContent = `${filtered.length} dashboard${filtered.length === 1 ? "" : "s"}`;
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        const p = document.createElement("p");
+        p.className = "empty";
+        p.textContent = "No matching dashboards.";
+        listEl.appendChild(p);
+        return;
+      }
+      for (const d of filtered) {
+        const a = document.createElement("a");
+        a.className = "card";
+        a.href = d.path;
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = d.title || d.path;
+        a.appendChild(title);
+
+        if (d.description) {
+          const desc = document.createElement("p");
+          desc.className = "card-desc";
+          desc.textContent = d.description;
+          a.appendChild(desc);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        if (d.date) {
+          const dt = document.createElement("span");
+          dt.textContent = d.date;
+          meta.appendChild(dt);
+        }
+        for (const t of d.tags || []) {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = t;
+          meta.appendChild(span);
+        }
+        a.appendChild(meta);
+        listEl.appendChild(a);
+      }
+    }
+
+    fetch("dashboards.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        items = Array.isArray(data) ? data : [];
+        items.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        render();
+      })
+      .catch(() => {
+        countEl.textContent = "Could not load dashboards.json";
+      });
+
+    searchEl.addEventListener("input", render);
+  </script>
+</body>
+</html>

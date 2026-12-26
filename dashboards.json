@@ -1,0 +1,9 @@
+[
+  {
+    "title": "Welcome — Test Dashboard",
+    "path": "d/hello.html",
+    "date": "2026-12-26",
+    "description": "Confirms GitHub Pages is live and ready for cluster-generated dashboards.",
+    "tags": ["setup", "test"]
+  }
+]
