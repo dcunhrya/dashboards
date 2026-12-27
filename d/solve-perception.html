@@ -137,7 +137,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-27 02:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-27 04:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
@@ -153,11 +153,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><code>opendev</code> (<code>nm-*</code>, 3 unseen sets): direct open naming stays <strong>+1.0–1.4%</strong> (<code>base</code> +0.6%; E0 +1.4–1.8%). Leak-free E5 (<code>base→nm-closed</code>) <strong>+1.20%</strong> (K=8) / <strong>+0.02%</strong> (K=16) vs <code>base→base</code> <strong>+0.95%</strong> / <strong>+1.11%</strong> (<code>rec@16 = 11.0%</code>, 0% on Elsafty).</li>
 <li class="sub">BMT (<code>n=4,902</code>, source-disjoint <code>n=4,238</code>): E0 gain <code>base</code> <strong>+0.42%</strong> → <code>all-big-s17</code> <strong>+1.04%</strong> (disjoint <strong>+1.04%</strong>); E5 <code>rec@8 = 22.4%</code>, gain <code>+0.20% → +0.91%</code>.</li>
 <li class="sub">MMBU (<code>n=2,888</code>, source-disjoint <code>n=2,195</code>): E0 gain <code>base</code> <strong>+1.82%</strong> → <code>all-big-s17</code> <strong>+3.21%</strong> (disjoint <strong>+0.64% → +1.67%</strong>); E5 <code>rec@8 = 18.9%</code>, gain <code>+1.88% → +2.51%</code>.</li>
-<li><strong>Active Waves (22/50 GPUs running + 56 dependent evals queued):</strong></li>
-<li class="sub"><strong>Wave 2A (KL-to-base retention, 8 GPUs):</strong> step <code>2450–2500</code> (loss <code>0.27–0.33</code>, <code>kl 0.012–0.021</code>; holdout <code>dev</code> results ~03:20 UTC).</li>
-<li class="sub"><strong>Wave 2C (Evidence-cell spatial grounding, 4 GPUs):</strong> <code>58,280</code> local 32-px masks (48.1% of pool v2); step <code>2000–2100/4000</code> (<code>ce 0.28–0.32</code>, <code>ev 0.30–0.34</code>, <code>kl 0.024–0.032</code>; <code>dev</code> results ~03:35 UTC).</li>
-<li class="sub"><strong>Wave 2B (Pool v3 MC + E3 open-vocab naming, 10 GPUs):</strong> <code>28,969</code> MC items (<code>14,559</code> unique answers) + <code>56,968</code> E3 open-vocab items (<strong><code>34,095</code> unique answers</strong>, 75× lexical expansion, 26 BMT PMCIDs &amp; 122 eval dHashes removed); step <code>600–650</code>.</li>
-<li class="sub"><strong>BRSET released:</strong> <code>14,280</code> eligible images / <code>8,070</code> patients (0 dupes); official CheXpert validation set located for untouched external chest evaluation.</li>
+<li><strong>NEW — Holdout Dev Records &amp; Untouched CheXpert-Valid (04:23 UTC):</strong></li>
+<li class="sub"><strong>6-dataset holdout <code>dev.json</code> (<code>r64+l36</code>, vision frozen):</strong> <code>ret-kl0.2-h</code> / <code>ret-kl0.5-h</code> hit <strong>70.6% / 70.6%</strong> dev (<strong>73.4%</strong> OOD), and <strong><code>v3mc-h</code></strong> (+35% <code>distilled_27b</code> medical MC + <code>kl=0.2</code>) hits a new all-time record <strong>72.3% / 69.8% (mean 71.1%)</strong>!</li>
+<li class="sub"><strong>Evidence-cell spatial grounding (<code>ev-cl-h</code> / <code>ev-vis-h</code>):</strong> <strong>68.6% / 68.3%</strong> dev (<strong>73.3% / 73.0%</strong> OOD) — rescues vision unfreezing vs plain <code>h-vis4e-6</code> (64.7%), but trails pure KL retention (70.6%) by 2 pts.</li>
+<li class="sub"><strong>Untouched external CheXpert-valid (234 expert-labeled CXRs, 5-pathology AUC):</strong> <code>base</code> VLM <strong>0.626</strong> (bal 54.6%) vs frozen probe <strong>0.774</strong> (-14.8 pt readout gap); <code>all-big-s17</code> <strong>0.675</strong> (+4.9 AUC, bal <strong>60.2%</strong>); <code>lodo-xray-s17</code> (no X-ray pool) <strong>0.661</strong> (+3.4); <code>vis-full-mix-60k</code> probe <strong>0.853</strong> (+7.9 pts).</li>
+<li><strong>Active Waves (22/50 GPUs running + 24 dependent evals):</strong> <code>all-big-kl<em></code> (MRI/CT/US forgetting check), <code>v3mc-h</code>, and <code>e3-open40</code> evals running now; <code>e3-open40v3</code> / <code>e3-pure80</code> / <code>all-big-kl</em>-s17</code> finishing within minutes; <code>v3mc-all</code> at step 4000/6000.</li>
 </ul>
 <hr>
 <h2 id="2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, <code>rank64+last36</code>)</h2>
@@ -435,12 +435,36 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td style="text-align:left">Grey control: 39.6%</td>
 </tr>
 <tr>
+<td style="text-align:left"><strong>Holdout <code>v3mc-h</code> (+35% 27b MC, <code>kl=0.2</code>, s17/s41)</strong></td>
+<td style="text-align:left">Pool v2+v3 minus 6 dev</td>
+<td class="num" style="text-align:right"><strong>72.3% / 69.8% (71.1%)</strong></td>
+<td class="num" style="text-align:right"><em>running</em></td>
+<td class="num" style="text-align:right">—</td>
+<td style="text-align:left"><strong>New all-time holdout dev record</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Holdout <code>ret-kl0.2-h</code> / <code>ret-kl0.5-h</code> (<code>r64+l36</code>, s17/s41)</strong></td>
+<td style="text-align:left">Pool v2 minus 6 dev</td>
+<td class="num" style="text-align:right"><strong>70.6% / 70.6%</strong></td>
+<td class="num" style="text-align:right"><strong>73.4% / 73.4%</strong></td>
+<td class="num" style="text-align:right">72.3%</td>
+<td style="text-align:left">First runs over 70% dev</td>
+</tr>
+<tr>
+<td style="text-align:left">Holdout <code>ev-cl-h</code> / <code>ev-vis-h</code> (evidence aux <code>w=0.5</code>)</td>
+<td style="text-align:left">Pool v2 minus 6 dev</td>
+<td class="num" style="text-align:right">68.6% / 68.3%</td>
+<td class="num" style="text-align:right">73.3% / 73.0%</td>
+<td class="num" style="text-align:right">72.5% / 72.0%</td>
+<td style="text-align:left">Rescues vision unfreeze vs 64.7%, trails pure KL</td>
+</tr>
+<tr>
 <td style="text-align:left">Holdout <code>h-big</code> (<code>r64+l36</code>, s17/s41)</td>
 <td style="text-align:left">Pool v1 minus 6 dev</td>
 <td class="num" style="text-align:right">68.2% / 68.5%</td>
 <td class="num" style="text-align:right">72.7% / 72.8%</td>
 <td class="num" style="text-align:right">72.8% / 72.0%</td>
-<td style="text-align:left">Best holdout OOD</td>
+<td style="text-align:left">Best pool-v1 holdout OOD</td>
 </tr>
 <tr>
 <td style="text-align:left">Holdout <code>h-rank64</code> / <code>h-last36</code></td>
@@ -845,6 +869,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <th style="text-align:left">Done</th>
 <th style="text-align:left">Next</th>
 </tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>12-27 04:23</strong></td>
+<td style="text-align:left"><strong>New holdout dev records!</strong> <code>ret-kl0.2/0.5-h</code> <strong>70.6%</strong> dev (<strong>73.4%</strong> OOD); <strong><code>v3mc-h</code> 71.1% (<code>s17</code>: 72.3%)</strong> dev! Evidence-cell <code>ev-cl/vis-h</code> <strong>68.6%/68.3%</strong> dev (rescues vision unfreezing vs 64.7%, trails pure KL ret). Untouched CheXpert-valid: <code>base</code> 0.626 AUC (probe 0.774) → <code>all-big</code> <strong>0.675</strong> (bal 60.2%), <code>vis-full-mix-60k</code> probe <strong>0.853</strong>. <code>all-big-kl*</code> &amp; <code>e3-open40</code> evals running now.</td>
+<td style="text-align:left">Read <code>all-big-kl<em></code> (MRI/CT/US forgetting) and <code>e3-</em></code> (<code>opendev</code>) verdicts in ~5–15 min; design &amp; launch Wave 3.</td>
+</tr>
 <tr>
 <td style="text-align:left"><strong>12-27 02:23</strong></td>
 <td style="text-align:left">Built Pool v3 MC (<code>29k</code> items / <code>14.6k</code> unique answers), E3 open-vocab (<code>57k</code> items / <code>34.1k</code> unique answers), <code>58.3k</code> evidence masks, and BRSET release (<code>14.3k</code> imgs). LODO grey controls confirmed pure visual transfer on <code>TIGER</code> (+12.8), <code>NuInsSeg</code> (+6.6), <code>CHASE_DB1</code> (+9.8) and corrected <code>PolypDB</code> endo-free lift to prior calibration. E0/E5 source-disjoint baselines done on BMT &amp; MMBU. All 22 jobs in Waves 2A/2B/2C healthy.</td>
