@@ -1,6 +1,15 @@
 [
   {
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
+    "path": "d/solve-perception.html",
+    "date": "2026-12-27",
+    "description": "Paired spatial-vision + CL hits 74.0% holdout dev & 0.743 CheXpert AUC; w3-last18 cures MRI forgetting",
+    "tags": [
+      "biomed"
+    ]
+  },
+  {
+    "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception-molmo3-8b-realignment.html",
     "date": "2026-12-27",
     "description": "Paired spatial-vision + CL hits 74.0% holdout dev & 0.743 CheXpert AUC; w3-last18 cures MRI forgetting",
@@ -15,16 +24,6 @@
     "description": "Live 2B/4B/9B post-training, External OOD, Qwen3.8-27B distillation & benchmarks",
     "tags": [
       "vlm"
-    ]
-  },
-  {
-    "title": "Solve Perception",
-    "path": "d/solve-perception.html",
-    "date": "2026-12-27",
-    "description": "Molmo3-8B biomedical VLM realignment: 0.715 zero-shot spatial vision distillation, 0.738 CheXpert-valid, 46.4% BMT, 75.4% OOD",
-    "tags": [
-      "biomedical-vlm",
-      "realignment"
     ]
   },
   {
