@@ -1,5 +1,14 @@
 [
   {
+    "title": "Clippy v2 Training & Benchmark Dashboard",
+    "path": "d/clippy-v2.html",
+    "date": "2026-12-27",
+    "description": "Live 2B/4B/9B post-training, External OOD, Qwen3.8-27B distillation & benchmarks",
+    "tags": [
+      "vlm"
+    ]
+  },
+  {
     "title": "Solve Perception",
     "path": "d/solve-perception.html",
     "date": "2026-12-27",
@@ -7,16 +16,6 @@
     "tags": [
       "biomedical-vlm",
       "realignment"
-    ]
-  },
-  {
-    "title": "Clippy v2 (2B / 4B / 9B) Live Dashboard",
-    "path": "d/clippy-v2.html",
-    "date": "2026-12-27",
-    "description": "Live B300 post-training, distillation, and external OOD benchmark tracker for Clippy v2",
-    "tags": [
-      "clippy-v2",
-      "vlm"
     ]
   },
   {
