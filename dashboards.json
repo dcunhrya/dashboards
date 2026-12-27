@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-27",
-    "description": "Wave 8 smashes BMT record to 48.9% (not_seen 48.8%!) + Wave 7 MMBU 45.4% (44.7% 2-seed) + 75.0% OOD",
+    "description": "Wave 8 sets 3 all-time records: 49.2% BMT (47.6% 2-seed), 44.8% 2-seed MMBU (MRI 45.2%), 75.4% 2-seed OOD",
     "tags": [
       "biomed"
     ]
