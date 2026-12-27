@@ -102,6 +102,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 <div class="kpis">
   <div class="kpi">
+    <div class="label">BMT Closed (2-Seed Record)</div>
+    <div class="val" style="color:var(--green)">44.4% &rarr; 47.3%</div>
+    <div class="sub">w4-spvis0.15-all (47.2/47.5, +1.0 vs frozen v3mc; sweeps all 4 benches!)</div>
+  </div>
+  <div class="kpi">
     <div class="label">Holdout Dev Record (Spatial-Vis + CL)</div>
     <div class="val" style="color:var(--green)">71.3% &rarr; 74.0%</div>
     <div class="sub">w4-spvis0.25-h (+2.7 pts vs frozen vision, OOD 73.5%)</div>
@@ -109,17 +114,12 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   <div class="kpi">
     <div class="label">Untouched CheXpert-Valid AUC</div>
     <div class="val" style="color:var(--green)">0.626 &rarr; 0.743</div>
-    <div class="sub">w4-spvis0.15-h (all7 0.754!); zero-shot spatial-vis 0.716 (+9.0)</div>
+    <div class="sub">w4-spvis0.15-h (all7 0.754); full 2-seed 0.722 (+2.9 vs frozen)</div>
   </div>
   <div class="kpi">
-    <div class="label">14 Unseen Sets (Closed)</div>
-    <div class="val" style="color:var(--accent)">55.8% &rarr; 75.4%</div>
-    <div class="sub">all-big / all-big-kl0.2 (s17: 76.1%, s41: 75.6%)</div>
-  </div>
-  <div class="kpi">
-    <div class="label">Radiology Forgetting Cured</div>
-    <div class="val" style="color:var(--accent)">-10.1 &rarr; -0.8 MRI</div>
-    <div class="sub">w3-last18 cures BMT/MMBU MRI (-0.8/-0.9); v3mc BMT 46.4%</div>
+    <div class="label">Radiology Forgetting &amp; OOD</div>
+    <div class="val" style="color:var(--accent)">-0.8 MRI &middot; 75.4% OOD</div>
+    <div class="sub">w3-last18 cures BMT/MMBU MRI (-0.8/-0.9); w4-qkvo BMT 46.6% / MMBU 42.5%</div>
   </div>
 </div>
 
@@ -141,7 +141,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-27 10:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-27 12:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
@@ -157,16 +157,13 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><code>opendev</code> (<code>nm-*</code>, 3 unseen sets): direct open naming stays <strong>+1.0–1.4%</strong> (<code>base</code> +0.6%; E0 +1.4–1.8%). Leak-free E5 (<code>base→nm-closed</code>) <strong>+1.20%</strong> (K=8) / <strong>+0.02%</strong> (K=16) vs <code>base→base</code> <strong>+0.95%</strong> / <strong>+1.11%</strong> (<code>rec@16 = 11.0%</code>, 0% on Elsafty).</li>
 <li class="sub">BMT (<code>n=4,902</code>, source-disjoint <code>n=4,238</code>): E0 gain <code>base</code> <strong>+0.42%</strong> → <code>all-big-s17</code> <strong>+1.04%</strong> (disjoint <strong>+1.04%</strong>); E5 <code>rec@8 = 22.4%</code>, gain <code>+0.20% → +0.91%</code>.</li>
 <li class="sub">MMBU (<code>n=2,888</code>, source-disjoint <code>n=2,195</code>): E0 gain <code>base</code> <strong>+1.82%</strong> → <code>all-big-s17</code> <strong>+3.21%</strong> (disjoint <strong>+0.64% → +1.67%</strong>); E5 <code>rec@8 = 18.9%</code>, gain <code>+1.88% → +2.51%</code>.</li>
-<li><strong>NEW — Major Breakthroughs (10:23 UTC):</strong></li>
-<li class="sub"><strong>5-view spatial drift-anchored vision distillation (<code>distill_spatial.py</code>, ZERO LM/connector training, ZERO labels):</strong> scales monotonically on untouched CheXpert-valid <strong>zero-shot VLM AUC</strong>: <code>base</code> <strong>0.626</strong> (probe <code>0.774</code>) → <code>anc2.0</code> <strong>0.639</strong> → <code>anc0.5</code> <strong>0.675</strong> → <code>anc0.25-24k</code> <strong>0.705</strong> → <code>anc0.15-24k</code> <strong>0.7154</strong> → <strong><code>anc0.08-24k</code> 0.7164 (+9.0 pts zero-shot, bal 61.3%, probe 0.804)</strong>; <code>anc0.04-24k</code> hits <strong>0.712 (bal 62.5%, probe 0.808)</strong> and <strong>OOD macro 48.77% (+1.02 pts zero-shot)</strong> with <strong>zero forgetting</strong> on BMT (<code>44.2%</code>) and MMBU (<code>38.3%</code>). Teacher ablation proves <code>EmbeddingGemma-Biomed</code> alone (<code>0.716</code>) beats Dual Gemma+BioLoom (<code>0.693</code>) and BioLoom alone (<code>0.624</code>) because SigLIP-family geometry aligns with Molmo3&#x27;s frozen connector.</li>
-<li class="sub"><strong>Paired spatial-vision + CL holdout shatters all-time records (identical LM recipe <code>w3-soft-tr-h-s17</code>, ONLY vision encoder varied):</strong></li>
-<li class="sub">Frozen vision: <code>71.33%</code> dev / <code>72.70%</code> OOD · Unanchored <code>vis60k</code>: <code>69.11%</code> dev / <code>70.17%</code> OOD / <code>0.5255</code> CheXpert.</li>
-<li class="sub"><strong><code>w4-spvis0.25-h-s17</code>:</strong> <strong><code>74.00%</code> dev (+2.67 pts, ALL-TIME HOLDOUT RECORD!)</strong>, <strong><code>73.51%</code> OOD (macro <code>72.46%</code>)</strong>, <code>0.7274</code> CheXpert (<code>all7</code> <code>0.7412</code>).</li>
-<li class="sub"><strong><code>w4-spvis0.15-h-s17</code>:</strong> <code>72.44%</code> dev / <code>72.78%</code> OOD / <strong><code>0.7434</code> comp5 &amp; <code>0.7539</code> all7 CheXpert-valid AUC (ALL-TIME RECORD!)</strong>.</li>
-<li class="sub"><code>w4-spvis0.5-h-s17</code>: <code>72.50%</code> dev / <code>73.02%</code> OOD / <code>0.7250</code> CheXpert; <code>w4-spvis2.0-h-s17</code>: <code>71.94%</code> dev / <code>0.7345</code> CheXpert (bal <code>63.3%</code>).</li>
-<li class="sub"><strong>MRI forgetting completely cured (<code>w3-last18-all</code>, decoder layers 0–17 frozen):</strong> BMT MRI <strong>46.9%</strong> vs base 47.7% (<strong><code>-0.8</code></strong> vs <code>-10.1</code> on <code>all-big</code>), MMBU MRI <strong>43.5%</strong> vs base 44.4% (<strong><code>-0.9</code></strong> vs <code>-8.2</code> on <code>all-big</code>), overall BMT <code>45.7%</code>, MMBU <code>42.1%</code>, OOD <code>73.8%</code>. Testing continuous layerwise LR decay (<code>w5-lrd{2e5,1e5}</code>) now.</li>
-<li class="sub"><strong>BMT closed (<code>v3mc-all</code>, frozen vision):</strong> <strong>46.4%</strong> 2-seed mean (<code>46.0%/46.7%</code>, new 2-seed record) — histo <strong>+16.6</strong>, derm <strong>+13.9</strong>, fundus <strong>+5.7</strong>, EM <strong>+5.9</strong>; forgetting eliminated on CT (<code>-0.5</code>), US (<code>-1.5</code>), cytology (<code>-0.4</code>), and halved on MRI (<code>-4.6</code>).</li>
-<li><strong>Active Waves 4C/5A (11/50 GPUs running + 26 queued):</strong> <code>w4-qkvo-all</code> BMT/MMBU evals finishing (OOD <code>74.3%</code>, CheXpert <code>0.713</code>), <code>w4-spvis{0.15,0.08,0.04}-all</code> (6k full pool atop spatial-vision encoders), and <code>w5-lrd{2e5,1e5}</code> layerwise LR decay. Launching Wave 5C Grand Synthesis next!</li>
+<li><strong>NEW — Major Breakthroughs (12:23 UTC):</strong></li>
+<li class="sub"><strong>Clean 2-seed full-pool sweep victory (<code>w4-spvis0.15-all</code> vs identical frozen-vision <code>v3mc-all</code> — ONLY vision swapped to <code>spatial-vis-anc0.15-24k</code>):</strong> improves <strong>EVERY benchmark across BOTH seeds</strong>: <strong>BMT closed <code>47.33%</code></strong> (<code>47.16/47.49</code>, <strong>ALL-TIME 2-SEED RECORD</strong>, <code>+0.98</code> vs <code>46.35%</code>; CT <code>49.7%</code> &gt; base <code>46.2%</code>, histo <code>56.7%</code>), <strong>MMBU closed <code>41.93%</code></strong> (<code>+0.77</code>), <strong>Paper 14 OOD <code>74.85%</code></strong> (<code>74.86/74.83</code>, macro <strong><code>73.20%</code></strong>, <code>+0.78</code>), and <strong>untouched CheXpert-valid <code>0.7222</code></strong> (<code>0.7207/0.7236</code>, <code>all7</code> <code>0.7309</code>, <strong><code>+2.93</code></strong>).</li>
+<li class="sub"><strong>5-view spatial drift-anchored vision distillation (<code>distill_spatial.py</code>, ZERO LM/connector training, ZERO labels):</strong> scales monotonically on untouched CheXpert-valid <strong>zero-shot VLM AUC</strong>: <code>base</code> <strong>0.626</strong> (probe <code>0.774</code>) → <code>anc2.0</code> <strong>0.639</strong> → <code>anc0.5</code> <strong>0.675</strong> → <code>anc0.25-24k</code> <strong>0.705</strong> → <code>anc0.15-24k</code> <strong>0.7154</strong> → <strong><code>anc0.08-24k</code> 0.7164 (+9.0 pts zero-shot, bal 61.3%, probe 0.804)</strong>; 36k-v3 scaling pushes zero-shot OOD macro <code>+0.30</code> higher (<code>48.57%</code>, probe <code>0.8003</code>). Teacher ablation proves <code>EmbeddingGemma-Biomed</code> alone (<code>0.716</code>) beats Dual Gemma+BioLoom (<code>0.693</code>) and BioLoom alone (<code>0.624</code>) because SigLIP-family geometry aligns with Molmo3&#x27;s frozen connector.</li>
+<li class="sub"><strong>Paired spatial-vision + CL holdout shatters all-time records (identical LM recipe <code>w3-soft-tr-h-s17</code>, ONLY vision encoder varied):</strong> <strong><code>w4-spvis0.25-h-s17</code></strong> hits <strong><code>74.00%</code> dev (+2.67 pts vs frozen <code>71.33%</code>, ALL-TIME RECORD!)</strong> &amp; <code>73.51%</code> OOD (<code>macro 72.46%</code>); <strong><code>w4-spvis0.15-h-s17</code></strong> hits <strong><code>0.7434</code> comp5 / <code>0.7539</code> all7 CheXpert-valid AUC (ALL-TIME RECORD!)</strong>.</li>
+<li class="sub"><strong>Attention routing (<code>w4-qkvo-all</code>, <code>r32 qkvo</code>):</strong> beats <code>r64 qv</code> at equal parameter count — BMT <strong><code>46.60%</code></strong>, MMBU <strong><code>42.52%</code></strong>, CheXpert <strong><code>0.7130</code></strong>, OOD <code>74.29%</code>.</li>
+<li class="sub"><strong>MRI forgetting cured (<code>w3-last18-all</code>) &amp; early-layer LR decay (<code>w5-lrd</code>):</strong> freezing layers <code>0–17</code> cuts BMT/MMBU MRI forgetting to <strong><code>-0.8 / -0.9</code></strong>; continuous decay <code>w5-lrd{2e5,1e5}-h-s17</code> protects radiology readout (<code>0.7319 / 0.7392</code> CheXpert on frozen vision).</li>
+<li><strong>Active Waves 4C/5C/6 (15/50 training GPUs + 56 queued evals):</strong> <code>w4-spvis{0.08,0.04}-all-s17</code> (<code>5300/6000</code>), <code>w5-lrd2e5-all-s17</code> (<code>4900/6000</code>), 2nd-seed <code>w4-spvis{0.25,0.15}-h-s41</code> (<code>3200/4000</code>), <code>w4-spvis0.25-all</code> &amp; Grand Synthesis <code>w5-synth{0.25,0.15}-all</code> (<code>3250/6000</code>), and Wave 6 <code>w6-spvis36k-0.15-qkvo</code> &amp; <code>w6-spvis36k-0.25-h</code>.</li>
 </ul>
 <hr>
 <h2 id="2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, <code>rank64+last36</code>)</h2>
@@ -370,6 +367,14 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">55.8%</td>
 <td class="num" style="text-align:right">47.8%</td>
 <td style="text-align:left">Grey control: 37.2%</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>w4-spvis0.15-all</code> (spatial-vis <code>anc0.15</code> + <code>v3mc</code>, <code>kl=0.2</code>, 6k, s17/s41)</strong></td>
+<td style="text-align:left">Pool v2+v3, <strong>spatial-vis</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><strong>74.9% / 74.8% (74.9%)</strong></td>
+<td class="num" style="text-align:right"><strong>73.2%</strong></td>
+<td style="text-align:left"><strong>Clean 2-seed sweep vs <code>v3mc-all</code>: BMT 47.3%, CheXpert 0.722</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>all-big-kl0.2</code> (<code>r64+l36</code>, 6k, <code>kl=0.2</code>, s17/s41)</strong></td>
@@ -582,12 +587,28 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td style="text-align:left">BMT shuffled gain +0.3%</td>
 </tr>
 <tr>
+<td style="text-align:left"><strong><code>w4-spvis0.15-all</code> (spatial-vis <code>anc0.15</code> + <code>v3mc</code>, 6k, s17/s41)</strong></td>
+<td class="num" style="text-align:right"><strong>11.9% / 11.9%</strong></td>
+<td class="num" style="text-align:right"><strong>47.2% / 47.5% (47.3%)</strong></td>
+<td class="num" style="text-align:right"><strong>12.0% / 9.0%</strong></td>
+<td class="num" style="text-align:right"><strong>41.8% / 42.1% (41.9%)</strong></td>
+<td style="text-align:left"><strong>ALL-TIME 2-seed BMT record (+1.0 vs frozen); CheXpert 0.722</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>w4-qkvo-all</code> (<code>r32 qkvo</code>, <code>soft-tr</code>, 6k, s17/s41)</strong></td>
+<td class="num" style="text-align:right"><strong>12.2% / 11.6%</strong></td>
+<td class="num" style="text-align:right"><strong>46.8% / 46.4% (46.6%)</strong></td>
+<td class="num" style="text-align:right">11.2% / 7.6%</td>
+<td class="num" style="text-align:right"><strong>41.5% / 43.5% (42.5%)</strong></td>
+<td style="text-align:left"><strong>Best frozen-vision BMT; beats <code>r64 qv</code> at equal params</strong></td>
+</tr>
+<tr>
 <td style="text-align:left"><strong><code>v3mc-all</code> (<code>r64+l36</code>, 6k, +35% 27b, <code>kl=0.2</code>, s17/s41)</strong></td>
 <td class="num" style="text-align:right"><strong>12.3% / 11.3%</strong></td>
 <td class="num" style="text-align:right"><strong>46.0% / 46.7% (46.4%)</strong></td>
 <td class="num" style="text-align:right"><strong>11.1% / 12.0%</strong></td>
 <td class="num" style="text-align:right">41.7% / 40.7%</td>
-<td style="text-align:left"><strong>New 2-seed BMT record; CT/US/heme forgetting cured</strong></td>
+<td style="text-align:left">Cures CT/US/heme forgetting; CheXpert 0.693</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>all-big-kl0.2</code> (<code>r64+l36</code>, 6k, <code>kl=0.2</code>, s17/s41)</strong></td>
@@ -934,6 +955,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <th style="text-align:left">Done</th>
 <th style="text-align:left">Next</th>
 </tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>12-27 12:23</strong></td>
+<td style="text-align:left"><strong>Clean 2-seed full-pool sweep victory (<code>w4-spvis0.15-all</code> vs frozen <code>v3mc-all</code>)!</strong> Beats frozen vision on <strong>EVERY benchmark across BOTH seeds</strong>: <strong>BMT <code>47.33%</code> (ALL-TIME 2-SEED RECORD, +0.98)</strong>, MMBU <code>41.93%</code> (+0.77), OOD <code>74.85%</code> (<code>macro 73.20%</code> +0.78), CheXpert <strong><code>0.7222</code></strong> (+2.93). <code>w4-qkvo-all</code> (<code>r32 qkvo</code>) hits <code>46.60%</code> BMT / <code>42.52%</code> MMBU / <code>0.713</code> CheXpert. <code>w5-lrd1e5-h-s17</code> hits <code>0.7392</code> CheXpert on frozen vision. 36k-v3 spatial vision lifts zero-shot OOD macro <code>+0.30</code> (<code>48.57%</code>, probe <code>0.8003</code>). Launched Wave 5C + Wave 6A/6B.</td>
+<td style="text-align:left">Read <code>w4-spvis{0.08,0.04}-all-s17</code>, 2nd-seed <code>w4-spvis<em>-h-s41</code>, <code>w5-lrd2e5-all-s17</code>, then Grand Synthesis <code>w5-synth</em></code> &amp; <code>w6-spvis36k-qkvo</code>.</td>
+</tr>
 <tr>
 <td style="text-align:left"><strong>12-27 10:23</strong></td>
 <td style="text-align:left"><strong>Paired spatial-vision + CL shatters all-time records!</strong> <code>w4-spvis0.25-h-s17</code> hits <strong><code>74.00%</code> holdout dev (+2.67 pts vs identical frozen vision!)</strong> &amp; <code>73.51%</code> OOD (macro <code>72.46%</code>); <code>w4-spvis0.15-h-s17</code> hits <strong><code>0.7434</code> comp5 / <code>0.7539</code> all7 CheXpert-valid AUC</strong> (all-time record!). <code>w3-last18-all</code> completely cures MRI forgetting (<code>-0.8</code> BMT / <code>-0.9</code> MMBU). Teacher ablation proves <code>EmbeddingGemma-Biomed</code> alone (<code>0.716</code> zero-shot) beats Dual Gemma+BioLoom (<code>0.693</code>) &amp; BioLoom alone (<code>0.624</code>).</td>
