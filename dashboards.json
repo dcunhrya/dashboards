@@ -1,21 +1,21 @@
 [
   {
+    "title": "Solve Perception",
+    "path": "d/solve-perception.html",
+    "date": "2026-12-27",
+    "description": "Molmo3-8B biomedical VLM realignment: 0.715 zero-shot spatial vision distillation, 0.738 CheXpert-valid, 46.4% BMT, 75.4% OOD",
+    "tags": [
+      "biomedical-vlm",
+      "realignment"
+    ]
+  },
+  {
     "title": "Clippy v2 Training & Benchmark Dashboard",
     "path": "d/clippy-v2.html",
     "date": "2026-12-27",
     "description": "Live 2B/4B/9B post-training, External OOD, Qwen3.8-27B distillation & benchmarks",
     "tags": [
       "vlm"
-    ]
-  },
-  {
-    "title": "Solve Perception",
-    "path": "d/solve-perception.html",
-    "date": "2026-12-27",
-    "description": "Molmo3-8B biomedical VLM realignment: v3mc-all 46.4% BMT & 0.693 CheXpert-valid, 71.1% holdout dev, LODO transfer",
-    "tags": [
-      "biomedical-vlm",
-      "realignment"
     ]
   },
   {
