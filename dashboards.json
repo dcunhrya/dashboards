@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-27",
-    "description": "Wave 7A SHATTERS MMBU: 44.7% 2-seed (45.4% s17, +6.4 vs base, zero MRI forgetting) & 75.0% OOD",
+    "description": "Wave 7 v4_clin shatters MMBU record (44.7% 2-seed, 45.4% s17, 0 MRI forgetting) + 75.0% OOD; Wave 8 running",
     "tags": [
       "biomed"
     ]
