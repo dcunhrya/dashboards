@@ -1,5 +1,14 @@
 [
   {
+    "title": "Clippy v2 Training & Benchmark Dashboard",
+    "path": "d/clippy-v2.html",
+    "date": "2026-12-27",
+    "description": "Live 2B/4B/9B post-training, External OOD, Qwen3.8-27B distillation & benchmarks",
+    "tags": [
+      "vlm"
+    ]
+  },
+  {
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-27",
@@ -15,15 +24,6 @@
     "description": "Paired spatial-vision + CL hits 74.0% holdout dev & 0.743 CheXpert AUC; w3-last18 cures MRI forgetting",
     "tags": [
       "biomed"
-    ]
-  },
-  {
-    "title": "Clippy v2 Training & Benchmark Dashboard",
-    "path": "d/clippy-v2.html",
-    "date": "2026-12-27",
-    "description": "Live 2B/4B/9B post-training, External OOD, Qwen3.8-27B distillation & benchmarks",
-    "tags": [
-      "vlm"
     ]
   },
   {
