@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-27",
-    "description": "2-seed records: 47.3% BMT, 72.3% dev, 0.740 CheXpert; Wave 7 v4_clin (44k clinical MC) running",
+    "description": "Wave 6 records: 47.9% BMT, 72.3% dev (74.2% s17), 38.9% zero-shot MMBU; Wave 7 v4_clin past 60%",
     "tags": [
       "biomed"
     ]
