@@ -137,23 +137,27 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-27 00:44 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-27 02:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
 <ul>
-<li><strong>Closed questions (14 unseen clinical/microscopy sets, 6,520 items, chance 43.8%):</strong> Untouched <strong>55.8%</strong> → <code>all-big</code> (<code>rank64+last36</code>, 6,000 steps, pool v2, <strong>vision encoder frozen</strong>) <strong>76.1% / 74.6% (mean 75.4%)</strong>, and <code>lodo-xray</code> <strong>75.5%</strong> (<code>s41</code>: 76.1%). Grey-image control <strong>39.6%</strong>.</li>
-<li><strong>Leave-One-Domain-Out (LODO) confirms real cross-domain transfer outside EM:</strong></li>
-<li class="sub"><strong>Endoscopy left out</strong> (<code>lodo-endo</code>): <code>PolypDB (BKAI)</code> <strong>69.8% → 72.9%</strong> (+3.1 vs base; full pool 76.6%), <code>PolypDB (Karolinska)</code> <strong>77.1% → 80.4%</strong> (+3.3 vs base; full pool 88.7%).</li>
-<li class="sub"><strong>Histopathology left out</strong> (<code>lodo-histo</code>, all 8 histo sets dropped): <code>TIGER (ROI)</code> <strong>34.1% → 49.4%</strong> (+15.3 vs base; full pool 58.5%), <code>NuInsSeg</code> <strong>71.7% → 78.3%</strong> (+6.7 vs base; full pool 77.1% — 100% transfers, with fluorescence/brightfield cell datasets still in pool).</li>
-<li class="sub"><strong>Fundus left out</strong> (<code>lodo-fundus</code>, HRF &amp; IDRiD dropped): <code>CHASE_DB1</code> <strong>60.9% → 66.8%</strong> (+5.9 vs base; full pool 65.8%; MedMNIST/OCTID remain).</li>
+<li><strong>Closed questions (14 unseen clinical/microscopy sets, 6,520 items, chance 43.8%):</strong> Untouched <strong>55.8%</strong> → <code>all-big</code> (<code>rank64+last36</code>, 6,000 steps, pool v2, <strong>vision encoder frozen</strong>) <strong>76.1% / 74.6% (mean 75.4%)</strong>, and <code>lodo-xray</code> <strong>75.5%</strong> (<code>s41</code>: 76.1%). Grey-image control <strong>40.4%</strong> (<code>base</code> grey: 37.2%).</li>
+<li><strong>Leave-One-Domain-Out (LODO) + Grey Controls — Pure Visual Transfer Confirmed on Histo &amp; Fundus:</strong></li>
+<li class="sub"><strong>Histopathology left out</strong> (<code>lodo-histo</code>, all 8 histo sets dropped): <code>TIGER (ROI)</code> <strong>34.1% → 49.4%</strong> (<strong>+12.8 pts pure visual</strong> <code>real−grey</code>; grey only +2.5), <code>NuInsSeg</code> <strong>71.7% → 78.3%</strong> (<strong>+6.6 pts pure visual</strong>; grey unchanged at 44.0%).</li>
+<li class="sub"><strong>Fundus left out</strong> (<code>lodo-fundus</code>, HRF &amp; IDRiD dropped): <code>CHASE_DB1</code> <strong>60.9% → 66.8%</strong> (<strong>+9.8 pts pure visual</strong>; grey <em>dropped</em> 25.5%→21.6% while real rose; MedMNIST/OCTID remain).</li>
+<li class="sub"><strong>Endoscopy left out</strong> (<code>lodo-endo</code>, <strong>corrected by grey control</strong>): <code>PolypDB (BKAI)</code> 69.8%→72.9% and <code>Karolinska</code> 77.1%→80.4%, <strong>but grey prior jumped +10.0 / +6.7 pts</strong>, so the lift without endoscopy data was answer-prior calibration; visual endoscopy gains require endoscopy data (<code>lodo-none</code> reaches 76.6% / 88.7% at the same grey prior).</li>
 <li class="sub"><strong>X-ray left out</strong> (<code>lodo-xray</code>): <code>FracAtlas</code> flat (<strong>79.2% → 78.2%</strong>; full pool 78.0%) — vision-feature limited.</li>
 <li class="sub"><strong>EM left out</strong> (<code>h-noem</code>): 7 EM sets collapse <strong>~75.8% → ~33%</strong>. EM needs EM training data.</li>
-<li>*<em>Open naming (<code>nm-</em></code> on <code>opendev</code>, 3 unseen datasets) — DECISIVE NULL RESULT:**</li>
-<li class="sub"><code>base</code> gain <strong>+0.56%</strong>, <code>nm-closed</code> <strong>+1.03%</strong>, <code>nm-os50</code> <strong>+1.16%</strong>, <code>nm-os90</code> <strong>+1.25%</strong>, <code>nm-con50</code> <strong>+1.41%</strong> (all 2-seed means <code>&lt; 1.5%</code>). No naming arm beats closed-only!</li>
-<li class="sub"><strong>Why (mechanistic diagnosis):</strong> <code>--open-share</code> DOES teach short-name output and activates unseen pretrained medical terms (<code>schistosoma mansoni</code>, <code>trichuris</code>, <code>ascaris</code>, <code>discocyte</code>), <strong>but outputs one constant text-prior guess per question</strong> (e.g., <code>schistosoma mansoni</code> on 277/297 stool-egg images, <code>discocyte</code> on 171/297 RBCs). Training on 47 closed-label datasets cannot build open-vocabulary visual grounding for unseen taxonomies—<strong>needs broad caption/entity-rich data (E3: PMC retrieval / BIOMEDICA) + base-model retention + E0/E5 open eval</strong>.</li>
-<li><strong>BMT &amp; MMBU closed (<code>all-big</code> vs <code>base</code>):</strong> <code>all-big</code> lifts MMBU closed <strong>38.3% → 42.5% (s41: 43.8%, +5.5 pts)</strong> and BMT closed <strong>44.4% → 44.7%</strong>, held back by severe <strong>forgetting on underrepresented radiology</strong> (<code>BMT MRI -10.1</code>, <code>CT -8.8</code>, <code>US -8.2</code>, <code>MMBU MRI -8.2</code>) while covered modalities jump <strong>+6 to +11 pts</strong> (derm +10.3, histo +10.4, light microscopy +8.1, digital pathology +10.0).</li>
-<li><strong>GPUs:</strong> 0/50 active (all 52 jobs from previous wave finished cleanly); launching next experiment wave now.</li>
+<li><strong>Open naming (E0 &amp; E5 baselines, shuffled-image controlled <code>gain = strict_e0 − shuffled</code>):</strong></li>
+<li class="sub"><code>opendev</code> (<code>nm-*</code>, 3 unseen sets): direct open naming stays <strong>+1.0–1.4%</strong> (<code>base</code> +0.6%; E0 +1.4–1.8%). Leak-free E5 (<code>base→nm-closed</code>) <strong>+1.20%</strong> (K=8) / <strong>+0.02%</strong> (K=16) vs <code>base→base</code> <strong>+0.95%</strong> / <strong>+1.11%</strong> (<code>rec@16 = 11.0%</code>, 0% on Elsafty).</li>
+<li class="sub">BMT (<code>n=4,902</code>, source-disjoint <code>n=4,238</code>): E0 gain <code>base</code> <strong>+0.42%</strong> → <code>all-big-s17</code> <strong>+1.04%</strong> (disjoint <strong>+1.04%</strong>); E5 <code>rec@8 = 22.4%</code>, gain <code>+0.20% → +0.91%</code>.</li>
+<li class="sub">MMBU (<code>n=2,888</code>, source-disjoint <code>n=2,195</code>): E0 gain <code>base</code> <strong>+1.82%</strong> → <code>all-big-s17</code> <strong>+3.21%</strong> (disjoint <strong>+0.64% → +1.67%</strong>); E5 <code>rec@8 = 18.9%</code>, gain <code>+1.88% → +2.51%</code>.</li>
+<li><strong>Active Waves (22/50 GPUs running + 56 dependent evals queued):</strong></li>
+<li class="sub"><strong>Wave 2A (KL-to-base retention, 8 GPUs):</strong> step <code>2450–2500</code> (loss <code>0.27–0.33</code>, <code>kl 0.012–0.021</code>; holdout <code>dev</code> results ~03:20 UTC).</li>
+<li class="sub"><strong>Wave 2C (Evidence-cell spatial grounding, 4 GPUs):</strong> <code>58,280</code> local 32-px masks (48.1% of pool v2); step <code>2000–2100/4000</code> (<code>ce 0.28–0.32</code>, <code>ev 0.30–0.34</code>, <code>kl 0.024–0.032</code>; <code>dev</code> results ~03:35 UTC).</li>
+<li class="sub"><strong>Wave 2B (Pool v3 MC + E3 open-vocab naming, 10 GPUs):</strong> <code>28,969</code> MC items (<code>14,559</code> unique answers) + <code>56,968</code> E3 open-vocab items (<strong><code>34,095</code> unique answers</strong>, 75× lexical expansion, 26 BMT PMCIDs &amp; 122 eval dHashes removed); step <code>600–650</code>.</li>
+<li class="sub"><strong>BRSET released:</strong> <code>14,280</code> eligible images / <code>8,070</code> patients (0 dupes); official CheXpert validation set located for untouched external chest evaluation.</li>
 </ul>
 <hr>
 <h2 id="2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, <code>rank64+last36</code>)</h2>
@@ -825,7 +829,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </tr>
 <tr>
 <td style="text-align:left">BRSET</td>
-<td style="text-align:left">Download verified (16,268 files); release pending</td>
+<td style="text-align:left"><strong>Released</strong>: 14,280 eligible images across 8,070 patients (0 conflicting dupes)</td>
 <td style="text-align:left">Train and dev</td>
 </tr>
 <tr>
@@ -841,6 +845,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <th style="text-align:left">Done</th>
 <th style="text-align:left">Next</th>
 </tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>12-27 02:23</strong></td>
+<td style="text-align:left">Built Pool v3 MC (<code>29k</code> items / <code>14.6k</code> unique answers), E3 open-vocab (<code>57k</code> items / <code>34.1k</code> unique answers), <code>58.3k</code> evidence masks, and BRSET release (<code>14.3k</code> imgs). LODO grey controls confirmed pure visual transfer on <code>TIGER</code> (+12.8), <code>NuInsSeg</code> (+6.6), <code>CHASE_DB1</code> (+9.8) and corrected <code>PolypDB</code> endo-free lift to prior calibration. E0/E5 source-disjoint baselines done on BMT &amp; MMBU. All 22 jobs in Waves 2A/2B/2C healthy.</td>
+<td style="text-align:left">Read Wave 2A KL-ret (~03:20 UTC), Wave 2C evidence-cell (~03:35 UTC), Wave 2B v3mc/E3 (~04:30 UTC); untouched CheXpert-valid chest eval.</td>
+</tr>
 <tr>
 <td style="text-align:left"><strong>12-27 00:44</strong></td>
 <td style="text-align:left"><strong>Entire 52-job wave finished cleanly!</strong> <code>all-big</code> reaches <strong>76.1% / 74.6% (75.4%)</strong> on 14 unseen sets (frozen vision) and <strong>43.8%</strong> MMBU closed (+5.5 pts). LODO confirms cross-domain transfer outside EM (<code>TIGER +15.3</code>, <code>NuInsSeg +6.7</code>, <code>CHASE_DB1 +5.9</code>, <code>PolypDB +3.1/+3.3</code>). All 8 <code>nm-*</code> naming runs fail on <code>opendev</code> (+1.0–1.4% gain: format learned, constant text-prior guesses). Published live GitHub Pages dashboard.</td>
