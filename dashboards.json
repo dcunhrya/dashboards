@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-27",
-    "description": "Records: 47.9% BMT, 72.3% dev (74.2% s17), +0.52 zero-shot MMBU; Waves 7 & 8 (32-GPU cap)",
+    "description": "Wave 7A SHATTERS MMBU: 44.7% 2-seed (45.4% s17, +6.4 vs base, zero MRI forgetting) & 75.0% OOD",
     "tags": [
       "biomed"
     ]
