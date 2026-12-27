@@ -1,9 +1,22 @@
 [
   {
-    "title": "Welcome — Test Dashboard",
+    "title": "Solve Perception",
+    "path": "d/solve-perception.html",
+    "date": "2026-12-27",
+    "description": "Molmo3-8B biomedical VLM realignment: LODO transfer, benchmarks, probes, and open-naming diagnostics",
+    "tags": [
+      "biomedical-vlm",
+      "realignment"
+    ]
+  },
+  {
+    "title": "Welcome \u2014 Test Dashboard",
     "path": "d/hello.html",
     "date": "2026-12-26",
     "description": "Confirms GitHub Pages is live and ready for cluster-generated dashboards.",
-    "tags": ["setup", "test"]
+    "tags": [
+      "setup",
+      "test"
+    ]
   }
 ]
