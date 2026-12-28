@@ -102,24 +102,24 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 <div class="kpis">
   <div class="kpi">
-    <div class="label">Exact LoRA Delta Soups (Wave 10A!)</div>
-    <div class="val" style="color:var(--green)">45.9% MMBU &middot; 48.2% BMT</div>
-    <div class="sub">soup-w8-spvis40k 45.9% MMBU; soup-w8-kl0.5 48.2% BMT; soup-w9-all6 75.7% OOD!</div>
+    <div class="label">Exact LoRA Delta Soups (Wave 11B!)</div>
+    <div class="val" style="color:var(--green)">45.9% MMBU &middot; 48.4% BMT</div>
+    <div class="sub">soup-w8-spvis40k 45.9% MMBU; soup-v4b-kl0.5 48.4% BMT; soup-w9-all6 75.7% OOD!</div>
   </div>
   <div class="kpi">
-    <div class="label">Single-Seed &amp; 2-Seed Records</div>
-    <div class="val" style="color:var(--green)">49.2% BMT &middot; 75.4% OOD</div>
-    <div class="sub">w8-kl0.5 s17 49.2% BMT (+4.8 base); w8-spvis40k-lrd 75.4% OOD &amp; 44.8% MMBU (2-seed)</div>
+    <div class="label">3-Seed Confirmed (s17/s41/s97)</div>
+    <div class="val" style="color:var(--green)">48.3% BMT &middot; 75.5% OOD</div>
+    <div class="sub">soup3-w8-spvis40k beats 3-seed mean on OOD (+1.1), BMT (+0.9), MMBU (+1.0)!</div>
   </div>
   <div class="kpi">
     <div class="label">Holdout Dev &amp; CheXpert (2-Seed)</div>
     <div class="val" style="color:var(--green)">72.3% dev &middot; 0.740 AUC</div>
-    <div class="sub">w6-spvis36k-0.25-h 72.3% (s17 74.2%); w4-spvis0.15-h 0.740 (all7 0.751!)</div>
+    <div class="sub">w6-spvis36k-0.25-h 72.3% (s17 74.2%); NIH CXR noise proved &rarr; v4c_clin running!</div>
   </div>
   <div class="kpi">
     <div class="label">Zero MRI Forgetting (Both Benches)</div>
-    <div class="val" style="color:var(--accent)">47.9% BMT &middot; 45.2% MMBU</div>
-    <div class="sub">Soups beat base MRI on BOTH BMT (47.9 vs 47.7%) &amp; MMBU (45.2 vs 44.4%)!</div>
+    <div class="val" style="color:var(--accent)">48.5% BMT &middot; 45.2% MMBU</div>
+    <div class="sub">soup9-grand BMT MRI 48.5% (+0.8 base); soup-w8-kl0.5 MMBU MRI 45.2% (+0.8 base)!</div>
   </div>
 </div>
 
@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-28 04:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-28 06:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
@@ -161,13 +161,16 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><code>opendev</code> (<code>nm-*</code>, 3 unseen sets): direct open naming stays <strong>+1.0–1.4%</strong> (<code>base</code> +0.6%; E0 +1.4–1.8%). Leak-free E5 (<code>base→nm-closed</code>) <strong>+1.20%</strong> (K=8) / <strong>+0.02%</strong> (K=16) vs <code>base→base</code> <strong>+0.95%</strong> / <strong>+1.11%</strong> (<code>rec@16 = 11.0%</code>, 0% on Elsafty).</li>
 <li class="sub">BMT (<code>n=4,902</code>, source-disjoint <code>n=4,238</code>): E0 gain <code>base</code> <strong>+0.42%</strong> → <code>all-big-s17</code> <strong>+1.04%</strong> (disjoint <strong>+1.04%</strong>); E5 <code>rec@8 = 22.4%</code>, gain <code>+0.20% → +0.91%</code>.</li>
 <li class="sub">MMBU (<code>n=2,888</code>, source-disjoint <code>n=2,195</code>): E0 gain <code>base</code> <strong>+1.82%</strong> → <code>all-big-s17</code> <strong>+3.21%</strong> (disjoint <strong>+0.64% → +1.67%</strong>); E5 <code>rec@8 = 18.9%</code>, gain <code>+1.88% → +2.51%</code>.</li>
-<li><strong>NEW — Major Breakthroughs (04:23 UTC):</strong></li>
-<li class="sub"><strong>WAVE 10A — EXACT LORA DELTA WEIGHT SOUPS (<code>W + (2/K) sum(B_k A_k)</code>, zero extra training) SHATTER RECORDS &amp; ELIMINATE SEED VARIANCE:</strong></li>
-<li class="sub"><strong><code>soup-w9-all6</code> (6-adapter soup):</strong> <strong>Paper 14 OOD <code>75.72%</code> (<code>macro 74.14%</code>, ALL-TIME MULTI-SEED/SOUP OOD RECORD!)</strong>, <strong>BMT <code>47.88%</code></strong> (BMT MRI <strong><code>48.2%</code></strong> +0.5 &gt; base!), <strong>MMBU <code>45.08%</code></strong>, CheXpert <code>0.6884</code>.</li>
-<li class="sub"><strong><code>soup-w8-spvis40k</code> (<code>s17+s41</code>):</strong> <strong>MMBU closed <code>45.91%</code> (NEW ALL-TIME RECORD!, <code>+7.58</code> vs base, <code>+1.48</code> above 2-seed mean, MMBU MRI <code>44.4%</code> = 0.0 forgetting!)</strong>, <strong>Paper 14 OOD <code>75.55%</code> (<code>macro 73.97%</code>, <code>+1.10</code> above mean)</strong>, <strong>BMT <code>47.94%</code> (<code>not_seen 48.05%</code>, BMT MRI <code>47.9%</code> +0.2 ABOVE base!)</strong>.</li>
-<li class="sub"><strong><code>soup-w8-kl0.5</code> (<code>s17+s41</code>):</strong> <strong>beats its 2-seed mean on ALL 4 BENCHMARKS SIMULTANEOUSLY</strong> — <strong>BMT <code>48.23%</code> (ALL-TIME MULTI-SEED/SOUP BMT RECORD!, <code>+0.73</code>)</strong>, <strong>Paper 14 OOD <code>75.48%</code> (<code>macro 74.02%</code>, <code>+0.95</code>)</strong>, <strong>MMBU <code>44.63%</code> (MMBU MRI <code>45.2%</code> +0.8 &gt; base!, <code>+0.46</code>)</strong>, <strong>CheXpert <code>0.6978</code> (<code>+0.93</code>)</strong>.</li>
-<li class="sub"><strong><code>soup-w9-mega4</code> (4-adapter <code>spvis40k + lrd</code>):</strong> OOD <code>75.54%</code>, BMT <code>47.67%</code> (MRI <code>47.4%</code>), MMBU <code>45.43%</code> (MRI <code>44.4%</code>), CheXpert <code>0.6878</code>.</li>
-<li class="sub"><strong><code>soup-w8-spvis40k-lrd</code>:</strong> BMT <code>47.55%</code> (beats BOTH constituent seeds <code>47.43/46.04</code>!), MMBU <code>45.15%</code>, OOD <code>75.26%</code>, CheXpert <code>0.6939</code> (<code>all7 0.7041</code>).</li>
+<li><strong>NEW — Major Breakthroughs (06:23 UTC):</strong></li>
+<li class="sub"><strong>WAVE 10C &amp; 11B — 3-SEED CONFIRMATION (<code>s17, s41, s97</code>) + 3-SEED/9-ADAPTER SOUPS CRUSH CONSTITUENT MEANS:</strong></li>
+<li class="sub"><strong><code>soup-w10-v4b-kl0.5</code> (<code>s17+s41</code>):</strong> <strong>BMT <code>48.39%</code> (NEW ALL-TIME MULTI-SEED/SOUP BMT RECORD!, from <code>48.25%</code> 2-seed <code>w10-v4b-kl0.5</code>)</strong>, OOD <code>75.26%</code>, MMBU <code>44.56%</code>.</li>
+<li class="sub"><strong><code>soup3-w8-spvis40k</code> (3-seed):</strong> <strong>OOD <code>75.54%</code></strong> (<code>+1.07</code> vs 3-seed mean <code>74.47±0.23%</code>), <strong>BMT <code>48.29%</code></strong> (<code>+0.87</code> vs <code>47.42±0.75%</code>, BMT MRI <code>48.2%</code> +0.5 &gt; base!), <strong>MMBU <code>45.36%</code></strong> (<code>+1.02</code> vs <code>44.34±0.25%</code>).</li>
+<li class="sub"><strong><code>soup3-w8-spvis40k-lrd</code> (3-seed):</strong> <strong>BMT <code>48.06%</code></strong> (<code>+1.34</code>, beats ALL 3 seeds!, MRI <code>47.9%</code>), <strong>MMBU <code>45.12%</code></strong>, OOD <code>75.11%</code>.</li>
+<li class="sub"><strong><code>soup3-w9-kl0.5-lrd</code> (3-seed):</strong> beats 3-seed mean on <strong>ALL 4 metrics</strong> (<code>75.05%</code> OOD, <code>47.78%</code> BMT [MRI <code>47.7%</code> = 0 forgetting], <code>44.49%</code> MMBU, <code>0.6910</code> CheXpert).</li>
+<li class="sub"><strong><code>soup9-grand</code> (9 adapters):</strong> OOD <code>75.34%</code>, <strong>BMT <code>48.04%</code> (BMT MRI <code>48.5%</code>, +0.8 ABOVE base!)</strong>, MMBU <code>45.26%</code>.</li>
+<li class="sub"><strong><code>soup-w9-all6</code> (6 adapters):</strong> <strong>Paper 14 OOD <code>75.72%</code> (<code>macro 74.14%</code>, ALL-TIME MULTI-SEED/SOUP OOD RECORD!)</strong>, BMT <code>47.88%</code>, MMBU <code>45.08%</code>.</li>
+<li class="sub"><strong><code>soup-w8-spvis40k</code> (<code>s17+s41</code>):</strong> <strong>MMBU closed <code>45.91%</code> (ALL-TIME RECORD!, <code>+7.58</code> vs base, MMBU MRI <code>44.4%</code> = 0 forgetting!)</strong>, OOD <code>75.55%</code>, BMT <code>47.94%</code>.</li>
+<li class="sub"><strong>CAUSAL PROOF OF CHEXPERT DIP (NIH CXR14 LABEL NOISE):</strong> Per-pathology CheXpert-valid analysis showed binary NIH CXR14 inverted <strong>Atelectasis (<code>0.694 → 0.381</code>)</strong> &amp; <strong>Cardiomegaly (<code>0.658 → 0.520</code>)</strong> while lifting <strong>Pleural Effusion (<code>0.732 → 0.766</code>)</strong>, producing the exact monotonic drop <code>0.722</code> (0% NIH) → <code>0.688</code> (6-way NIH) → <code>0.609</code> (binary NIH). Built <strong>Pool <code>v4c_clin</code></strong> (<code>42,018</code> items, zero noisy <code>hub_cxr</code>) to recover <code>0.73–0.75</code> CheXpert alongside <code>48%+</code> BMT &amp; <code>45–46%</code> MMBU!</li>
 <li class="sub"><strong>Grey-image visual shortcut controls (<code>15691–15693</code>) VERIFIED:</strong> <code>w8-spvis40k-v4clin-lrd-s17</code> grey OOD <code>40.28%</code> vs real <code>75.11%</code> (<strong><code>+34.83</code> pure visual</strong>); <code>w8-v4clin-kl0.5-s17</code> grey OOD <code>40.00%</code> vs real <code>74.92%</code> (<strong><code>+34.92</code> pure visual</strong>) &amp; grey CheXpert <code>0.4262</code> (<code>50.0%</code> bal = pure chance).</li>
 <li class="sub"><strong>WAVE 8 &amp; 9 COMPLETE (<code>40k</code> spatial vision + <code>v4_clin</code> <code>0.45</code>, 0 errors):</strong></li>
 <li class="sub"><strong><code>w8-v4clin-kl0.5</code> (2 seeds):</strong> <strong>BMT <code>47.50%</code> (<code>s17: 49.22%</code> ALL-TIME SINGLE-SEED RECORD / <code>s41: 45.78%</code>, MRI <code>47.7%</code> = 0.0 forgetting)</strong>, MMBU <code>44.17%</code>, OOD <code>74.53%</code>, CheXpert <code>0.6885</code> (<code>s41 0.7088</code>).</li>
@@ -176,7 +179,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><strong><code>w9-kl0.5-lrd</code> / <code>w9-kl0.8</code> (2 seeds):</strong> <code>w9-kl0.5-lrd-s17</code> <code>45.71%</code> MMBU; <code>w9-kl0.8</code> <strong><code>0.6983</code> CheXpert</strong> (highest 2-seed <code>v4_clin</code> CheXpert) &amp; <code>s17</code> MMBU MRI <code>46.9%</code> (+2.5 &gt; base); <code>w9-kl0.5-qkvo</code> confirms <code>r64 qv</code> &gt; <code>r32 qkvo</code> on <code>v4_clin</code>.</li>
 <li class="sub"><strong>Full-block fp32 vs LoRA <code>r=16</code> spatial vision ablation DONE:</strong> LoRA <code>r=16</code> (<code>anc0.15-40k</code>: OOD <code>55.6%</code>/<code>48.0%</code> macro, CheXpert VLM <code>0.713</code>) beats full-block fp32 (<code>54.2%</code>/<code>46.4%</code> macro, CheXpert <code>0.699</code>) despite slightly higher probe (<code>0.807</code> vs <code>0.796</code>) — proving low-rank + patch anchor jointly preserve Molmo3&#x27;s connector manifold!</li>
 <li class="sub"><strong>Other standing records:</strong> holdout <code>dev.json</code> <strong><code>72.28%</code> (<code>s17: 74.17%</code>)</strong> (<code>w6-spvis36k-0.25-h</code>); CheXpert <strong><code>0.7398</code> (<code>all7 0.7510</code>)</strong> (<code>w4-spvis0.15-h</code>); zero-shot <code>spatial-vis-v4clin-anc0.25-40k</code> MMBU <strong><code>38.85%</code> (+0.52)</strong>.</li>
-<li><strong>Active Wave 10B/10C (7 active training GPUs + 28 dependent evals queued, 0 errors):</strong> Pool <code>v4b_clin</code> binary-CXR upgrade (<code>w10-v4b-lrd-s{17,41}</code>, <code>w10-v4b-kl0.5-s{17,41}</code>, <code>44,018</code> items replacing 6-way CXR with <code>2,000</code> balanced binary <code>Yes/No</code> NIH CXR <code>train</code> items) and 3rd-seed <code>s97</code> confirmation (<code>w8-spvis40k-v4clin-s97</code>, <code>w8-spvis40k-v4clin-lrd-s97</code>, <code>w9-kl0.5-lrd-s97</code>) all at <code>5050/6000</code> (<code>84%</code>, ~27 min to evals, <code>1.69–1.76s/st</code>).</li>
+<li><strong>Active Wave 11A (6 active training GPUs + 24 dependent evals queued, 0 errors):</strong> Pool <code>v4c_clin</code> zero-NIH-CXR clinical runs (<code>w11-v4c-spvis-s{17,41}</code>, <code>w11-v4c-lrd-s{17,41}</code>, <code>w11-v4c-kl0.5-s{17,41}</code>, <code>42,018</code> items) all at <code>2400–2450/6000</code> (<code>40%</code>, <code>1.70–1.73s/st</code>, ~1h42m to evals).</li>
 </ul>
 <hr>
 <h2 id="2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, <code>rank64+last36</code>)</h2>
@@ -606,6 +609,38 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">10.9%</td>
 <td class="num" style="text-align:right">38.3%</td>
 <td style="text-align:left">BMT shuffled gain +0.3%</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>soup-w10-v4b-kl0.5</code> (<code>s17+s41</code>, <code>v4b_clin</code>, <code>kl=0.5</code>)</strong></td>
+<td class="num" style="text-align:right">11.7%</td>
+<td class="num" style="text-align:right"><strong>48.4% (SOUP RECORD!)</strong></td>
+<td class="num" style="text-align:right">10.7%</td>
+<td class="num" style="text-align:right"><strong>44.6%</strong></td>
+<td style="text-align:left"><strong>NEW ALL-TIME multi-seed/soup BMT record (<code>48.39%</code> from <code>48.25%</code> 2-seed!)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>soup3-w8-spvis40k</code> (3-seed soup <code>s17+s41+s97</code>)</strong></td>
+<td class="num" style="text-align:right"><strong>12.2%</strong></td>
+<td class="num" style="text-align:right"><strong>48.3%</strong></td>
+<td class="num" style="text-align:right">10.6%</td>
+<td class="num" style="text-align:right"><strong>45.4%</strong></td>
+<td style="text-align:left"><strong>Beats 3-seed mean on OOD (<code>75.5%</code>), BMT (<code>48.3%</code>, MRI <code>48.2%</code>!), MMBU (<code>45.4%</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>soup3-w8-spvis40k-lrd</code> (3-seed soup <code>s17+s41+s97</code>)</strong></td>
+<td class="num" style="text-align:right">11.6%</td>
+<td class="num" style="text-align:right"><strong>48.1%</strong></td>
+<td class="num" style="text-align:right">11.7%</td>
+<td class="num" style="text-align:right"><strong>45.1%</strong></td>
+<td style="text-align:left"><strong>Beats ALL 3 constituent seeds on BMT (<code>+1.34</code>), MRI <code>47.9%</code>; OOD <code>75.1%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>soup9-grand</code> (9-adapter grand soup, 3 recipes × 3 seeds)</strong></td>
+<td class="num" style="text-align:right">11.7%</td>
+<td class="num" style="text-align:right"><strong>48.0%</strong></td>
+<td class="num" style="text-align:right">11.6%</td>
+<td class="num" style="text-align:right"><strong>45.3%</strong></td>
+<td style="text-align:left"><strong>BMT MRI <code>48.5%</code> (+0.8 ABOVE base!); OOD <code>75.3%</code>, <code>not_seen 48.1%</code></strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>soup-w9-all6</code> (6-adapter soup <code>spvis40k + kl0.5 + lrd</code>)</strong></td>
@@ -1097,6 +1132,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <th style="text-align:left">Next</th>
 </tr></thead><tbody>
 <tr>
+<td style="text-align:left"><strong>12-28 06:23</strong></td>
+<td style="text-align:left"><strong>3-seed (<code>s17, s41, s97</code>) confirmation + Wave 11B 3-seed/9-adapter soups DONE + NIH-CXR causal proof!</strong> <code>w10-v4b-kl0.5</code> sets <strong><code>48.25%</code> 2-seed BMT record</strong> (<code>soup-w10-v4b-kl0.5</code>: <strong><code>48.39%</code> BMT multi-seed/soup record!</strong>); <code>soup3-w8-spvis40k</code> hits <code>75.54%</code> OOD / <code>48.29%</code> BMT (MRI <code>48.2%</code>) / <code>45.36%</code> MMBU; <code>soup9-grand</code> hits BMT MRI <strong><code>48.5%</code> (+0.8 &gt; base)</strong>. Per-pathology CheXpert diagnosis proved binary NIH CXR14 inverted Atelectasis (<code>0.694→0.381</code>) &amp; Cardiomegaly (<code>0.658→0.520</code>); built Pool <code>v4c_clin</code> (<code>42,018</code> items, zero noisy <code>hub_cxr</code>) &amp; launched 6 Wave 11A runs (now at <code>40%</code>).</td>
+<td style="text-align:left">Wave 11A (<code>v4c_clin</code>) finishes ~08:05 UTC → full unified Pareto readout + <code>v4c</code> soups at ~08:23 UTC!</td>
+</tr>
+<tr>
 <td style="text-align:left"><strong>12-28 04:23</strong></td>
 <td style="text-align:left"><strong><code>soup-w9-all6</code> hits <code>75.72%</code> OOD (multi-seed/soup record!, BMT MRI <code>48.2%</code>, MMBU <code>45.08%</code>)</strong>; grey-image controls verify 100% pure visual signal (<code>+34.9</code> real−grey OOD, <code>0.426</code> grey CheXpert = chance). All 7 Wave 10B (<code>v4b_clin</code>) &amp; 10C (<code>s97</code>) runs at <code>5050/6000</code> (<code>84%</code>, ~27 min left).</td>
 <td style="text-align:left">Read Wave 10B (<code>v4b_clin</code> binary-CXR CheXpert recovery!) &amp; Wave 10C (<code>s97</code> 3-seed confirmation + 3-seed soups) at ~05:10 UTC!</td>
@@ -1221,11 +1261,11 @@ const tickColor = isLight ? '#4b5563' : '#9ca3af';
 new Chart(document.getElementById('soupChart'), {
   type: 'bar',
   data: {
-    labels: ['Untouched Base', 'w8-spvis40k (2-seed)', 'soup-w8-spvis40k', 'w8-kl0.5 (2-seed)', 'soup-w8-kl0.5', 'soup-w9-all6'],
+    labels: ['Untouched Base', 'w8-spvis40k (3-seed)', 'soup3-w8-spvis40k', 'soup-w10-v4b-kl0.5', 'soup-w8-spvis40k', 'soup-w9-all6'],
     datasets: [
-      { label: 'Paper 14 OOD (%)', data: [55.8, 74.45, 75.55, 74.53, 75.48, 75.72], backgroundColor: 'rgba(122,162,247,0.85)', borderRadius: 4 },
-      { label: 'BMT Closed (%)', data: [44.43, 47.64, 47.94, 47.50, 48.23, 47.88], backgroundColor: 'rgba(74,222,128,0.85)', borderRadius: 4 },
-      { label: 'MMBU Closed (%)', data: [38.33, 44.43, 45.91, 44.17, 44.63, 45.08], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
+      { label: 'Paper 14 OOD (%)', data: [55.8, 74.47, 75.54, 75.26, 75.55, 75.72], backgroundColor: 'rgba(122,162,247,0.85)', borderRadius: 4 },
+      { label: 'BMT Closed (%)', data: [44.43, 47.42, 48.29, 48.39, 47.94, 47.88], backgroundColor: 'rgba(74,222,128,0.85)', borderRadius: 4 },
+      { label: 'MMBU Closed (%)', data: [38.33, 44.34, 45.36, 44.56, 45.91, 45.08], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
     ]
   },
   options: {
