@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-28",
-    "description": "3-seed confirmed & exact LoRA soups: 75.7% OOD, 48.4% BMT (MRI 48.5%), 45.9% MMBU, NIH-CXR noise proved -> v4c_clin",
+    "description": "Pool v4c_clin (zero NIH CXR): 46.0% MMBU record, 48.4% 2-seed BMT (\u00b10.03%), 75.1% OOD, all7 CheX 0.715 + soups",
     "tags": [
       "research"
     ]
