@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-28",
-    "description": "Exact LoRA delta soups: 45.9% MMBU record, 48.2% BMT soup (49.2% s17), 75.6% OOD, 0 MRI forgetting",
+    "description": "Exact LoRA delta soups: 75.7% OOD, 45.9% MMBU, 48.2% BMT (49.2% s17), 0 MRI forgetting, +34.9 visual control",
     "tags": [
       "research"
     ]
