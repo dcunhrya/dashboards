@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-28",
-    "description": "Pool v4c_clin (zero NIH CXR): 46.0% MMBU record, 48.4% 2-seed BMT (\u00b10.03%), 75.1% OOD, all7 CheX 0.715 + soups",
+    "description": "v4c_clin soups & 2x2 factorial: 48.6% BMT record, 46.0% MMBU, 75.4% OOD, zero MRI forgetting (+0.5/+1.2 > base)",
     "tags": [
       "research"
     ]
