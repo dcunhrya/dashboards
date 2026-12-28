@@ -3,9 +3,9 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-28",
-    "description": "Wave 9 complete: 45.7% all-time MMBU record, 49.2% BMT, 75.4% 2-seed OOD; Wave 10 v4b + 3-seed s97 running",
+    "description": "Exact LoRA delta soups: 45.9% MMBU record, 48.2% BMT soup (49.2% s17), 75.6% OOD, 0 MRI forgetting",
     "tags": [
-      "biomed"
+      "research"
     ]
   },
   {
