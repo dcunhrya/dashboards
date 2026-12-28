@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-28 18:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-28 20:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
@@ -207,7 +207,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><strong><code>w9-kl0.5-lrd</code> / <code>w9-kl0.8</code> (2 seeds):</strong> <code>w9-kl0.5-lrd-s17</code> <code>45.71%</code> MMBU; <code>w9-kl0.8</code> <strong><code>0.6983</code> CheXpert</strong> (highest 2-seed <code>v4_clin</code> CheXpert) &amp; <code>s17</code> MMBU MRI <code>46.9%</code> (+2.5 &gt; base); <code>w9-kl0.5-qkvo</code> confirms <code>r64 qv</code> &gt; <code>r32 qkvo</code> on <code>v4_clin</code>.</li>
 <li class="sub"><strong>Full-block fp32 vs LoRA <code>r=16</code> spatial vision ablation DONE:</strong> LoRA <code>r=16</code> (<code>anc0.15-40k</code>: OOD <code>55.6%</code>/<code>48.0%</code> macro, CheXpert VLM <code>0.713</code>) beats full-block fp32 (<code>54.2%</code>/<code>46.4%</code> macro, CheXpert <code>0.699</code>) despite slightly higher probe (<code>0.807</code> vs <code>0.796</code>) — proving low-rank + patch anchor jointly preserve Molmo3&#x27;s connector manifold!</li>
 <li class="sub"><strong>Other standing records:</strong> holdout <code>dev.json</code> <strong><code>72.28%</code> (<code>s17: 74.17%</code>)</strong> (<code>w6-spvis36k-0.25-h</code>); CheXpert <strong><code>0.7398</code> (<code>all7 0.7510</code>)</strong> (<code>w4-spvis0.15-h</code>); zero-shot <code>spatial-vis-v4clin-anc0.25-40k</code> MMBU <strong><code>38.85%</code> (+0.52)</strong>.</li>
-<li><strong>Active Wave 15 (6 active training GPUs + 38 dependent evals &amp; soups queued, 0 errors):</strong> Full <code>anc0.25</code> grand-soup expansion (<code>w15-v4c-anc0.25-kl0.5-s{17,41,97}</code> + <code>w15-v4c-anc0.25-spvis-s{17,41,97}</code>) in lockstep at <code>1000/6000</code> (<code>loss 0.58–0.61</code>, <code>1.70–1.72s/st</code>, ~2h22m left → finish ~20:45 UTC), chaining <code>soup3-v4c-anc0.25-{kl0.5,spvis}</code>, <code>soup6-v4c-anc0.25-grand</code>, and 9-adapter <code>soup9-v4c-anc0.25-grand</code> across all 5 benchmarks!</li>
+<li><strong>Active Wave 15 (6 active training GPUs + 38 dependent evals &amp; soups queued, 0 errors):</strong> Full <code>anc0.25</code> grand-soup expansion (<code>w15-v4c-anc0.25-kl0.5-s{17,41,97}</code> + <code>w15-v4c-anc0.25-spvis-s{17,41,97}</code>) in lockstep at <code>5150–5200/6000</code> (<code>loss 0.35–0.41</code>, <code>1.68–1.74s/st</code>, ~23 min left → finish ~20:46 UTC), chaining <code>soup3-v4c-anc0.25-{kl0.5,spvis}</code>, <code>soup6-v4c-anc0.25-grand</code>, and 9-adapter <code>soup9-v4c-anc0.25-grand</code> across all 5 benchmarks!</li>
 </ul>
 <hr>
 <h2 id="2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, <code>rank64+last36</code>)</h2>
@@ -1247,6 +1247,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <th style="text-align:left">Done</th>
 <th style="text-align:left">Next</th>
 </tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>12-28 20:23</strong></td>
+<td style="text-align:left"><strong>Wave 14 per-modality mechanism analysis logged (<code>RESEARCH_LOG.md</code>) &amp; Wave 15 entering final 13% (<code>5150–5200/6000</code>, <code>0</code> errors):</strong> <code>2.36 MB</code> spatial ViT LoRA specifically breaks frozen-vision ceilings on non-web biomedical modalities (<code>soup3-anc0.25/0.15</code> vs <code>soup3-frozen</code>: BMT Cytology/Hematology <code>+3.9/+4.7</code>, MMBU Light Microscopy <code>+4.0/+3.2</code>, BMT EM <code>+4.0</code>, Fundus <code>+1.0/+3.2</code>, X-Ray <code>+2.0/+1.2</code>, OOD <code>MitoLab TEM</code> <code>+4.2</code>, <code>NuInsSeg</code> <code>+2.7</code>), while <code>anc0.25</code> preserves frozen MMBU Ultrasound (<code>45.0%</code> vs <code>37.5%</code> at <code>anc0.15</code>) &amp; BMT MRI (<code>45.9%</code> vs <code>44.6%</code>).</td>
+<td style="text-align:left">Wave 15 finishes training ~20:46 UTC → all 30 individual evals + <code>soup3/6/9-v4c-anc0.25-grand</code> across all 5 benchmarks (~20:50–21:15 UTC)!</td>
+</tr>
 <tr>
 <td style="text-align:left"><strong>12-28 18:23</strong></td>
 <td style="text-align:left"><strong>WAVE 14 COMPLETE (0 ERRORS) — DEFINITIVE 3×3 + 3-SOUP FROZEN VS SPATIAL VISION VERDICT + TWO NEW ALL-TIME RECORDS!</strong> <code>soup3-v4c-anc0.25-lrd</code> shatters <strong>BOTH multi-seed/soup BMT (<code>48.84%</code>, <code>+1.04</code> &gt; frozen soup) &amp; MMBU (<code>46.02%</code>, FIRST SOUP &gt;46%!)</strong>; <code>w14-v4c-anc0.25-lrd-s17</code> sets <strong>single-model MMBU record (<code>46.09%</code>)</strong>. Monotonic BMT dose-response (<code>n=3</code>): Frozen <code>46.60±0.19%</code> → <code>anc0.25</code> <code>47.84±0.28%</code> (<code>+1.24</code>) → <code>anc0.15</code> <code>48.26±0.17%</code> (<code>+1.66</code>, <code>p&lt;0.001</code>; Fundus <code>+5.3</code>, XR <code>+2.4</code>, Histo <code>+2.0</code>). Grey controls verified exact/below chance. Launched Wave 15 (<code>w15-v4c-anc0.25-{kl0.5,spvis}</code> × 3 seeds, now at <code>1000/6000</code>, <code>6/50</code> GPUs).</td>
