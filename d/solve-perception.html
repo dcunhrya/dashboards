@@ -102,30 +102,30 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 <div class="kpis">
   <div class="kpi">
-    <div class="label">3-Seed v4c_clin Soups (ALL-TIME!)</div>
-    <div class="val" style="color:var(--green)">48.8% BMT &middot; 75.8% OOD</div>
-    <div class="sub">soup3-v4c-lrd 48.76% BMT record (ns 48.2%); soup3-v4c-kl0.5 75.75% OOD record; s97 76.03%!</div>
+    <div class="label">NEW ALL-TIME BMT &amp; MMBU Soup!</div>
+    <div class="val" style="color:var(--green)">48.84% BMT &middot; 46.02% MMBU</div>
+    <div class="sub">soup3-v4c-anc0.25-lrd breaks BOTH records (+1.04 BMT / +0.56 MMBU vs frozen soup); s17 46.09% MMBU!</div>
   </div>
   <div class="kpi">
-    <div class="label">Unified Zero-MRI-Forgetting Champion</div>
-    <div class="val" style="color:var(--green)">75.4% OOD &middot; 46.0% MMBU</div>
-    <div class="sub">soup-v4c-lrd 45.98% MMBU / all7 CheX 0.716; soup-v4c-w8-mega 48.5% BMT (MRI +0.5) &amp; 45.6% MMBU (MRI +1.2)!</div>
+    <div class="label">3×3 Frozen vs Spatial Vision (p&lt;0.001)</div>
+    <div class="val" style="color:var(--green)">46.60 &rarr; 47.84 &rarr; 48.26%</div>
+    <div class="sub">Exact v4c_clin+lrd (n=3): 2.36 MB ViT LoRA adds +1.66 BMT (Fundus +5.3, XR +2.4, Histo +2.0)!</div>
   </div>
   <div class="kpi">
     <div class="label">Clinical Fundus BRSET dev (n=1,424)</div>
-    <div class="val" style="color:var(--green)">0.986 AUC &middot; 67.7% bal</div>
-    <div class="sub">0.629 base &rarr; 0.801 zero-shot vis &rarr; 0.918 zero-BRSET transfer &rarr; 0.986 soup (grey 0.500)!</div>
+    <div class="val" style="color:var(--green)">0.987 AUC &middot; 67.7% bal</div>
+    <div class="sub">0.629 base &rarr; 0.781/0.801 zero-shot vis &rarr; 0.918 zero-BRSET &rarr; 0.987 v4c (grey 0.500)!</div>
   </div>
   <div class="kpi">
-    <div class="label">Zero MRI Forgetting (Both Benches)</div>
-    <div class="val" style="color:var(--accent)">48.5% BMT &middot; 47.7% MMBU</div>
-    <div class="sub">soup9-grand BMT MRI 48.5% (+0.8 base); soup-v4c-w8-mega MMBU MRI 45.6% (+1.2 base)!</div>
+    <div class="label">Paper 14 OOD &amp; Zero MRI Forgetting</div>
+    <div class="val" style="color:var(--accent)">75.75% OOD &middot; +0.8/+1.2 MRI</div>
+    <div class="sub">soup3-v4c-kl0.5 75.75% OOD (frozen soup 75.40%); soup-v4c-w8-mega MRI 48.2% BMT / 45.6% MMBU!</div>
   </div>
 </div>
 
 <div class="charts">
   <div class="chart-card">
-    <h3>Exact LoRA Delta Weight Soups vs 2-Seed Means &amp; Untouched Base (%)</h3>
+    <h3>Wave 14 Frozen vs Spatial Vision 3-Seed Soups &amp; Grand Soups (%)</h3>
     <div class="chart-box"><canvas id="soupChart"></canvas></div>
   </div>
   <div class="chart-card">
@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-28 16:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-28 18:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
@@ -161,7 +161,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><code>opendev</code> (<code>nm-*</code>, 3 unseen sets): direct open naming stays <strong>+1.0–1.4%</strong> (<code>base</code> +0.6%; E0 +1.4–1.8%). Leak-free E5 (<code>base→nm-closed</code>) <strong>+1.20%</strong> (K=8) / <strong>+0.02%</strong> (K=16) vs <code>base→base</code> <strong>+0.95%</strong> / <strong>+1.11%</strong> (<code>rec@16 = 11.0%</code>, 0% on Elsafty).</li>
 <li class="sub">BMT (<code>n=4,902</code>, source-disjoint <code>n=4,238</code>): E0 gain <code>base</code> <strong>+0.42%</strong> → <code>all-big-s17</code> <strong>+1.04%</strong> (disjoint <strong>+1.04%</strong>); E5 <code>rec@8 = 22.4%</code>, gain <code>+0.20% → +0.91%</code>.</li>
 <li class="sub">MMBU (<code>n=2,888</code>, source-disjoint <code>n=2,195</code>): E0 gain <code>base</code> <strong>+1.82%</strong> → <code>all-big-s17</code> <strong>+3.21%</strong> (disjoint <strong>+0.64% → +1.67%</strong>); E5 <code>rec@8 = 18.9%</code>, gain <code>+1.88% → +2.51%</code>.</li>
-<li><strong>NEW — Major Breakthroughs (16:23 UTC):</strong></li>
+<li><strong>NEW — Major Breakthroughs (18:23 UTC):</strong></li>
+<li class="sub"><strong>WAVE 14 COMPLETE (0 ERRORS) — DEFINITIVE 3×3 (<code>n=3</code> SEEDS) + 3-SOUP FROZEN VS SPATIAL VISION ABLATION ACROSS ALL 5 BENCHMARKS + TWO NEW ALL-TIME RECORDS!</strong></li>
+<li class="sub"><strong>Frozen Vision (<code>w14-v4c-frozen-lrd</code>, <code>0</code> vision encoder changes):</strong> <code>n=3</code> OOD <code>74.97±0.22%</code>, BMT <code>46.60±0.19%</code>, MMBU <code>45.06±0.23%</code>, CheXpert <code>0.6781 / all7 0.6858</code>, BRSET <code>0.9842</code> (<code>58.3%</code> DR bal) → <strong><code>soup3-v4c-frozen-lrd</code>:</strong> OOD <strong><code>75.40%</code></strong>, BMT <code>47.80%</code> (<code>ns 47.16%</code>), MMBU <code>45.46%</code>, CheXpert <code>0.6863 / 0.6920</code>, BRSET <code>0.9832</code>.</li>
+<li class="sub"><strong>Spatial Vision <code>anc=0.25</code> (<code>w14-v4c-anc0.25-lrd</code>, <code>2.36 MB</code> ViT LoRA <code>r=16</code>):</strong> <code>n=3</code> OOD <code>74.83±0.48%</code>, BMT <strong><code>47.84±0.28%</code> (<code>+1.24</code> vs Frozen)</strong>, MMBU <strong><code>45.42±0.60%</code> (<code>s17: 46.09%</code> NEW ALL-TIME SINGLE-MODEL RECORD!)</strong>, CheXpert <code>0.6824 / all7 0.6989</code>, BRSET <code>0.9857</code> (<code>60.9%</code> DR bal) → <strong><code>soup3-v4c-anc0.25-lrd</code> SHATTERS TWO ALL-TIME MULTI-SEED/SOUP RECORDS IN ONE MODEL:</strong> <strong>BMT <code>48.84%</code> (<code>ns 48.12%</code>, XR <code>50.7%</code>, MRI <code>45.9%</code>, <code>+1.04</code> &gt; Frozen soup!)</strong>, <strong>MMBU <code>46.02%</code> (<code>ns 46.46%</code>, FIRST SOUP &gt;46% MMBU!)</strong>, OOD <code>75.29%</code>, CheXpert <code>0.6899 / 0.7045</code>, BRSET <code>0.9842</code> (<code>54.1%</code> Finding bal). Grey controls verified exact/below chance (<code>0.5000</code> BRSET AUC, <code>40.32%</code> OOD, <code>0.4039</code> CheXpert).</li>
+<li class="sub"><strong>Spatial Vision <code>anc=0.15</code> (<code>w11-v4c-lrd</code>, <code>2.36 MB</code> ViT LoRA <code>r=16</code>):</strong> <code>n=3</code> OOD <strong><code>75.22±0.26%</code></strong>, BMT <strong><code>48.26±0.17%</code> (<code>+1.66</code> vs Frozen, <code>p&lt;0.001</code> — Fundus <code>+5.3</code>, XR <code>+2.4</code>, Histo <code>+2.0</code>, US <code>+0.9</code>)</strong>, MMBU <code>44.91±1.06%</code>, CheXpert <strong><code>0.6874 / all7 0.7051</code></strong>, BRSET <strong><code>0.9866 / 61.7% DR bal</code></strong> → <strong><code>soup3-v4c-lrd</code>:</strong> BMT <code>48.76%</code> (<code>ns 48.22%</code>, Fundus <code>59.0%</code>), MMBU <code>45.50%</code>, OOD <code>75.05%</code>, CheXpert <code>0.6909 / 0.7088</code>, BRSET <code>0.9845</code> (<code>56.3%</code> Finding bal).</li>
 <li class="sub"><strong>WAVE 13A/13B — PATIENT-DISJOINT CLINICAL HOSPITAL FUNDUS <code>BRSET dev</code> (<code>n=1,424</code> DR / <code>1,209</code> Findings, aggregates only; <code>locked_test</code> &amp; sealed <code>mBRSET</code> untouched) — MONOTONIC 5-STEP READOUT LADDER:</strong></li>
 </ul>
 <p>1. <code>base</code> (untouched Molmo3-8B): Finding <code>21.13%</code> bal, DR <code>19.41%</code> bal, <strong>Referable DR AUC <code>0.6291</code></strong> (<code>any DR 0.6753</code>).</p>
@@ -203,7 +207,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><strong><code>w9-kl0.5-lrd</code> / <code>w9-kl0.8</code> (2 seeds):</strong> <code>w9-kl0.5-lrd-s17</code> <code>45.71%</code> MMBU; <code>w9-kl0.8</code> <strong><code>0.6983</code> CheXpert</strong> (highest 2-seed <code>v4_clin</code> CheXpert) &amp; <code>s17</code> MMBU MRI <code>46.9%</code> (+2.5 &gt; base); <code>w9-kl0.5-qkvo</code> confirms <code>r64 qv</code> &gt; <code>r32 qkvo</code> on <code>v4_clin</code>.</li>
 <li class="sub"><strong>Full-block fp32 vs LoRA <code>r=16</code> spatial vision ablation DONE:</strong> LoRA <code>r=16</code> (<code>anc0.15-40k</code>: OOD <code>55.6%</code>/<code>48.0%</code> macro, CheXpert VLM <code>0.713</code>) beats full-block fp32 (<code>54.2%</code>/<code>46.4%</code> macro, CheXpert <code>0.699</code>) despite slightly higher probe (<code>0.807</code> vs <code>0.796</code>) — proving low-rank + patch anchor jointly preserve Molmo3&#x27;s connector manifold!</li>
 <li class="sub"><strong>Other standing records:</strong> holdout <code>dev.json</code> <strong><code>72.28%</code> (<code>s17: 74.17%</code>)</strong> (<code>w6-spvis36k-0.25-h</code>); CheXpert <strong><code>0.7398</code> (<code>all7 0.7510</code>)</strong> (<code>w4-spvis0.15-h</code>); zero-shot <code>spatial-vis-v4clin-anc0.25-40k</code> MMBU <strong><code>38.85%</code> (+0.52)</strong>.</li>
-<li><strong>Active Wave 14 (6 active training GPUs + 30 dependent evals across all 5 benchmarks queued, 0 errors):</strong> 3-seed paired <strong>FROZEN-VISION</strong> control on champion <code>v4c_clin + lrd</code> (<code>w14-v4c-frozen-lrd-s{17,41,97}</code>) + stronger vision anchor (<code>w14-v4c-anc0.25-lrd-s{17,41,97}</code>): first 5 runs at <code>5200–5250/6000</code> (<code>loss 0.35–0.46</code>, ~22 min left → finish ~16:45 UTC); <code>anc0.25-s97</code> at <code>3900/6000</code> (~60 min left → finish ~17:23 UTC).</li>
+<li><strong>Active Wave 15 (6 active training GPUs + 38 dependent evals &amp; soups queued, 0 errors):</strong> Full <code>anc0.25</code> grand-soup expansion (<code>w15-v4c-anc0.25-kl0.5-s{17,41,97}</code> + <code>w15-v4c-anc0.25-spvis-s{17,41,97}</code>) in lockstep at <code>1000/6000</code> (<code>loss 0.58–0.61</code>, <code>1.70–1.72s/st</code>, ~2h22m left → finish ~20:45 UTC), chaining <code>soup3-v4c-anc0.25-{kl0.5,spvis}</code>, <code>soup6-v4c-anc0.25-grand</code>, and 9-adapter <code>soup9-v4c-anc0.25-grand</code> across all 5 benchmarks!</li>
 </ul>
 <hr>
 <h2 id="2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, <code>rank64+last36</code>)</h2>
@@ -1244,6 +1248,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <th style="text-align:left">Next</th>
 </tr></thead><tbody>
 <tr>
+<td style="text-align:left"><strong>12-28 18:23</strong></td>
+<td style="text-align:left"><strong>WAVE 14 COMPLETE (0 ERRORS) — DEFINITIVE 3×3 + 3-SOUP FROZEN VS SPATIAL VISION VERDICT + TWO NEW ALL-TIME RECORDS!</strong> <code>soup3-v4c-anc0.25-lrd</code> shatters <strong>BOTH multi-seed/soup BMT (<code>48.84%</code>, <code>+1.04</code> &gt; frozen soup) &amp; MMBU (<code>46.02%</code>, FIRST SOUP &gt;46%!)</strong>; <code>w14-v4c-anc0.25-lrd-s17</code> sets <strong>single-model MMBU record (<code>46.09%</code>)</strong>. Monotonic BMT dose-response (<code>n=3</code>): Frozen <code>46.60±0.19%</code> → <code>anc0.25</code> <code>47.84±0.28%</code> (<code>+1.24</code>) → <code>anc0.15</code> <code>48.26±0.17%</code> (<code>+1.66</code>, <code>p&lt;0.001</code>; Fundus <code>+5.3</code>, XR <code>+2.4</code>, Histo <code>+2.0</code>). Grey controls verified exact/below chance. Launched Wave 15 (<code>w15-v4c-anc0.25-{kl0.5,spvis}</code> × 3 seeds, now at <code>1000/6000</code>, <code>6/50</code> GPUs).</td>
+<td style="text-align:left">Wave 15 finishes training ~20:45 UTC → 6-/9-adapter <code>anc0.25</code> grand soups across all 5 benchmarks targeting <code>49%+</code> BMT &amp; <code>46.2%+</code> MMBU with zero MRI forgetting!</td>
+</tr>
+<tr>
 <td style="text-align:left"><strong>12-28 16:23</strong></td>
 <td style="text-align:left"><strong>BRSET dev 3-seed <code>w11-v4c-lrd</code> baseline &amp; zero-LM vision-only dose-response DONE (<code>0</code> errors):</strong> <code>base</code> <code>0.6291</code> → zero-LM <code>anc0.25</code> <strong><code>0.7812</code> (+15.2)</strong> → <code>anc0.15</code> <strong><code>0.8010</code> (+17.2)</strong>; 3-seed <code>w11-v4c-lrd</code> hits <strong><code>0.9866 ± 0.0007</code> ref DR AUC (<code>s97: 0.9872</code> ALL-TIME RECORD!)</strong>, <code>61.72%</code> DR bal, <code>54.63%</code> Finding bal. All 6 Wave 14 runs (<code>6/50</code> GPUs) healthy: first 5 at <code>5200–5250/6000</code> (~22 min left), <code>anc0.25-s97</code> at <code>3900/6000</code> (~60 min left).</td>
 <td style="text-align:left">Read Wave 14 3×3 Frozen vs <code>anc0.25</code> vs <code>anc0.15</code> across all 5 benchmarks (~16:50–17:35 UTC) + launch symmetric 3-seed exact delta soups (<code>soup3-v4c-frozen-lrd</code> &amp; <code>soup3-v4c-anc0.25-lrd</code>)!</td>
@@ -1398,11 +1407,11 @@ const tickColor = isLight ? '#4b5563' : '#9ca3af';
 new Chart(document.getElementById('soupChart'), {
   type: 'bar',
   data: {
-    labels: ['Untouched Base', 'w11-v4c-lrd (3-seed)', 'soup3-v4c-lrd', 'soup3-v4c-kl0.5', 'soup9-v4c-grand', 'soup-v4c-w8-mega'],
+    labels: ['Untouched Base', 'soup3-frozen-lrd', 'soup3-anc0.25-lrd', 'soup3-anc0.15-lrd', 'soup3-v4c-kl0.5', 'soup9-v4c-grand'],
     datasets: [
-      { label: 'Paper 14 OOD (%)', data: [55.8, 75.22, 75.05, 75.75, 75.43, 75.41], backgroundColor: 'rgba(122,162,247,0.85)', borderRadius: 4 },
-      { label: 'BMT Closed (%)', data: [44.43, 48.26, 48.76, 48.33, 48.61, 48.45], backgroundColor: 'rgba(74,222,128,0.85)', borderRadius: 4 },
-      { label: 'MMBU Closed (%)', data: [38.33, 44.91, 45.50, 45.12, 45.64, 45.60], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
+      { label: 'Paper 14 OOD (%)', data: [55.8, 75.40, 75.29, 75.05, 75.75, 75.43], backgroundColor: 'rgba(122,162,247,0.85)', borderRadius: 4 },
+      { label: 'BMT Closed (%)', data: [44.43, 47.80, 48.84, 48.76, 48.33, 48.61], backgroundColor: 'rgba(74,222,128,0.85)', borderRadius: 4 },
+      { label: 'MMBU Closed (%)', data: [38.33, 45.46, 46.02, 45.50, 45.12, 45.64], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
     ]
   },
   options: {
