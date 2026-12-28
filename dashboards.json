@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-28",
-    "description": "3-seed v4c_clin & 3-seed soups: 48.8% BMT record, 75.8% OOD record (s97 76.0%), 46.0% MMBU, 0 MRI forgetting",
+    "description": "Clinical BRSET dev 0.986 AUC (0.629 base -> 0.801 vis -> 0.918 zero-BRSET -> 0.986 soup) + 48.8% BMT / 75.8% OOD / 46.0% MMBU",
     "tags": [
       "research"
     ]
