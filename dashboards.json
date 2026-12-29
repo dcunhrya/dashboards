@@ -1,5 +1,14 @@
 [
   {
+    "title": "Solve Perception \u2014 Molmo3-8B Realignment",
+    "path": "d/solve-perception.html",
+    "date": "2026-12-29",
+    "description": "Open-VQA + Closed-VQA realignment leaderboard (Swap-GRPO 27.22% MMBU Open), 4-point vision-anchor & KL Pareto curves, and clinical benchmarks",
+    "tags": [
+      "solve-perception"
+    ]
+  },
+  {
     "title": "Decision Models vs. Multimodal Embeddings",
     "path": "d/dm-v-embedding.html",
     "date": "2026-12-29",
@@ -7,15 +16,6 @@
     "tags": [
       "research",
       "embeddings"
-    ]
-  },
-  {
-    "title": "Solve Perception \u2014 Molmo3-8B Realignment",
-    "path": "d/solve-perception.html",
-    "date": "2026-12-29",
-    "description": "Open-VQA + Closed-VQA realignment leaderboard, 4-point vision-anchor & KL Pareto curves, and clinical benchmarks",
-    "tags": [
-      "solve-perception"
     ]
   },
   {
