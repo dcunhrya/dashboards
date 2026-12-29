@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-29 10:23 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-29 10:26 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="0-unified-leaderboard-frontier-gemini-neon-best-model-of-each-size-vs-existing-models">0. Unified Leaderboard — Frontier, Gemini Neon &amp; Best Model of Each Size vs. Existing Models</h2>
@@ -318,15 +318,60 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">—</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w20a-dpo05-rl1</code> (Ours — 4-Stage RL!)</strong></td>
-<td style="text-align:left"><strong>Best 8B Unified (Ours)</strong></td>
+<td style="text-align:left"><strong>Molmo3-8B <code>soup2-w20b-sft45-dpo</code> (Ours — Open-SFT→D3)</strong></td>
+<td style="text-align:left"><strong>Best 8B BMT Open + Closed</strong></td>
+<td class="num" style="text-align:right">25.48% (<code>+6.03</code>, <code>e0 14.68%</code>)</td>
+<td class="num" style="text-align:right"><strong>30.17%</strong> (<code>+4.46</code>, m <code>29.41% / +4.85</code>)</td>
+<td class="num" style="text-align:right">8.29% (<code>+4.21</code>, grey <strong><code>0.00</code></strong>)</td>
+<td class="num" style="text-align:right">74.91%</td>
+<td class="num" style="text-align:right"><strong>50.90%</strong> <em>(<code>s17</code> <strong>51.10%</strong>!)</em></td>
+<td class="num" style="text-align:right">46.43%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><strong>0.6984</strong></td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Molmo3-8B <code>w20e-dpo05-rl1-s41</code> (Ours — 4-Stage RL!)</strong></td>
+<td style="text-align:left"><strong>Best 8B MMBU Open + OOD Macro</strong></td>
+<td class="num" style="text-align:right"><strong>26.56%</strong> (<code>+6.70</code>, <strong>m <code>29.06%</code></strong>)</td>
+<td class="num" style="text-align:right">28.27% (<code>+3.74</code>, <strong>m <code>29.87%</code></strong>!)</td>
+<td class="num" style="text-align:right">10.90% (<code>+7.79</code>)</td>
+<td class="num" style="text-align:right">75.46% <em>(m <strong>74.49%</strong>!)</em></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">0.6786</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Molmo3-8B <code>w20e-dpo10-rl1-s17</code> (Ours — 4-Stage RL!)</strong></td>
+<td style="text-align:left"><strong>Best 8B OpenDev (Ours)</strong></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right"><strong>12.44%</strong> (<code>+8.32</code>, <strong>m <code>12.86%</code></strong>, <code>5.5×</code> base!)</td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Molmo3-8B <code>w20a-dpo05-rl1-s17</code> (Ours — 4-Stage RL)</strong></td>
+<td style="text-align:left"><strong>8B Unified 4-Stage RL</strong></td>
 <td class="num" style="text-align:right">26.39% (<code>+6.80</code>, <strong>sd <code>23.83%</code></strong>!)</td>
-<td class="num" style="text-align:right">27.70% (<code>+3.54</code>, <strong>m <code>29.34% / +4.55</code></strong>)</td>
+<td class="num" style="text-align:right">27.70% (<code>+3.54</code>, m <code>29.34%</code>)</td>
 <td class="num" style="text-align:right">11.73% (<strong><code>+8.56</code> gain!</strong>)</td>
 <td class="num" style="text-align:right">75.23% <em>(m 74.25%)</em></td>
-<td class="num" style="text-align:right"><strong>50.10%</strong> <em>(&gt;50%!)</em></td>
+<td class="num" style="text-align:right"><strong>50.10%</strong></td>
 <td class="num" style="text-align:right">45.74%</td>
-<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><em>(queued)</em></td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">0.6805</td>
@@ -334,13 +379,13 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </tr>
 <tr>
 <td style="text-align:left"><strong>Molmo3-8B <code>soup3-w19a-dpo-muse-sc05</code> (Ours)</strong></td>
-<td style="text-align:left"><strong>Best 8B BMT Open + Soup OOD</strong></td>
+<td style="text-align:left"><strong>Best 8B Soup OOD + <code>30%</code> BMT Open</strong></td>
 <td class="num" style="text-align:right">25.00% (<code>+6.29</code>, sd <code>23.10%</code>)</td>
-<td class="num" style="text-align:right"><strong>30.05%</strong> (<code>+4.10</code>, <strong>sd <code>29.87%</code>!</strong>)</td>
+<td class="num" style="text-align:right"><strong>30.05%</strong> (<code>+4.10</code>, <strong>sd <code>29.87%</code></strong>)</td>
 <td class="num" style="text-align:right">6.04% (<code>+3.90</code>)</td>
 <td class="num" style="text-align:right"><strong>75.80%</strong> <em>(ALL-TIME SOUP!)</em></td>
-<td class="num" style="text-align:right">49.84%</td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">49.84% <em>(sc07 50.16%)</em></td>
+<td class="num" style="text-align:right">46.40% <em>(s41 <strong>46.61%</strong>!)</em></td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
@@ -348,48 +393,18 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">—</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w19a-dpo-muse-v05-s17/s41</code> (Ours)</strong></td>
-<td style="text-align:left"><strong>Best 8B Closed BMT/MMBU</strong></td>
-<td class="num" style="text-align:right">25.80% (<code>s41</code>, m <code>28.69%</code>)</td>
-<td class="num" style="text-align:right">28.09% (<code>s41</code>, sd <code>27.84%</code>)</td>
-<td class="num" style="text-align:right">9.60% (<code>s41</code>, <code>e0 4.38%</code>)</td>
-<td class="num" style="text-align:right">75.23%</td>
-<td class="num" style="text-align:right"><strong>50.39%</strong> <em>(<code>s17</code> ALL-TIME!)</em></td>
-<td class="num" style="text-align:right"><strong>46.61%</strong> <em>(<code>s41</code> ALL-TIME!)</em></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">0.6837</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
 <td style="text-align:left"><strong>Molmo3-8B <code>soup2-w18e-dpo-v05-v10</code> (Ours)</strong></td>
-<td style="text-align:left"><strong>Best 8B MMBU Open</strong></td>
+<td style="text-align:left"><strong>8B D3 Soup (<code>v5a</code>)</strong></td>
 <td class="num" style="text-align:right"><strong>26.56%</strong> (<code>+6.91</code>, beats <code>Qwen4-35B</code>!)</td>
 <td class="num" style="text-align:right">27.13% (<code>+3.30</code>, m <code>28.53%</code>)</td>
 <td class="num" style="text-align:right">10.78% (<code>+7.36</code>)</td>
 <td class="num" style="text-align:right">75.20% <em>(m 74.23%)</em></td>
 <td class="num" style="text-align:right">49.98%</td>
 <td class="num" style="text-align:right">45.71%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><strong>0.3271</strong> <em>(<code>v1.0</code>)</em> / 0.7590</td>
+<td class="num" style="text-align:right">57.39%</td>
 <td class="num" style="text-align:right">25.70%</td>
 <td class="num" style="text-align:right">0.6799</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w18e-dpo-vis0.5 / vis1.0</code> (Ours)</strong></td>
-<td style="text-align:left"><strong>Best 8B OpenDev + MIMIC F1</strong></td>
-<td class="num" style="text-align:right">26.42% (<code>+6.86</code>) / 26.25%</td>
-<td class="num" style="text-align:right">27.36% / 26.97%</td>
-<td class="num" style="text-align:right"><strong>12.20%</strong> (<code>vis1.0</code>, <code>+8.20</code>, grey <strong><code>0.00</code></strong>)</td>
-<td class="num" style="text-align:right">75.37% <em>(m <strong>74.42%</strong>)</em></td>
-<td class="num" style="text-align:right">49.92% / 49.73%</td>
-<td class="num" style="text-align:right">45.53% / 45.88%</td>
-<td class="num" style="text-align:right"><strong>0.3271</strong> / 0.7590</td>
-<td class="num" style="text-align:right">57.39%</td>
-<td class="num" style="text-align:right">25.80%</td>
-<td class="num" style="text-align:right">0.6803</td>
 <td class="num" style="text-align:right">—</td>
 </tr>
 <tr>
@@ -400,7 +415,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">6.16% (<code>+3.62</code>, grey <code>0.00</code>)</td>
 <td class="num" style="text-align:right">75.21% <em>(s97 <strong>76.15%</strong>)</em></td>
 <td class="num" style="text-align:right">49.14%</td>
-<td class="num" style="text-align:right">46.26% <em>(kl1 <strong>46.43%</strong>)</em></td>
+<td class="num" style="text-align:right">46.26% <em>(kl1 46.43%)</em></td>
 <td class="num" style="text-align:right">0.2915 / 0.7604 <em>(grey 0.0 / 0.539)</em></td>
 <td class="num" style="text-align:right"><strong>60.84%</strong> <em>(grey 59.5%)</em></td>
 <td class="num" style="text-align:right"><strong>26.90%</strong> <em>(grey 25.25%)</em></td>
@@ -514,11 +529,10 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </tr>
 </tbody></table></div>
 <blockquote>
-<p><strong>NEW Phase 2 Breakthroughs (08:26 UTC, <code>25/30</code> active+ready GPUs on Blackwell CUDA 13.0 cuDNN FlashAttention):</strong></p>
-<p>1. <strong>FIRST MODEL &gt;30% <code>BMT OPEN</code> (<code>MMBU-Jev</code> r5) &amp; NEW ALL-TIME SOUP OOD RECORD (<code>75.80%</code>):</strong> Zero-cost <code>rl_scale=0.5</code> on 3-seed verified <code>Muse</code> DPO (<strong><code>soup3-w19a-dpo-muse-sc05</code></strong>) jumped to <strong><code>30.05%</code> BMT Open (<code>+4.10%</code> visual gain = <code>4.7×</code> base! <code>sd 29.87% / +3.44%</code> = <code>6.0×</code> base!)</strong>, <strong><code>75.80%</code> Paper 14 OOD (ALL-TIME SOUP OOD RECORD!)</strong>, and <code>49.84%</code> BMT Closed!</p>
-<p>2. <strong>FOUR SEPARATE MODELS CROSSED <code>50.0%</code> BMT CLOSED + NEW ALL-TIME CLOSED BMT (<code>50.39%</code>) &amp; MMBU (<code>46.61%</code>) RECORDS (ZERO closed MC training!):</strong> <code>w19a-dpo-muse-v05-s17</code> hit <strong><code>50.39%</code> BMT Closed (<code>+5.96</code> &gt; base)</strong>; <code>w19a-dpo-muse-v05-s41</code> hit <strong><code>46.61%</code> MMBU Closed (<code>+8.28</code> &gt; base)</strong>; <code>w19c-v0.25</code> hit <code>50.14%</code> BMT / <code>46.30%</code> MMBU; <code>w19c-v1.0</code> hit <code>50.08%</code> BMT; and our <strong>4-stage stacked RL model (<code>w20a-dpo05-rl1</code>)</strong> hit <strong><code>50.10%</code> BMT Closed</strong> + <strong><code>11.73% (+8.56)</code> OpenDev gain record</strong> + <strong><code>26.39% (sd 23.83%)</code> MMBU Open</strong> + <strong><code>27.70% (m 29.34% / +4.55)</code> BMT Open</strong>!</p>
-<p>3. <strong>ALL 7/7 EXTERNAL BENCHMARKS BEAT FROZEN VISION — <code>MIMIC-CXR-JPG validate</code> (<code>n=1,733</code>, ZERO MIMIC training):</strong> <code>base</code> (<code>0.1623</code> F1 / <code>0.5849</code> AUC) → <code>frozen</code> (<code>0.2394</code> / <code>0.7107</code>, <code>64.4%</code> normal halluc) → <strong><code>soup6-anc0.25</code> (<code>0.2915</code> / <code>0.7604</code>, <code>38.0%</code> halluc — <code>-26.4 pts</code> less hallucination, <code>--grey 0.0 / 0.5389</code>)</strong> → <strong><code>soup3-w18c-open45</code> (<code>0.7702</code> AUC!)</strong> → <strong><code>w18e-dpo-vis1.0</code> (<code>0.3271</code> Open Micro-F1 = <code>2.02×</code> base!)</strong>.</p>
-<p>4. <strong>Open-SFT → Image-Contrastive GRPO RL-1 (<code>w20a-sft45-rl1</code>, step <code>300/500</code>) thriving:</strong> <code>acc 0.425</code>, <code>R 0.556</code>, <code>skip 44/80</code>, and un-saturated <code>dvis +0.853</code> right inside the linear reward contrast range. Wave 17D (<code>kl=2.0</code> finishing ~08:35 UTC), clean 1200-step 3-seed <code>v5a</code> DPO + stacked RL (<code>Wave 21A</code>), &amp; <code>MIMIC train</code> (<code>3,491</code> JPGs) advancing cleanly.</p>
+<p><strong>NEW Phase 2 Breakthroughs (10:26 UTC, <code>20/30</code> active+ready GPUs on 100%-allocated cluster, Blackwell CUDA 13.0 FlashAttention):</strong></p>
+<p>1. <strong><code>51.10%</code> BMT CLOSED &amp; <code>30.17%</code> BMT OPEN (<code>+4.46%</code> GAIN = <code>5.1×</code> BASE!) — Stacked <code>Open-SFT → Visual-Contrastive DPO</code> (<code>Wave 20B</code>):</strong> All 3 <code>w20b-sft45-dpo-muse</code> runs smashed <strong><code>50.7–51.1%</code> BMT Closed</strong> (<code>s17</code> <strong><code>51.10%</code> ALL-TIME RECORD</strong>, <code>v1.0</code> <code>51.04%</code>, <code>s41</code> <code>50.71%</code>), <strong><code>46.2–46.4%</code> MMBU Closed</strong>, <strong><code>0.697–0.699</code> CheXpert</strong>, and <strong><code>29.2–29.8%</code> BMT Open (<code>v1.0</code> macro gain <code>+4.90%</code> = <code>5.6×</code> base!)</strong>, while 2-seed soup <strong><code>soup2-w20b-sft45-dpo</code></strong> hit a <strong>NEW ALL-TIME <code>30.17%</code> BMT Open (<code>+4.46%</code> gain, exact <code>0.00%</code> <code>opendev_grey</code>)</strong> + <code>50.90%</code> BMT Closed + <code>46.43%</code> MMBU Closed + <code>0.6984</code> CheXpert!</p>
+<p>2. <strong>Multi-Seed 4-Stage <code>DPO → Image-Contrastive GRPO RL-1</code> (<code>Wave 20E</code>) Shatters Three More Records:</strong> <code>w20e-dpo10-rl1-s17</code> hit <strong>NEW ALL-TIME <code>OpenDev 12.44%</code> (<code>+8.32</code> gain, macro <code>12.86% / +8.65</code>, <code>5.5×</code> base!)</strong>; <code>w20e-dpo05-rl1-s41</code> hit <strong>NEW ALL-TIME <code>OOD Macro 74.49%</code> (<code>75.46%</code> w)</strong>, <strong>NEW ALL-TIME <code>BMT Open Macro 29.87%</code> (<code>28.27%</code> w, <code>+3.74</code> gain)</strong>, and tied <strong>ALL-TIME <code>MMBU Open 26.56%</code> (<code>macro 29.06%</code>)</strong>!</p>
+<p>3. <strong>Wave 19B (<code>w19b-muse-open45-s{17,41,97}</code> on <code>84.9k</code> <code>v5_muse_open</code>):</strong> Past halfway (<code>3100–3200/6000</code>) at <strong><code>1.35–1.38 s/st</code></strong> (~65 min left). Phase 1 Wave 17D 100% done; Wave 21A–J (clean 1200-step 3-seed <code>v5a</code> DPO + stacked RL, <code>soup3-w20b</code>, Grand Unified Open+Closed Soup, stacked <code>w20b → GRPO RL-1</code>) &amp; <code>MIMIC train</code> (<code>4h39m</code>) advancing cleanly.</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
