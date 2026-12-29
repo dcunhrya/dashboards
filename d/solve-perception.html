@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-29 03:04 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-29 04:23 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="0-unified-leaderboard-frontier-gemini-neon-best-model-of-each-size-vs-existing-models">0. Unified Leaderboard — Frontier, Gemini Neon &amp; Best Model of Each Size vs. Existing Models</h2>
@@ -225,11 +225,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">—</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Muse-Glimmer-1.5-30B</strong> <code>[MMBU Pub]</code></td>
+<td style="text-align:left"><strong>Muse-Glimmer-1.5-30B</strong> <code>[Verified Jev]</code></td>
 <td style="text-align:left"><strong>30B Dense</strong></td>
-<td class="num" style="text-align:right"><strong>35.08%</strong></td>
-<td class="num" style="text-align:right"><em>(verifying)</em></td>
-<td class="num" style="text-align:right"><em>(verifying)</em></td>
+<td class="num" style="text-align:right"><strong>34.35%</strong> (<code>+12.27</code>) <em>[35.08%]</em></td>
+<td class="num" style="text-align:right"><strong>40.27%</strong> (<code>+10.48</code>)</td>
+<td class="num" style="text-align:right"><strong>22.87%</strong> (<code>+14.69</code>, grey <code>0.00</code>)</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
@@ -403,7 +403,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li class="sub"><strong><code>soup3-v4c-anc0.50-lrd</code>:</strong> <strong>BMT <code>48.92%</code> (<code>ns 48.29%</code>, XR <code>50.5%</code>, <code>+1.12</code> &gt; frozen soup!)</strong>, <strong>MMBU <code>45.81%</code> (MRI <code>45.2%</code> <code>+0.8</code> &gt; base!)</strong>, <strong>CheXpert <code>0.7011 / all7 0.7137</code></strong> (2nd <code>v4c</code> soup &gt;<code>0.70</code> comp5 AUC!), OOD <code>74.91%</code>, BRSET <code>0.9840</code>.</li>
 <li class="sub"><strong><code>soup6-v4c-anc0.50-grand</code>:</strong> <strong>BMT <code>48.82%</code> (<code>ns 48.22%</code>)</strong>, <strong>MMBU <code>46.12%</code> (<code>ns 46.61%</code>, MMBU MRI <code>46.9%</code> = <code>+2.5</code> ABOVE BASE — ALL-TIME SOUP MRI RECORD!)</strong>, CheXpert <code>0.6969 / 0.7070</code>, OOD <code>75.09%</code>, BRSET <code>0.9837</code> (grey verified exact chance).</li>
 <li class="sub"><strong>Complete 4-point <code>lrd</code> <code>soup3</code> Pareto curve (<code>Frozen → anc0.50 → anc0.25 → anc0.15</code>):</strong> BMT <code>47.80% → 48.92% → 48.84% [soup6 49.14%] → 48.76%</code>, MMBU <code>45.46% → 45.81% [soup6 46.12%] → 46.02% [soup6 46.26%] → 45.50%</code>, CheXpert <code>0.6863 → 0.7011 → 0.6899 [spvis 0.7032] → 0.6909</code> — proving <strong>gentle anchored ViT LoRA (<code>anc ∈ [0.25, 0.50]</code>) is the universal sweet spot</strong>!</li>
-<li class="sub"><strong>Wave 17 (<code>anc0.25</code> <code>kl=1.0</code> &amp; <code>last=18</code> × 3 seeds + auto-chained soups) RUNNING (<code>6/50</code> GPUs at <code>950–1000/6000</code>, ~2h20m left, <code>0</code> errors).</strong></li>
+<li class="sub">*<em>Wave 17 (<code>anc0.25</code> <code>kl=1.0</code> &amp; <code>last=18</code> × 3 seeds + auto-chained soups) RUNNING (<code>6</code> GPUs at <code>5100–5300/6000</code>, ~20–24 min left → finish ~04:45 UTC, <code>0</code> errors; <code>22/50</code> total <code>ral-</em></code> incl. parallel Phase 2 Wave 18 surge).**</li>
 <li class="sub"><strong>WAVE 15 COMPLETE (0 ERRORS) — FIVE ALL-TIME PROJECT RECORDS SHATTERED! <code>soup6-v4c-anc0.25-grand</code> SETS BOTH ALL-TIME MULTI-SEED/SOUP BMT (<code>49.14%</code>) &amp; ALL-TIME PROJECT MMBU (<code>46.26%</code>, MRI <code>+0.85</code> &gt; BASE) IN ONE UNIFIED MODEL!</strong></li>
 <li class="sub"><strong><code>soup6-v4c-anc0.25-grand</code> (<code>w14-anc0.25-lrd</code> × 3 + <code>w15-anc0.25-kl0.5</code> × 3):</strong> <strong>BMT <code>49.14%</code></strong> (<code>ns 48.46%</code>, XR <code>50.4%</code>, MRI <code>45.4%</code>, <code>+1.34</code> &gt; frozen soup!), <strong>MMBU <code>46.26%</code></strong> (<code>ns 46.65%</code>, <strong>MRI <code>45.2%</code> <code>+0.85</code> &gt; base!</strong> — NEW ALL-TIME PROJECT RECORD ACROSS ALL MODELS &amp; SOUPS!), OOD <code>75.21%</code> (<code>macro 73.43%</code>), CheXpert <code>0.6907 / all7 0.7024</code>, BRSET <code>0.9840</code> (<code>67.0%</code> DR bal; grey <code>0.5000</code> exact chance!).</li>
 <li class="sub"><strong><code>soup9-v4c-anc0.25-grand</code> (9 adapters):</strong> <strong>BMT <code>49.06%</code></strong> (<code>ns 48.27%</code>, XR <code>50.5%</code>), MMBU <code>45.81%</code> (MRI <code>45.2%</code>), OOD <code>75.21%</code>, CheXpert <code>0.6953 / 0.7067</code>, BRSET <code>0.9840</code> — beats apples-to-apples <code>anc0.15</code> <code>soup9-v4c-grand</code> on BMT (<code>+0.45</code>), MMBU (<code>+0.17</code>), &amp; CheXpert!</li>
