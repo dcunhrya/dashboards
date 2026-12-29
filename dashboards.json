@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-29",
-    "description": "Open-VQA + Closed-VQA realignment leaderboard (Swap-GRPO 27.22% MMBU Open, MIMIC RL-2 0.3365 F1), 4-point vision-anchor & KL Pareto curves, and clinical benchmarks",
+    "description": "Open-VQA + Closed-VQA realignment leaderboard (Swap-GRPO 27.22% MMBU Open, MIMIC RL-2 0.3365 F1, 259.8k mega-corpus + Full 8.7B FT running)",
     "tags": [
       "solve-perception"
     ]
