@@ -3,9 +3,9 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-29",
-    "description": "Live biomedical VLM realignment research dashboard (aggregates only)",
+    "description": "Open-VQA + Closed-VQA realignment leaderboard, 4-point vision-anchor & KL Pareto curves, and clinical benchmarks",
     "tags": [
-      "research"
+      "solve-perception"
     ]
   },
   {

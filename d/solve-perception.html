@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-29 10:26 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-29 12:23 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="0-unified-leaderboard-frontier-gemini-neon-best-model-of-each-size-vs-existing-models">0. Unified Leaderboard — Frontier, Gemini Neon &amp; Best Model of Each Size vs. Existing Models</h2>
@@ -339,8 +339,8 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">28.27% (<code>+3.74</code>, <strong>m <code>29.87%</code></strong>!)</td>
 <td class="num" style="text-align:right">10.90% (<code>+7.79</code>)</td>
 <td class="num" style="text-align:right">75.46% <em>(m <strong>74.49%</strong>!)</em></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">49.94%</td>
+<td class="num" style="text-align:right">45.74%</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
@@ -350,16 +350,16 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <tr>
 <td style="text-align:left"><strong>Molmo3-8B <code>w20e-dpo10-rl1-s17</code> (Ours — 4-Stage RL!)</strong></td>
 <td style="text-align:left"><strong>Best 8B OpenDev (Ours)</strong></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">26.21% (<code>+6.72</code>, sd <code>23.78%</code>)</td>
+<td class="num" style="text-align:right">27.62% (<code>+3.56</code>, m <code>29.16%</code>)</td>
 <td class="num" style="text-align:right"><strong>12.44%</strong> (<code>+8.32</code>, <strong>m <code>12.86%</code></strong>, <code>5.5×</code> base!)</td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">75.29% <em>(m 74.25%)</em></td>
+<td class="num" style="text-align:right">49.78%</td>
+<td class="num" style="text-align:right">45.98%</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">0.6809</td>
 <td class="num" style="text-align:right">—</td>
 </tr>
 <tr>
@@ -529,10 +529,10 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </tr>
 </tbody></table></div>
 <blockquote>
-<p><strong>NEW Phase 2 Breakthroughs (10:26 UTC, <code>20/30</code> active+ready GPUs on 100%-allocated cluster, Blackwell CUDA 13.0 FlashAttention):</strong></p>
+<p>*<em>NEW Phase 2 Breakthroughs (12:23 UTC, <code>6/50</code> running + <code>24</code> queued <code>ral-</em></code> GPUs, <code>0</code> errors, Blackwell CUDA 13.0 FlashAttention):**</p>
 <p>1. <strong><code>51.10%</code> BMT CLOSED &amp; <code>30.17%</code> BMT OPEN (<code>+4.46%</code> GAIN = <code>5.1×</code> BASE!) — Stacked <code>Open-SFT → Visual-Contrastive DPO</code> (<code>Wave 20B</code>):</strong> All 3 <code>w20b-sft45-dpo-muse</code> runs smashed <strong><code>50.7–51.1%</code> BMT Closed</strong> (<code>s17</code> <strong><code>51.10%</code> ALL-TIME RECORD</strong>, <code>v1.0</code> <code>51.04%</code>, <code>s41</code> <code>50.71%</code>), <strong><code>46.2–46.4%</code> MMBU Closed</strong>, <strong><code>0.697–0.699</code> CheXpert</strong>, and <strong><code>29.2–29.8%</code> BMT Open (<code>v1.0</code> macro gain <code>+4.90%</code> = <code>5.6×</code> base!)</strong>, while 2-seed soup <strong><code>soup2-w20b-sft45-dpo</code></strong> hit a <strong>NEW ALL-TIME <code>30.17%</code> BMT Open (<code>+4.46%</code> gain, exact <code>0.00%</code> <code>opendev_grey</code>)</strong> + <code>50.90%</code> BMT Closed + <code>46.43%</code> MMBU Closed + <code>0.6984</code> CheXpert!</p>
-<p>2. <strong>Multi-Seed 4-Stage <code>DPO → Image-Contrastive GRPO RL-1</code> (<code>Wave 20E</code>) Shatters Three More Records:</strong> <code>w20e-dpo10-rl1-s17</code> hit <strong>NEW ALL-TIME <code>OpenDev 12.44%</code> (<code>+8.32</code> gain, macro <code>12.86% / +8.65</code>, <code>5.5×</code> base!)</strong>; <code>w20e-dpo05-rl1-s41</code> hit <strong>NEW ALL-TIME <code>OOD Macro 74.49%</code> (<code>75.46%</code> w)</strong>, <strong>NEW ALL-TIME <code>BMT Open Macro 29.87%</code> (<code>28.27%</code> w, <code>+3.74</code> gain)</strong>, and tied <strong>ALL-TIME <code>MMBU Open 26.56%</code> (<code>macro 29.06%</code>)</strong>!</p>
-<p>3. <strong>Wave 19B (<code>w19b-muse-open45-s{17,41,97}</code> on <code>84.9k</code> <code>v5_muse_open</code>):</strong> Past halfway (<code>3100–3200/6000</code>) at <strong><code>1.35–1.38 s/st</code></strong> (~65 min left). Phase 1 Wave 17D 100% done; Wave 21A–J (clean 1200-step 3-seed <code>v5a</code> DPO + stacked RL, <code>soup3-w20b</code>, Grand Unified Open+Closed Soup, stacked <code>w20b → GRPO RL-1</code>) &amp; <code>MIMIC train</code> (<code>4h39m</code>) advancing cleanly.</p>
+<p>2. <strong>Multi-Seed 4-Stage <code>DPO → Image-Contrastive GRPO RL-1</code> (<code>Wave 20E</code>, COMPLETE!) Shatters Three More Records:</strong> <code>w20e-dpo10-rl1-s17</code> (<code>16208</code>) finished with <strong>NEW ALL-TIME <code>OpenDev 12.44%</code> (<code>+8.32</code> gain, macro <code>12.86% / +8.65</code>, <code>5.5×</code> base!)</strong>, <code>MMBU Open 26.21%</code> (<code>+6.72</code>, <code>sd 23.78%</code>), <code>BMT Open 27.62%</code> (<code>m 29.16%</code>), <code>OOD 75.29%</code>, <code>BMT Closed 49.78%</code>, <code>MMBU Closed 45.98%</code>, <code>CheX 0.6809</code>; <code>w20e-dpo05-rl1-s41</code> (<code>16207</code>) finished with <strong>NEW ALL-TIME <code>OOD Macro 74.49%</code> (<code>75.46%</code> w)</strong>, <strong>NEW ALL-TIME <code>BMT Open Macro 29.87%</code> (<code>28.27%</code> w, <code>+3.74</code> gain)</strong>, tied <strong>ALL-TIME <code>MMBU Open 26.56%</code> (<code>macro 29.06%</code>)</strong>, <code>BMT Closed 49.94%</code>, &amp; <code>MMBU Closed 45.74%</code>!</p>
+<p>3. <strong>Wave 19B DONE &amp; Wave 20G/H/21A Advancing Cleanly (<code>12:23 UTC</code>):</strong> All 3 <code>w19b-muse-open45-s{17,41,97}</code> (<code>16199–16201</code>) completed 6000/6000 (<code>16231</code> eval queued); <code>w20g-musedpo-rl1</code> (<code>16213</code>) finished RL (<code>OpenDev 10.66% / +6.99</code>, scoring MMBU Open <code>1312/2888</code>); <code>w20h-dpo-muse-{r64,soft}</code> (<code>16209–16210</code>) at <code>1760/2000</code> &amp; <code>1560/2000</code>; <code>w21a-dpo-v5a-s{41,97}</code> (<code>16214–16215</code>) at <code>920/1200</code> &amp; <code>880/1200</code>; <code>MIMIC train</code> (<code>16062</code>, <code>6h38m / 8h</code>) advancing cleanly.</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
