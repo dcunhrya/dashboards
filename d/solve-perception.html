@@ -229,7 +229,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     <a href="#archive">Archive</a>
   </nav>
   <div class="topbar-right">
-    <span class="status-pill">28/30 GPUs (93% Ready) &middot; 0 Errors</span>
+    <span class="status-pill">23 GPUs &middot; Radical Suite (Queue Freeze)</span>
     <button class="theme-btn" id="themeToggle" type="button">Light / Dark</button>
   </div>
 </div>
@@ -245,7 +245,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     </div>
   </div>
   <div class="meta-line">
-    <span><strong>Updated:</strong> 2026-12-29 18:23 UTC</span>
+    <span><strong>Updated:</strong> 2026-12-29 20:23 UTC</span>
     <span><strong>Grader:</strong> Official <code>MMBU-Jev</code> r5 + 20-seed shuffled visual gain + official 219-item BBox IoU@0.5</span>
     <span><strong>Privacy:</strong> Aggregates only (no restricted rows, IDs, or images)</span>
   </div>
@@ -293,7 +293,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     <div class="label">Untouched Hospital Transfer</div>
     <div class="val c-purple">0.787 &middot; 0.990</div>
     <div class="delta c-purple">MIMIC AUC (+20.2) &middot; BRSET DR AUC (+36.0)</div>
-    <div class="desc">Zero MIMIC training (F1 0.328, grey 0.00/0.539); CheXpert <strong>0.7121</strong> (<code>w19b</code>); BRSET grey = 0.500.</div>
+    <div class="desc">Zero MIMIC training (<strong>0.3365 F1</strong> &amp; 30.5% halluc via <code>16241</code>, grey 0.00/0.539); CheXpert <strong>0.7121</strong>; BRSET grey = 0.500.</div>
   </div>
 </section>
 
@@ -412,7 +412,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
       <td class="num">75.37%<span class="sub-num">macro 74.45%</span></td>
       <td class="num">49.80%</td>
       <td class="num">46.02%</td>
-      <td class="num"><em>(queued)</em></td>
+      <td class="num">0.323 / 0.758<span class="sub-num">rl2 0.337 / 0.783</span></td>
       <td class="num">0.6799</td>
     </tr>
     <tr class="hl-top">
@@ -546,26 +546,26 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
 
 <!-- Active Pipeline -->
 <div class="sec-head" id="pipeline">
-  <h2>Live GPU Pipeline (28/30 GPUs &middot; 93.3% Active+Ready &middot; 0 Errors)</h2>
-  <p>Running on B300s with cu130 native Blackwell FlashAttention; strictly capped &le; 30 GPUs</p>
+  <h2>Live Radical Perception Suite (23 GPUs &middot; Zero LoRA Tweaks &middot; Queue Freeze)</h2>
+  <p>Cancelled incremental LoRA tweaks; running End-to-End 8.5B Full-FT, Multi-Expert Vision Grafting, VCSFT, &amp; 260k+ new clinical data before full audit</p>
 </div>
 
 <section class="pipe-grid">
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Running &times;5</span> MIMIC RL-2, CoT RL-3 &amp; D4</div>
-    <div class="p-meta"><code>16238</code> (<code>w19b-cot-rl3</code>, 340/500); <code>16241–16243</code> ALL THREE <code>MIMIC</code> multi-finding RL-2 jobs running after <code>16240</code> built 50.2k open items; <code>16244</code> D4 2nd seed.</div>
+    <div class="p-title"><span class="badge b-ours">Streaming &times;2</span> <code>v7_mega</code> Clinical Corpora</div>
+    <div class="p-meta"><code>16301</code> <code>PubMedVision</code> (52k/200k leak-screened so far from 504k VQA); <code>16302</code> <code>ROCOv2</code> radiology (44k/60k).</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-mid">Queued &times;6</span> Pillar 1, 2, 3 &amp; Free-Win Diags</div>
-    <div class="p-meta"><code>16247</code> 219-item BBox diag; <code>16248</code> Tri-Expert Vision; <code>16253–16254</code> <code>qkvo+MLP</code> LoRA; <code>16259</code> <code>--task-suffix</code>; <code>16260</code> leak-free <code>v6_spatial_open</code>.</div>
+    <div class="p-title"><span class="badge b-mid">Queued &times;10g</span> Full 8.5B Multimodal FT</div>
+    <div class="p-meta"><code>16315–16316</code> (1-GPU fast) + <code>16290</code> (4-GPU DDP) + <code>16291</code> (4-GPU <strong>max_crops=12</strong> high-res) unfreezing all 8.5B params on ~298k items.</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-large">Queued &times;8</span> Scaling 27.22% Swap-GRPO &amp; RL-4</div>
-    <div class="p-meta"><code>16249–16250, 16255, 16261–16262</code> 4B Semantic-Judge GRPO; <code>16265–16268</code> Wave 24C <code>Swap-GRPO</code> scaling + full <code>16237</code> MIMIC/BBox eval.</div>
+    <div class="p-title"><span class="badge b-large">Queued &times;10g</span> Radical Vision Grafting &amp; VCSFT</div>
+    <div class="p-meta"><code>16317</code> &amp; <code>16295</code> <code>BiomedFusionBridge</code> (<code>MedSigLIP-448</code> + <code>QuiltNet-B-16</code> grafted at layer 0); <code>16318</code> &amp; <code>16303</code> Tri-Vision <code>VCSFT</code>.</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-frontier">Queued &times;5</span> Frontier Verify &amp; Soups</div>
-    <div class="p-meta"><code>16251–16252</code> local <code>gemma-4-31B</code> &amp; <code>Qwen4-35B</code> verification; <code>16258, 16264</code> Grand Unified &amp; Method D4 <code>w19b</code> soups.</div>
+    <div class="p-title"><span class="badge b-frontier">Done &times;3</span> Key Diagnostics Locked In</div>
+    <div class="p-meta"><code>16247/16268</code> BBox <code>norm1000</code> 25&times; lift (0%&rarr;5.5% IoU@0.5 zero-shot); <code>16248</code> 3-Expert vision saved; <code>16296</code> VCD/Zoom negative control.</div>
   </div>
 </section>
 
