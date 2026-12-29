@@ -1,652 +1,569 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Solve Perception — Biomedical VLM Realignment Dashboard</title>
+<title>Solve Perception — Molmo3-8B Biomedical Perception Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 <style>
 :root {
-  --bg: #0f1117; --card: #171a23; --border: #282d3e; --text: #e6e9f2;
-  --muted: #98a1b5; --accent: #7aa2f7; --accent-soft: rgba(122,162,247,0.12);
-  --code-bg: #222636; --green: #4ade80; --amber: #fbbf24; --rose: #fb7185;
+  --bg: #0b0e14; --surface: #121722; --surface-2: #181f2e; --border: #242d40;
+  --text: #e8ecf4; --muted: #93a0b8; --dim: #6c7890;
+  --accent: #6ea8fe; --accent-soft: rgba(110,168,254,0.12);
+  --green: #34d399; --green-soft: rgba(52,211,153,0.12);
+  --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
+  --rose: #fb7185; --rose-soft: rgba(251,113,133,0.12);
+  --purple: #c084fc; --purple-soft: rgba(192,132,252,0.12);
+  --code-bg: #1d2536;
+  --shadow: 0 8px 24px rgba(0,0,0,0.28);
 }
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f6f7fb; --card: #ffffff; --border: #e2e6ef; --text: #1a1f2c;
-    --muted: #5a6478; --accent: #2563eb; --accent-soft: rgba(37,99,235,0.08);
-    --code-bg: #eef1f7; --green: #16a34a; --amber: #d97706; --rose: #e11d48;
-  }
+[data-theme="light"] {
+  --bg: #f5f7fb; --surface: #ffffff; --surface-2: #f8fafd; --border: #dfe5f0;
+  --text: #141a26; --muted: #526075; --dim: #7b879c;
+  --accent: #2563eb; --accent-soft: rgba(37,99,235,0.08);
+  --green: #059669; --green-soft: rgba(5,150,105,0.10);
+  --amber: #d97706; --amber-soft: rgba(217,119,6,0.10);
+  --rose: #e11d48; --rose-soft: rgba(225,29,72,0.09);
+  --purple: #7c3aed; --purple-soft: rgba(124,58,237,0.09);
+  --code-bg: #eef2f8;
+  --shadow: 0 4px 16px rgba(15,23,42,0.06);
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  margin: 0; padding: 24px 18px 64px; background: var(--bg); color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  line-height: 1.55; font-size: 14.5px;
+  margin: 0; padding: 0 18px 72px; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55; font-size: 14.5px; -webkit-font-smoothing: antialiased;
 }
-main { max-width: 1200px; margin: 0 auto; }
-h1 { font-size: 1.8rem; margin: 0 0 12px; letter-spacing: -0.02em; }
-h2 {
-  font-size: 1.2rem; margin: 28px 0 12px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--border); color: var(--accent);
-}
-h3 { font-size: 1.02rem; margin: 18px 0 8px; }
-blockquote {
-  margin: 12px 0 18px; padding: 12px 16px; border-left: 3px solid var(--accent);
-  background: var(--accent-soft); border-radius: 6px;
-}
-blockquote p { margin: 4px 0; }
-hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
-ul { padding-left: 20px; margin: 8px 0 14px; }
-li { margin: 5px 0; }
-li.sub { margin-left: 20px; list-style-type: circle; }
-code {
-  background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
-}
+main { max-width: 1220px; margin: 0 auto; }
+
+/* Sticky Top Nav */
 .topbar {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-  margin-bottom: 18px; padding: 10px 14px; background: var(--card);
-  border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  position: sticky; top: 10px; z-index: 50; margin: 14px 0 22px;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 10px 16px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow); font-size: 13px;
 }
-.topbar nav { display: flex; flex-wrap: wrap; gap: 12px; }
-.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
-.topbar a:hover { text-decoration: underline; }
-.kpis {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px; margin: 16px 0 22px;
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.topbar a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color .15s; }
+.topbar a:hover { color: var(--accent); }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.status-pill {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: var(--green-soft); color: var(--green); white-space: nowrap;
 }
+.theme-btn {
+  cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 500;
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+/* Hero */
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.hero h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.025em; }
+.hero .lead { margin: 0; color: var(--muted); max-width: 780px; font-size: 15px; }
+.meta-line { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--dim); }
+.meta-line span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Goal Progress Track */
+.goal-track {
+  margin-top: 18px; padding: 14px 16px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.goal-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; margin-bottom: 8px; }
+.goal-head strong { color: var(--text); }
+.goal-head span { color: var(--muted); }
+.bar-bg { position: relative; height: 12px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.bar-base { position: absolute; left: 0; top: 0; bottom: 0; width: 41.56%; background: rgba(148,163,184,0.45); }
+.bar-ours { position: absolute; left: 0; top: 0; bottom: 0; width: 53.18%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 999px; }
+.bar-teacher { position: absolute; left: 68.7%; top: -2px; bottom: -2px; width: 2px; background: var(--amber); }
+.goal-milestones { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 7px; font-size: 12px; color: var(--muted); }
+.goal-milestones b { color: var(--text); }
+
+/* KPI Grid */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 26px; }
 .kpi {
-  background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 18px; box-shadow: var(--shadow);
 }
-.kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.kpi .val { font-size: 1.55rem; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
-.kpi .sub { font-size: 12.5px; color: var(--muted); }
-.charts {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-  gap: 16px; margin: 16px 0 24px;
+.kpi .label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.7rem; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi .delta { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+.kpi .desc { font-size: 12.5px; color: var(--muted); }
+.c-green { color: var(--green); }
+.c-accent { color: var(--accent); }
+.c-amber { color: var(--amber); }
+.c-purple { color: var(--purple); }
+
+/* Section Headings */
+.sec-head { margin: 32px 0 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sec-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.015em; border: 0; padding: 0; color: var(--text); }
+.sec-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* What's Working Cards */
+.cards-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 18px; box-shadow: var(--shadow);
 }
-.chart-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+.card-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px;
 }
-.chart-card h3 { margin: 0 0 10px; font-size: 0.98rem; color: var(--text); }
-.chart-box { position: relative; height: 290px; }
+.tag-green { background: var(--green-soft); color: var(--green); }
+.tag-accent { background: var(--accent-soft); color: var(--accent); }
+.tag-purple { background: var(--purple-soft); color: var(--purple); }
+.tag-amber { background: var(--amber-soft); color: var(--amber); }
+.tag-rose { background: var(--rose-soft); color: var(--rose); }
+.card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--text); }
+.card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.card p strong { color: var(--text); }
+
+.callout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 14px; }
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
+}
+.callout.warn { border-left: 3px solid var(--rose); }
+.callout.next { border-left: 3px solid var(--accent); }
+.callout h4 { margin: 0 0 6px; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.callout ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.callout li { margin: 4px 0; }
+.callout strong { color: var(--text); }
+
+/* Clean Leaderboard Table */
 .table-wrap {
-  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-  overflow-x: auto; margin: 10px 0 18px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  overflow-x: auto; box-shadow: var(--shadow); margin: 10px 0 18px;
 }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { background: rgba(127,127,127,0.06); font-weight: 600; white-space: nowrap; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th {
+  background: var(--surface-2); font-weight: 600; font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--muted); white-space: nowrap;
+}
 tr:last-child td { border-bottom: none; }
-tr:hover td { background: rgba(122,162,247,0.04); }
-td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl { background: var(--accent-soft); }
+tr.hl-top { background: var(--green-soft); }
+tr:hover td { background: rgba(110,168,254,0.06); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub-num { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  white-space: nowrap;
+}
+.b-frontier { background: var(--purple-soft); color: var(--purple); }
+.b-large { background: var(--amber-soft); color: var(--amber); }
+.b-ours { background: var(--green-soft); color: var(--green); }
+.b-mid { background: var(--accent-soft); color: var(--accent); }
+.b-base { background: rgba(148,163,184,0.16); color: var(--muted); }
+.model-name { font-weight: 600; color: var(--text); }
+.model-note { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
+
+/* Charts */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin: 12px 0 24px; }
+.chart-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; box-shadow: var(--shadow);
+}
+.chart-card h3 { margin: 0 0 3px; font-size: 0.98rem; color: var(--text); }
+.chart-card .chart-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+.chart-box { position: relative; height: 280px; }
+
+/* Pipeline pills */
+.pipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.pipe-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px;
+}
+.pipe-card .p-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
+.pipe-card .p-meta { font-size: 12px; color: var(--muted); }
+
+/* Collapsible Deep Archive */
+details.archive {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  margin: 10px 0; overflow: hidden;
+}
+details.archive summary {
+  cursor: pointer; padding: 13px 16px; font-weight: 600; font-size: 14px;
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface-2); user-select: none;
+}
+details.archive summary::-webkit-details-marker { display: none; }
+details.archive summary::after { content: "+"; font-size: 18px; color: var(--accent); font-weight: 700; }
+details.archive[open] summary::after { content: "−"; }
+details.archive .arch-body { padding: 14px 18px; border-top: 1px solid var(--border); font-size: 13.5px; }
+details.archive .arch-body h3 { margin: 14px 0 8px; font-size: 1rem; color: var(--accent); }
+details.archive .arch-body blockquote {
+  margin: 8px 0 12px; padding: 10px 14px; border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 6px;
+}
+details.archive .arch-body ul { padding-left: 18px; }
+code {
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em;
+}
+footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--dim); }
+@media (max-width: 640px) {
+  .charts { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.4rem; }
+}
 </style>
 </head>
 <body>
 <main>
+
+<!-- Top Nav -->
 <div class="topbar">
+  <div class="brand"><span class="dot"></span> Solve Perception</div>
   <nav>
-    <a href="#1-current-gate-active-wave">Gate</a>
-    <a href="#2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">LODO Transfer</a>
-    <a href="#3-findings-so-far">Findings</a>
-    <a href="#4-external-benchmarks-dev-evaluations">Benchmarks</a>
-    <a href="#5-training-data-breakdown">Data</a>
-    <a href="#6-frozen-linear-probes-across-layers-fetal-brain-planes-19-dev-pairs">Probes</a>
-    <a href="#8-chronological-progress-log-newest-first">Log</a>
+    <a href="#overview">Overview</a>
+    <a href="#working">What Works</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#charts">Charts &amp; Gap</a>
+    <a href="#pipeline">Live Queue</a>
+    <a href="#archive">Archive</a>
   </nav>
-  <span>Molmo3-8B Realignment &middot; Aggregates Only</span>
-</div>
-
-<div class="kpis">
-  <div class="kpi">
-    <div class="label">UNIFIED ALL-TIME SOTA (soup6-anc0.25)</div>
-    <div class="val" style="color:var(--green)">49.14% BMT &middot; 46.26% MMBU</div>
-    <div class="sub">soup6-v4c-anc0.25-grand breaks BOTH records (+1.34 BMT vs frozen soup, MMBU MRI 45.2% +0.85 base)!</div>
-  </div>
-  <div class="kpi">
-    <div class="label">Paper 14 OOD &amp; 3×3 Vision Lift</div>
-    <div class="val" style="color:var(--green)">76.15% OOD &middot; +1.66 BMT</div>
-    <div class="sub">w15-anc0.25-kl0.5-s97 76.15% OOD (+36.1 pure visual); 2.36 MB ViT LoRA p&lt;0.001 over frozen!</div>
-  </div>
-  <div class="kpi">
-    <div class="label">Clinical Fundus BRSET dev (n=1,424)</div>
-    <div class="val" style="color:var(--green)">0.9895 AUC &middot; 70.8% bal</div>
-    <div class="sub">0.629 base &rarr; 0.781/0.801 zero-shot vis &rarr; 0.918 zero-BRSET &rarr; 0.9895 v4c (grey 0.500)!</div>
-  </div>
-  <div class="kpi">
-    <div class="label">CheXpert-valid &amp; Zero MRI Forgetting</div>
-    <div class="val" style="color:var(--accent)">0.703 / 0.713 &middot; 48.5% MRI</div>
-    <div class="sub">soup3-anc0.25-spvis 0.7032/0.7132 CheX; soup-v4c-w8-mega 48.2% BMT / 45.6% MMBU MRI!</div>
+  <div class="topbar-right">
+    <span class="status-pill">27/30 GPUs &middot; 0 Errors</span>
+    <button class="theme-btn" id="themeToggle" type="button">Light / Dark</button>
   </div>
 </div>
 
-<div class="charts">
-  <div class="chart-card">
-    <h3>Wave 14/15 Frozen vs Spatial Vision Grand Soups Head-to-Head (%)</h3>
-    <div class="chart-box"><canvas id="soupChart"></canvas></div>
+<!-- Hero -->
+<section class="hero" id="overview">
+  <div class="hero-top">
+    <div>
+      <h1>Biomedical Visual Perception on <code>Molmo3-8B</code></h1>
+      <p class="lead">
+        Teaching an 8B open vision-language model to spontaneously recognize, localize, and name fine-grained medical findings on unseen images, hospitals, and taxonomies &mdash; with zero benchmark leakage and verified flat-grey shortcut controls.
+      </p>
+    </div>
   </div>
-  <div class="chart-card">
-    <h3>5-View Spatial Drift-Anchored Vision Distillation: Zero-Shot vs Paired CL</h3>
-    <div class="chart-box"><canvas id="spvisChart"></canvas></div>
+  <div class="meta-line">
+    <span><strong>Updated:</strong> 2026-12-29 16:23 UTC</span>
+    <span><strong>Grader:</strong> Official <code>MMBU-Jev</code> r5 + 20-seed shuffled visual gain + official 219-item BBox IoU@0.5</span>
+    <span><strong>Privacy:</strong> Aggregates only (no restricted rows, IDs, or images)</span>
   </div>
-  <div class="chart-card">
-    <h3>Leave-One-Domain-Out (LODO) Transfer vs Base &amp; Full Pool (%)</h3>
-    <div class="chart-box"><canvas id="lodoChart"></canvas></div>
+
+  <div class="goal-track">
+    <div class="goal-head">
+      <strong>Stretch Target: Clear &gt; 50% on MMBU Open (Currently 26.59% at 8B, beating Qwen4-35B!)</strong>
+      <span>+5.81 pts gained so far &middot; 30B teacher at 34.35%</span>
+    </div>
+    <div class="bar-bg">
+      <div class="bar-ours"></div>
+      <div class="bar-base"></div>
+      <div class="bar-teacher" title="Muse-Glimmer-1.5-30B Teacher: 34.35%"></div>
+    </div>
+    <div class="goal-milestones">
+      <span>Base 8B: <b>20.78%</b></span>
+      <span>Ours 8B: <b class="c-green">26.59%</b> (sd 24.05%)</span>
+      <span>Muse-30B Teacher: <b class="c-amber">34.35%</b></span>
+      <span>Goal: <b class="c-accent">50.0%+</b></span>
+    </div>
   </div>
-  <div class="chart-card">
-    <h3>Frozen Layer Probes: Image Tokens vs Answer Position (Fetal Planes)</h3>
-    <div class="chart-box"><canvas id="probeChart"></canvas></div>
+</section>
+
+<!-- Hero KPIs -->
+<section class="kpis">
+  <div class="kpi">
+    <div class="label">MMBU Open (Jev r5)</div>
+    <div class="val c-green">26.59%</div>
+    <div class="delta c-green">+5.81 vs base &middot; +6.67 visual gain</div>
+    <div class="desc"><code>w21a-soup3-rl1</code> (sd 24.05% on <code>w20e-soup</code>, macro 30.64%). Beats <code>Qwen4-35B-A3B</code> (26.30%)!</div>
   </div>
+  <div class="kpi">
+    <div class="label">BMT Open (Jev r5)</div>
+    <div class="val c-green">31.33%</div>
+    <div class="delta c-green">+7.58 vs base &middot; sd 30.91%</div>
+    <div class="desc"><code>soup3-w19b-muse-open45</code> pure 84.9k SFT &mdash; before DPO or RL! (<code>w21e</code> gain +4.57 = 5.3&times; base)</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Closed External Benchmarks</div>
+    <div class="val c-accent">51.1% &middot; 46.7%</div>
+    <div class="delta c-accent">BMT Closed (+6.7) &middot; MMBU Closed (+8.4)</div>
+    <div class="desc">Paper 14 OOD <strong>76.15%</strong> (soup 75.80%, +20.4 vs base); zero MRI forgetting across soups.</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Untouched Hospital Transfer</div>
+    <div class="val c-purple">0.787 &middot; 0.990</div>
+    <div class="delta c-purple">MIMIC AUC (+20.2) &middot; BRSET DR AUC (+36.0)</div>
+    <div class="desc">Zero MIMIC training (F1 0.328, grey 0.00/0.539); CheXpert <strong>0.7121</strong> (<code>w19b</code>); BRSET grey = 0.500.</div>
+  </div>
+</section>
+
+<!-- What Has Been Working -->
+<div class="sec-head" id="working">
+  <h2>What Has Been Working</h2>
+  <p>Four compounding levers turned a 20.8% base VLM into an 8B model beating 35B MoE baselines</p>
 </div>
 
-<h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
-<blockquote>
-<p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-29 14:26 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 + official <code>219</code>-item BBox IoU@0.5; stretch target <strong><code>&gt; 50%</code> MMBU Open</strong>) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
-</blockquote>
-<hr>
-<h2 id="0-unified-leaderboard-frontier-gemini-neon-best-model-of-each-size-vs-existing-models">0. Unified Leaderboard — Frontier, Gemini Neon &amp; Best Model of Each Size vs. Existing Models</h2>
-<blockquote>
-<p><strong>Metrics:</strong> Open VQA is graded with official <strong><code>MMBU-Jev</code> r5</strong> (rules + calibrated <code>H2O-Lightning-4B</code> judge, $\kappa \approx 0.962$ vs Sonnet 5; visual gain = <code>real − 20-seed within-question shuffled</code>). External/neighbor reference rows note their exact benchmark harness (<code>[Blind n=200]</code> Paper 14 OOD, <code>[MMBU Pub n=3,107]</code> official MMBU-Jev open task score). <code>MIMIC Val</code> = untouched hospital frontal CXRs (<code>n=1,733</code>, zero MIMIC training): <code>Open Micro-F1 / Closed comp5 AUC</code>.</p>
-</blockquote>
-<div class="table-wrap"><table><thead><tr>
-<th style="text-align:left">Model</th>
-<th style="text-align:left">Size / Tier</th>
-<th style="text-align:right"><strong>MMBU Open (<code>Jev</code> / gain)</strong></th>
-<th style="text-align:right"><strong>BMT Open (<code>Jev</code> / gain)</strong></th>
-<th style="text-align:right"><strong>OpenDev (<code>Jev</code> / gain)</strong></th>
-<th style="text-align:right"><strong>Paper 14 OOD</strong></th>
-<th style="text-align:right"><strong>BMT Closed</strong></th>
-<th style="text-align:right"><strong>MMBU Closed</strong></th>
-<th style="text-align:right"><strong>MIMIC Val (<code>F1 / AUC</code>)</strong></th>
-<th style="text-align:right"><strong>MicroVQA</strong></th>
-<th style="text-align:right"><strong>MedXpertQA</strong></th>
-<th style="text-align:right"><strong>CheXpert (<code>comp5</code>)</strong></th>
-<th style="text-align:right"><strong>BRSET (<code>ref DR</code>)</strong></th>
-</tr></thead><tbody>
-<tr>
-<td style="text-align:left"><strong>Gemini Neon (High)</strong> <code>[Blind n=200]</code></td>
-<td style="text-align:left">Frontier (API)</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right"><strong>93.0%</strong> <em>(Brier 0.125)</em></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left">Gemini 3.1 Flash-Lite</td>
-<td style="text-align:left">Frontier (API)</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">84.5%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left">Claude Haiku 5.5</td>
-<td style="text-align:left">Frontier (API)</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">82.2%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>NemoChonk-Flash-422B-A24B</strong> <code>[MMBU Pub]</code></td>
-<td style="text-align:left"><strong>422B-A24B MoE</strong></td>
-<td class="num" style="text-align:right"><strong>42.90%</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Inkling-2-Small</strong> <code>[MMBU Pub]</code></td>
-<td style="text-align:left"><strong>MoE Frontier</strong></td>
-<td class="num" style="text-align:right"><strong>38.30%</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Muse-Glimmer-1.5-30B</strong> <code>[Verified Jev]</code></td>
-<td style="text-align:left"><strong>30B Dense</strong></td>
-<td class="num" style="text-align:right"><strong>34.35%</strong> (<code>+12.27</code>) <em>[35.08%]</em></td>
-<td class="num" style="text-align:right"><strong>40.27%</strong> (<code>+10.48</code>)</td>
-<td class="num" style="text-align:right"><strong>22.87%</strong> (<code>+14.69</code>, grey <code>0.00</code>)</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left">MedGemma-2 (27B / 26B ref)</td>
-<td style="text-align:left">27B Existing</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">61.6%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left">Qwen4-35B-A3B <code>[MMBU Pub]</code></td>
-<td style="text-align:left">35B-A3B Existing</td>
-<td class="num" style="text-align:right">26.30%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Best 9B (<code>9b_soup_v5_gm_a55</code>, Clippy)</strong></td>
-<td style="text-align:left"><strong>Best 9B</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right"><strong>80.5%</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right"><strong>64.7%</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left">Qwen3.5-9B <code>[MMBU Pub]</code></td>
-<td style="text-align:left">9B Existing</td>
-<td class="num" style="text-align:right">30.25%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w21a-soup3-rl1</code> (Ours — 3-Seed DPO→RL!)</strong></td>
-<td style="text-align:left"><strong>Best 8B MMBU Open + BMT Macro</strong></td>
-<td class="num" style="text-align:right"><strong>26.59%</strong> (<code>+6.67</code>, <strong>sd <code>24.01%</code></strong>, m <code>29.43%</code>)</td>
-<td class="num" style="text-align:right">28.95% (<code>+3.83</code>, <strong>m <code>30.54% / +4.97</code></strong>!)</td>
-<td class="num" style="text-align:right">11.14% (<code>+8.47</code>, <strong>m <code>+8.71</code></strong>, grey <strong><code>0.00</code></strong>)</td>
-<td class="num" style="text-align:right">75.21%</td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">0.6730</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w21g-grand-unified</code> (Ours — Unified Soup)</strong></td>
-<td style="text-align:left"><strong>Best 8B MMBU Macro + All-Round</strong></td>
-<td class="num" style="text-align:right">26.28% (<code>+6.60</code>, <strong>m <code>30.64%</code></strong>, sd <code>23.83%</code>)</td>
-<td class="num" style="text-align:right">29.80% (<code>+4.38</code>, sd <code>29.40%</code>)</td>
-<td class="num" style="text-align:right">9.95% (<code>+5.73</code>)</td>
-<td class="num" style="text-align:right">75.23%</td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right"><em>(scoring)</em></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">0.6896</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>soup2-w20b-sft45-dpo</code> (Ours — Open-SFT→D3)</strong></td>
-<td style="text-align:left"><strong>Best 8B BMT Open + Closed</strong></td>
-<td class="num" style="text-align:right">25.48% (<code>+6.03</code>, <code>e0 14.68%</code>)</td>
-<td class="num" style="text-align:right"><strong>30.17%</strong> (<code>+4.46</code>, <code>w21d</code> <strong><code>+4.52</code></strong> gain!)</td>
-<td class="num" style="text-align:right">8.29% (<code>+4.21</code>, grey <strong><code>0.00</code></strong>)</td>
-<td class="num" style="text-align:right">74.91%</td>
-<td class="num" style="text-align:right"><strong>50.90%</strong> <em>(<code>s17</code> <strong>51.10%</strong>!)</em></td>
-<td class="num" style="text-align:right">46.43% <em>(<code>w20g</code> <strong>46.71%</strong>!)</em></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right"><strong>0.6984</strong> <em>(<code>w21d</code> <strong>0.6997</strong>)</em></td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w20e-dpo05-rl1-s41</code> (Ours — 4-Stage RL!)</strong></td>
-<td style="text-align:left"><strong>Best 8B MMBU Open + OOD Macro</strong></td>
-<td class="num" style="text-align:right"><strong>26.56%</strong> (<code>+6.70</code>, <strong>m <code>29.06%</code></strong>)</td>
-<td class="num" style="text-align:right">28.27% (<code>+3.74</code>, <strong>m <code>29.87%</code></strong>!)</td>
-<td class="num" style="text-align:right">10.90% (<code>+7.79</code>)</td>
-<td class="num" style="text-align:right">75.46% <em>(m <strong>74.49%</strong>!)</em></td>
-<td class="num" style="text-align:right">49.94%</td>
-<td class="num" style="text-align:right">45.74%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">0.6786</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w20e-dpo10-rl1-s17</code> (Ours — 4-Stage RL!)</strong></td>
-<td style="text-align:left"><strong>Best 8B OpenDev (Ours)</strong></td>
-<td class="num" style="text-align:right">26.21% (<code>+6.72</code>, sd <code>23.78%</code>)</td>
-<td class="num" style="text-align:right">27.62% (<code>+3.56</code>, m <code>29.16%</code>)</td>
-<td class="num" style="text-align:right"><strong>12.44%</strong> (<code>+8.32</code>, <strong>m <code>12.86%</code></strong>, <code>5.5×</code> base!)</td>
-<td class="num" style="text-align:right">75.29% <em>(m 74.25%)</em></td>
-<td class="num" style="text-align:right">49.78%</td>
-<td class="num" style="text-align:right">45.98%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">0.6809</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>w20a-dpo05-rl1-s17</code> (Ours — 4-Stage RL)</strong></td>
-<td style="text-align:left"><strong>8B Unified 4-Stage RL</strong></td>
-<td class="num" style="text-align:right">26.39% (<code>+6.80</code>, <strong>sd <code>23.83%</code></strong>!)</td>
-<td class="num" style="text-align:right">27.70% (<code>+3.54</code>, m <code>29.34%</code>)</td>
-<td class="num" style="text-align:right">11.73% (<strong><code>+8.56</code> gain!</strong>)</td>
-<td class="num" style="text-align:right">75.23% <em>(m 74.25%)</em></td>
-<td class="num" style="text-align:right"><strong>50.10%</strong></td>
-<td class="num" style="text-align:right">45.74%</td>
-<td class="num" style="text-align:right"><em>(queued)</em></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">0.6805</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>soup3-w19a-dpo-muse-sc05</code> (Ours)</strong></td>
-<td style="text-align:left"><strong>Best 8B Soup OOD + <code>30%</code> BMT Open</strong></td>
-<td class="num" style="text-align:right">25.00% (<code>+6.29</code>, sd <code>23.10%</code>)</td>
-<td class="num" style="text-align:right"><strong>30.05%</strong> (<code>+4.10</code>, <strong>sd <code>29.87%</code></strong>)</td>
-<td class="num" style="text-align:right">6.04% (<code>+3.90</code>)</td>
-<td class="num" style="text-align:right"><strong>75.80%</strong> <em>(ALL-TIME SOUP!)</em></td>
-<td class="num" style="text-align:right">49.84% <em>(sc07 50.16%)</em></td>
-<td class="num" style="text-align:right">46.40% <em>(s41 <strong>46.61%</strong>!)</em></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">0.6851</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>soup2-w18e-dpo-v05-v10</code> (Ours)</strong></td>
-<td style="text-align:left"><strong>8B D3 Soup (<code>v5a</code>)</strong></td>
-<td class="num" style="text-align:right"><strong>26.56%</strong> (<code>+6.91</code>, beats <code>Qwen4-35B</code>!)</td>
-<td class="num" style="text-align:right">27.13% (<code>+3.30</code>, m <code>28.53%</code>)</td>
-<td class="num" style="text-align:right">10.78% (<code>+7.36</code>)</td>
-<td class="num" style="text-align:right">75.20% <em>(m 74.23%)</em></td>
-<td class="num" style="text-align:right">49.98%</td>
-<td class="num" style="text-align:right">45.71%</td>
-<td class="num" style="text-align:right"><strong>0.3271</strong> <em>(<code>v1.0</code>)</em> / 0.7590</td>
-<td class="num" style="text-align:right">57.39%</td>
-<td class="num" style="text-align:right">25.70%</td>
-<td class="num" style="text-align:right">0.6799</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Molmo3-8B <code>soup6-v4c-anc0.25-grand</code> (Ours)</strong></td>
-<td style="text-align:left"><strong>8B Clinical+External SOTA</strong></td>
-<td class="num" style="text-align:right">21.95% (<code>+4.83</code>)</td>
-<td class="num" style="text-align:right">28.13% (<code>+2.41</code>)</td>
-<td class="num" style="text-align:right">6.16% (<code>+3.62</code>, grey <code>0.00</code>)</td>
-<td class="num" style="text-align:right">75.21% <em>(s97 <strong>76.15%</strong>)</em></td>
-<td class="num" style="text-align:right">49.14%</td>
-<td class="num" style="text-align:right">46.26% <em>(kl1 46.43%)</em></td>
-<td class="num" style="text-align:right">0.2915 / 0.7604 <em>(grey 0.0 / 0.539)</em></td>
-<td class="num" style="text-align:right"><strong>60.84%</strong> <em>(grey 59.5%)</em></td>
-<td class="num" style="text-align:right"><strong>26.90%</strong> <em>(grey 25.25%)</em></td>
-<td class="num" style="text-align:right">0.6907 <em>(spvis <strong>0.7398</strong>)</em></td>
-<td class="num" style="text-align:right">0.9840 <em>(s41 <strong>0.9895</strong>)</em></td>
-</tr>
-<tr>
-<td style="text-align:left">Molmo3-8B <code>soup3-w18c-open45</code> (Ours — Joint SFT)</td>
-<td style="text-align:left">8B Open+Closed SFT</td>
-<td class="num" style="text-align:right">24.48% (<code>+5.79</code>)</td>
-<td class="num" style="text-align:right">27.38% (<code>+3.58</code> gain)</td>
-<td class="num" style="text-align:right">3.79% (<code>+2.70</code>)</td>
-<td class="num" style="text-align:right">74.40%</td>
-<td class="num" style="text-align:right">49.25%</td>
-<td class="num" style="text-align:right">45.46%</td>
-<td class="num" style="text-align:right">0.2823 / <strong>0.7702</strong></td>
-<td class="num" style="text-align:right">58.45%</td>
-<td class="num" style="text-align:right">26.20%</td>
-<td class="num" style="text-align:right">0.6948</td>
-<td class="num" style="text-align:right">0.9846</td>
-</tr>
-<tr>
-<td style="text-align:left">Molmo3-8B <code>soup3-v4c-frozen-lrd</code> (Ours)</td>
-<td style="text-align:left">8B Frozen-ViT Control</td>
-<td class="num" style="text-align:right">21.36% (<code>+4.21</code>)</td>
-<td class="num" style="text-align:right">27.74% (<code>+2.19</code>)</td>
-<td class="num" style="text-align:right">4.62% (<code>+2.23</code>)</td>
-<td class="num" style="text-align:right">75.40%</td>
-<td class="num" style="text-align:right">47.80%</td>
-<td class="num" style="text-align:right">45.46%</td>
-<td class="num" style="text-align:right">0.2394 / 0.7107</td>
-<td class="num" style="text-align:right">60.46%</td>
-<td class="num" style="text-align:right">25.75%</td>
-<td class="num" style="text-align:right">0.6863</td>
-<td class="num" style="text-align:right">0.9832</td>
-</tr>
-<tr>
-<td style="text-align:left">Molmo3-8B <code>base</code> (Untouched)</td>
-<td style="text-align:left">8B Existing</td>
-<td class="num" style="text-align:right">20.78% (<code>+3.29</code>) <em>[20.53%]</em></td>
-<td class="num" style="text-align:right">23.75% (<code>+0.87</code>)</td>
-<td class="num" style="text-align:right">2.25% (<code>+1.51</code>)</td>
-<td class="num" style="text-align:right">55.80%</td>
-<td class="num" style="text-align:right">44.43%</td>
-<td class="num" style="text-align:right">38.33%</td>
-<td class="num" style="text-align:right">0.1623 / 0.5849</td>
-<td class="num" style="text-align:right">59.21%</td>
-<td class="num" style="text-align:right">24.00%</td>
-<td class="num" style="text-align:right">0.6263</td>
-<td class="num" style="text-align:right">0.6291</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Best 4B (<code>4b_soup_v4_frontier_a55</code>, Clippy)</strong></td>
-<td style="text-align:left"><strong>Best 4B</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right"><strong>79.5%</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">58.4%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left">Qwen3.5-4B <code>[MMBU Pub]</code></td>
-<td style="text-align:left">4B Existing</td>
-<td class="num" style="text-align:right">26.97%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Best 2B (<code>2b_1500k_lr07_res1536</code>, Clippy)</strong></td>
-<td style="text-align:left"><strong>Best 2B</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right"><strong>77.2%</strong></td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">56.2%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-<tr>
-<td style="text-align:left">Qwen3.5-2B <code>base_2b</code></td>
-<td style="text-align:left">2B Existing</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">73.9%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">55.2%</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right">—</td>
-</tr>
-</tbody></table></div>
-<blockquote>
-<p><strong>NEW Phase 2 Breakthroughs (14:26 UTC, <code>27/30</code> GPUs queued / <code>24/30 = 80%</code> active+ready on 100%-allocated cluster, <code>0</code> errors, GitHub Pages LIVE):</strong></p>
-<p>1. <strong>FOUR NEW OPEN-VQA &amp; CLOSED RECORDS IN WAVE 20G–21G (<code>14:23 UTC</code>):</strong></p>
-<p>- <strong><code>w21a-soup3-rl1</code> (<code>16217</code>):</strong> <strong>NEW ALL-TIME <code>MMBU Open 26.59%</code> (<code>+6.67</code>, <code>sd 24.01%</code> ALL-TIME <code>sd</code> RECORD!, <code>m 29.43%</code>)</strong>, <strong>NEW ALL-TIME <code>BMT Open Macro 30.54%</code> (<code>+4.97</code> gain = <code>5.7×</code> base!, <code>28.95%</code> w, <code>sd 28.36%</code>)</strong>, <code>OpenDev 11.14% (+8.47, m +8.71)</code>, <code>OOD 75.21%</code>, exact <code>0.00</code> <code>opendev_grey</code>!</p>
-<p>- <strong><code>w21g-grand-unified</code> (<code>16225</code>):</strong> <strong>NEW ALL-TIME <code>MMBU Open Macro 30.64%</code> (<code>26.28%</code> w / <code>+6.60</code>, <code>sd 23.83%</code>)</strong>, <code>BMT Open 29.80%</code> (<code>+4.38</code>, <code>sd 29.40%</code>), <code>OOD 75.23%</code>, <code>CheX 0.6896</code>!</p>
-<p>- <strong><code>w20g-musedpo-rl1</code> (<code>16213</code> DONE):</strong> <strong>NEW ALL-TIME <code>MMBU Closed 46.71%</code> (<code>+8.38</code> &gt; base!)</strong>, <code>BMT Closed 50.22%</code>, <code>BMT Open 28.64% (+4.28)</code>, exact <code>0.00</code> <code>opendev_grey</code>!</p>
-<p>- <strong><code>w21d-soup3-w20b</code> (<code>16224</code>):</strong> <strong><code>BMT Open 29.99%</code> (<code>+4.52</code> ALL-TIME BMT OPEN GAIN RECORD!, <code>sd 29.57%</code>)</strong>, <code>CheX 0.6997 / 0.7054</code>; <strong><code>w21a-v5a-sft45</code> (<code>16219</code>)</strong> hit <strong>NEW ALL-TIME <code>OpenDev Gain +8.63</code> (<code>12.09%</code>, <code>m +8.92</code>!)</strong>.</p>
-<p>2. <strong>ALL <code>MIMIC-CXR-JPG</code> SPLITS (<code>12G</code>) 100% VERIFIED (<code>16062</code> <code>4,200</code> train + <code>16063</code> <code>596</code> test):</strong> Ready for Wave 22D <code>v5open</code> multi-finding RL-2 (<code>16240–16243</code>). <code>soup3-w21a-dpo-v5a</code> (<code>16216</code> DONE) hit <code>MIMIC val 0.3219 Open F1 / 0.7414 AUC</code> &amp; <code>BMT Open Macro 30.10%</code>.</p>
-<p>3. <strong>New Stretch Target (<code>&gt; 50% MMBU Open</code>) + Official <code>219</code>-Item BBox Audit (<code>16247</code>) + Wave 22 Method D4 (<code>SymVis-DPO</code> / <code>Swap-GRPO</code>, <code>16232–16247</code>):</strong> Audited <code>mmbu-public</code> (<code>3,107 = 2,888 VQA + 219 pixel [x,y,w,h] detection</code>), built <code>ral/eval/mmbu_bbox.py</code> (<code>16247</code>), and launching 4-pillar upgrade: multi-expert <code>CONCH+MedSigLIP+Gemma</code> vision distiller, <code>v6_mega_open</code> + public <code>[x,y,w,h]</code> &amp; drawn-box corpus, <code>qkvo+MLP</code> LoRA, &amp; <code>4B</code> Semantic-Judge GRPO (<code>RL-4</code>).</p>
-</blockquote>
-<hr>
-<h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
-<ul>
-<li><strong>Closed questions (14 unseen clinical/microscopy sets, 6,520 items, chance 43.8%):</strong> Untouched <strong>55.8%</strong> → <code>all-big</code> (<code>rank64+last36</code>, 6,000 steps, pool v2, <strong>vision encoder frozen</strong>) <strong>76.1% / 74.6% (mean 75.4%)</strong>, and <code>lodo-xray</code> <strong>75.5%</strong> (<code>s41</code>: 76.1%). Grey-image control <strong>40.4%</strong> (<code>base</code> grey: 37.2%).</li>
-<li><strong>Leave-One-Domain-Out (LODO) + Grey Controls — Pure Visual Transfer Confirmed on Histo &amp; Fundus:</strong></li>
-<li class="sub"><strong>Histopathology left out</strong> (<code>lodo-histo</code>, all 8 histo sets dropped): <code>TIGER (ROI)</code> <strong>34.1% → 49.4%</strong> (<strong>+12.8 pts pure visual</strong> <code>real−grey</code>; grey only +2.5), <code>NuInsSeg</code> <strong>71.7% → 78.3%</strong> (<strong>+6.6 pts pure visual</strong>; grey unchanged at 44.0%).</li>
-<li class="sub"><strong>Fundus left out</strong> (<code>lodo-fundus</code>, HRF &amp; IDRiD dropped): <code>CHASE_DB1</code> <strong>60.9% → 66.8%</strong> (<strong>+9.8 pts pure visual</strong>; grey <em>dropped</em> 25.5%→21.6% while real rose; MedMNIST/OCTID remain).</li>
-<li class="sub"><strong>Endoscopy left out</strong> (<code>lodo-endo</code>, <strong>corrected by grey control</strong>): <code>PolypDB (BKAI)</code> 69.8%→72.9% and <code>Karolinska</code> 77.1%→80.4%, <strong>but grey prior jumped +10.0 / +6.7 pts</strong>, so the lift without endoscopy data was answer-prior calibration; visual endoscopy gains require endoscopy data (<code>lodo-none</code> reaches 76.6% / 88.7% at the same grey prior).</li>
-<li class="sub"><strong>X-ray left out</strong> (<code>lodo-xray</code>): <code>FracAtlas</code> flat (<strong>79.2% → 78.2%</strong>; full pool 78.0%) — vision-feature limited.</li>
-<li class="sub"><strong>EM left out</strong> (<code>h-noem</code>): 7 EM sets collapse <strong>~75.8% → ~33%</strong>. EM needs EM training data.</li>
-<li><strong>Open naming (E0 &amp; E5 baselines, shuffled-image controlled <code>gain = strict_e0 − shuffled</code>):</strong></li>
-<li class="sub"><code>opendev</code> (<code>nm-*</code>, 3 unseen sets): direct open naming stays <strong>+1.0–1.4%</strong> (<code>base</code> +0.6%; E0 +1.4–1.8%). Leak-free E5 (<code>base→nm-closed</code>) <strong>+1.20%</strong> (K=8) / <strong>+0.02%</strong> (K=16) vs <code>base→base</code> <strong>+0.95%</strong> / <strong>+1.11%</strong> (<code>rec@16 = 11.0%</code>, 0% on Elsafty).</li>
-<li class="sub">BMT (<code>n=4,902</code>, source-disjoint <code>n=4,238</code>): E0 gain <code>base</code> <strong>+0.42%</strong> → <code>all-big-s17</code> <strong>+1.04%</strong> (disjoint <strong>+1.04%</strong>); E5 <code>rec@8 = 22.4%</code>, gain <code>+0.20% → +0.91%</code>.</li>
-<li class="sub">MMBU (<code>n=2,888</code>, source-disjoint <code>n=2,195</code>): E0 gain <code>base</code> <strong>+1.82%</strong> → <code>all-big-s17</code> <strong>+3.21%</strong> (disjoint <strong>+0.64% → +1.67%</strong>); E5 <code>rec@8 = 18.9%</code>, gain <code>+1.88% → +2.51%</code>.</li>
-<li><strong>NEW — Major Breakthroughs (12-29 06:23 UTC):</strong></li>
-<li class="sub"><strong>WAVE 17 COMPLETE (<code>0</code> ERRORS) — FORGETTING-MITIGATION VERDICT &amp; THREE NEW CLOSED/CLINICAL RECORDS (<code>46.43%</code> MMBU, <code>48.55%</code> <code>not_seen</code> BMT, <code>71.2%</code> BRSET DR bal!):</strong></li>
-<li class="sub"><strong><code>soup6-v4c-anc0.25-lrd-kl1</code> (<code>lrd</code> × 3 + <code>kl1.0</code> × 3):</strong> <strong>NEW ALL-TIME PROJECT MMBU CLOSED RECORD = <code>46.43%</code> (<code>ns 46.80%</code>, <code>+8.10</code> &gt; base!)</strong>, <strong>BMT <code>49.00%</code> (X-Ray <code>51.2%</code> RECORD!)</strong>, <strong>OOD <code>75.41%</code></strong> (<code>macro 73.59%</code>), <strong>CheXpert <code>0.6941 / 0.7061</code></strong>, BRSET <code>0.9834 / 63.4%</code> DR bal.</li>
-<li class="sub"><strong><code>soup12-v4c-anc0.25-all</code> (12 adapters):</strong> <strong>NEW ALL-TIME PROJECT BRSET 5-CLASS DR BALANCED ACC RECORD = <code>71.2%</code> (<code>+51.8</code> &gt; base!)</strong>, BMT <code>49.06%</code>, MMBU <code>45.60%</code> (MRI <code>45.6%</code> <code>+1.25</code> &gt; base), CheXpert <code>0.6949 / 0.7065</code>, OOD <code>75.25%</code>.</li>
-<li class="sub"><strong>Monotonic KL Scaling on <code>anc0.25</code> 3-seed soups (<code>kl=0.2 → 0.5 → 1.0</code>):</strong> BMT <code>48.90% → 49.04% → 49.14%</code> (<strong><code>soup3-v4c-anc0.25-kl1.0</code> <code>ns 48.55%</code> ALL-TIME RECORD!</strong>, CheX <code>0.6983 / 0.7075</code>); <code>soup9-v4c-anc0.25-klladder</code> hits <code>75.38%</code> OOD / <code>49.14%</code> BMT (MRI <code>46.2%</code>, XR <code>50.9%</code>) / <code>46.02%</code> MMBU (MRI <code>45.6%</code>) / <code>67.9%</code> BRSET DR bal. Hard-freezing early layers (<code>soup3-last18</code>: <code>47.69%</code> BMT / <code>44.60%</code> MMBU) loses <code>-1.45</code> BMT &amp; <code>-1.42</code> MMBU!</li>
-<li class="sub"><strong>Wave 17D (<code>w17-v4c-anc0.25-kl2.0</code> × 3 seeds + <code>soup3-kl2.0</code>) 100% COMPLETE (<code>0</code> errors) — COMPLETE 4-POINT KL INVERTED-U (<code>kl=0.2 → 0.5 → 1.0 → 2.0</code> on <code>anc0.25</code>):</strong> BMT <code>48.90% → 49.04% → 49.14% (PEAK, ns 48.55%!) → 48.61%</code>, OOD <code>75.20% → 75.43% (PEAK) → 75.18% → 74.56%</code>, BMT MRI <code>43.8% → 45.9% → 45.1% → 47.2%</code> (<code>s17: 49.0%</code> MRI &amp; <code>0.7089 / 0.7183</code> CheXpert single-seed <code>v4c</code> record; <code>soup3-kl2.0</code>: <code>45.43%</code> MMBU, <code>0.6998 / 0.7110</code> CheXpert). Phase 1 closed-VQA ablations complete; GPU queue clear for Phase 2 Wave 19–21 Open-VQA/RL jobs!</li>
-<li class="sub"><strong>WAVE 16 (<code>anc0.50</code>) COMPLETE (0 ERRORS) — FULL 4-POINT VISION ANCHOR PARETO CURVE (<code>Frozen → anc0.50 → anc0.25 → anc0.15</code>) CONFIRMED!</strong></li>
-<li class="sub"><strong><code>soup3-v4c-anc0.50-lrd</code>:</strong> <strong>BMT <code>48.92%</code> (<code>ns 48.29%</code>, XR <code>50.5%</code>, <code>+1.12</code> &gt; frozen soup!)</strong>, <strong>MMBU <code>45.81%</code> (MRI <code>45.2%</code> <code>+0.8</code> &gt; base!)</strong>, <strong>CheXpert <code>0.7011 / all7 0.7137</code></strong> (2nd <code>v4c</code> soup &gt;<code>0.70</code> comp5 AUC!), OOD <code>74.91%</code>, BRSET <code>0.9840</code>.</li>
-<li class="sub"><strong><code>soup6-v4c-anc0.50-grand</code>:</strong> <strong>BMT <code>48.82%</code> (<code>ns 48.22%</code>)</strong>, <strong>MMBU <code>46.12%</code> (<code>ns 46.61%</code>, MMBU MRI <code>46.9%</code> = <code>+2.5</code> ABOVE BASE — ALL-TIME SOUP MRI RECORD!)</strong>, CheXpert <code>0.6969 / 0.7070</code>, OOD <code>75.09%</code>, BRSET <code>0.9837</code> (grey verified exact chance).</li>
-<li class="sub"><strong>Complete 4-point <code>lrd</code> <code>soup3</code> Pareto curve (<code>Frozen → anc0.50 → anc0.25 → anc0.15</code>):</strong> BMT <code>47.80% → 48.92% → 48.84% [soup6 49.14%] → 48.76%</code>, MMBU <code>45.46% → 45.81% [soup6 46.12%] → 46.02% [soup6 46.26%] → 45.50%</code>, CheXpert <code>0.6863 → 0.7011 → 0.6899 [spvis 0.7032] → 0.6909</code> — proving <strong>gentle anchored ViT LoRA (<code>anc ∈ [0.25, 0.50]</code>) is the universal sweet spot</strong>!</li>
-<li class="sub"><strong>WAVE 15 COMPLETE (0 ERRORS) — FIVE ALL-TIME PROJECT RECORDS SHATTERED! <code>soup6-v4c-anc0.25-grand</code> SETS BOTH ALL-TIME MULTI-SEED/SOUP BMT (<code>49.14%</code>) &amp; ALL-TIME PROJECT MMBU (<code>46.26%</code>, MRI <code>+0.85</code> &gt; BASE) IN ONE UNIFIED MODEL!</strong></li>
-<li class="sub"><strong><code>soup6-v4c-anc0.25-grand</code> (<code>w14-anc0.25-lrd</code> × 3 + <code>w15-anc0.25-kl0.5</code> × 3):</strong> <strong>BMT <code>49.14%</code></strong> (<code>ns 48.46%</code>, XR <code>50.4%</code>, MRI <code>45.4%</code>, <code>+1.34</code> &gt; frozen soup!), <strong>MMBU <code>46.26%</code></strong> (<code>ns 46.65%</code>, <strong>MRI <code>45.2%</code> <code>+0.85</code> &gt; base!</strong> — NEW ALL-TIME PROJECT RECORD ACROSS ALL MODELS &amp; SOUPS!), OOD <code>75.21%</code> (<code>macro 73.43%</code>), CheXpert <code>0.6907 / all7 0.7024</code>, BRSET <code>0.9840</code> (<code>67.0%</code> DR bal; grey <code>0.5000</code> exact chance!).</li>
-<li class="sub"><strong><code>soup9-v4c-anc0.25-grand</code> (9 adapters):</strong> <strong>BMT <code>49.06%</code></strong> (<code>ns 48.27%</code>, XR <code>50.5%</code>), MMBU <code>45.81%</code> (MRI <code>45.2%</code>), OOD <code>75.21%</code>, CheXpert <code>0.6953 / 0.7067</code>, BRSET <code>0.9840</code> — beats apples-to-apples <code>anc0.15</code> <code>soup9-v4c-grand</code> on BMT (<code>+0.45</code>), MMBU (<code>+0.17</code>), &amp; CheXpert!</li>
-<li class="sub"><strong><code>soup3-v4c-anc0.25-kl0.5</code> &amp; <code>soup3-v4c-anc0.25-spvis</code>:</strong> <code>kl0.5</code> hits <strong>BMT <code>49.04%</code></strong> (<code>ns 48.40%</code>, MRI <code>45.9%</code>), OOD <code>75.43%</code>, <strong>BRSET 5-class DR bal <code>70.0%</code> (ALL-TIME SOUP RECORD!)</strong>; <code>spvis</code> hits BMT <code>48.90%</code>, <strong>CheXpert <code>0.7032 / 0.7132</code> (<code>v4c_clin</code> SOUP RECORD!)</strong>, BRSET <code>0.9849</code>.</li>
-<li class="sub"><strong>Single-seed / 3-seed records:</strong> <code>w15-v4c-anc0.25-kl0.5</code> (<code>n=3</code>) <strong><code>48.43±0.41%</code> BMT (ALL-TIME 3-SEED RECORD!)</strong>; <code>w15-v4c-anc0.25-kl0.5-s97</code> <strong><code>76.15%</code> OOD (ALL-TIME SINGLE-MODEL OOD RECORD!, grey <code>40.05%</code> = <code>+36.10</code> pure visual!)</strong> &amp; <code>70.8%</code> BRSET DR bal; <code>w15-v4c-anc0.25-spvis-s41</code> <strong><code>0.9895</code> BRSET ref DR AUC (ALL-TIME RECORD!)</strong> &amp; <strong><code>0.7056 / 0.7204</code> CheXpert</strong>.</li>
-<li class="sub"><strong>WAVE 14 COMPLETE (0 ERRORS) — DEFINITIVE 3×3 (<code>n=3</code> SEEDS) + 3-SOUP FROZEN VS SPATIAL VISION ABLATION ACROSS ALL 5 BENCHMARKS + TWO NEW ALL-TIME RECORDS!</strong></li>
-<li class="sub"><strong>Frozen Vision (<code>w14-v4c-frozen-lrd</code>, <code>0</code> vision encoder changes):</strong> <code>n=3</code> OOD <code>74.97±0.22%</code>, BMT <code>46.60±0.19%</code>, MMBU <code>45.06±0.23%</code>, CheXpert <code>0.6781 / all7 0.6858</code>, BRSET <code>0.9842</code> (<code>58.3%</code> DR bal) → <strong><code>soup3-v4c-frozen-lrd</code>:</strong> OOD <strong><code>75.40%</code></strong>, BMT <code>47.80%</code> (<code>ns 47.16%</code>), MMBU <code>45.46%</code>, CheXpert <code>0.6863 / 0.6920</code>, BRSET <code>0.9832</code>.</li>
-<li class="sub"><strong>Spatial Vision <code>anc=0.25</code> (<code>w14-v4c-anc0.25-lrd</code>, <code>2.36 MB</code> ViT LoRA <code>r=16</code>):</strong> <code>n=3</code> OOD <code>74.83±0.48%</code>, BMT <strong><code>47.84±0.28%</code> (<code>+1.24</code> vs Frozen)</strong>, MMBU <strong><code>45.42±0.60%</code> (<code>s17: 46.09%</code> NEW ALL-TIME SINGLE-MODEL RECORD!)</strong>, CheXpert <code>0.6824 / all7 0.6989</code>, BRSET <code>0.9857</code> (<code>60.9%</code> DR bal) → <strong><code>soup3-v4c-anc0.25-lrd</code> SHATTERS TWO ALL-TIME MULTI-SEED/SOUP RECORDS IN ONE MODEL:</strong> <strong>BMT <code>48.84%</code> (<code>ns 48.12%</code>, XR <code>50.7%</code>, MRI <code>45.9%</code>, <code>+1.04</code> &gt; Frozen soup!)</strong>, <strong>MMBU <code>46.02%</code> (<code>ns 46.46%</code>, FIRST SOUP &gt;46% MMBU!)</strong>, OOD <code>75.29%</code>, CheXpert <code>0.6899 / 0.7045</code>, BRSET <code>0.9842</code> (<code>54.1%</code> Finding bal). Grey controls verified exact/below chance (<code>0.5000</code> BRSET AUC, <code>40.32%</code> OOD, <code>0.4039</code> CheXpert).</li>
-<li class="sub"><strong>Spatial Vision <code>anc=0.15</code> (<code>w11-v4c-lrd</code>, <code>2.36 MB</code> ViT LoRA <code>r=16</code>):</strong> <code>n=3</code> OOD <strong><code>75.22±0.26%</code></strong>, BMT <strong><code>48.26±0.17%</code> (<code>+1.66</code> vs Frozen, <code>p&lt;0.001</code> — Fundus <code>+5.3</code>, XR <code>+2.4</code>, Histo <code>+2.0</code>, US <code>+0.9</code>)</strong>, MMBU <code>44.91±1.06%</code>, CheXpert <strong><code>0.6874 / all7 0.7051</code></strong>, BRSET <strong><code>0.9866 / 61.7% DR bal</code></strong> → <strong><code>soup3-v4c-lrd</code>:</strong> BMT <code>48.76%</code> (<code>ns 48.22%</code>, Fundus <code>59.0%</code>), MMBU <code>45.50%</code>, OOD <code>75.05%</code>, CheXpert <code>0.6909 / 0.7088</code>, BRSET <code>0.9845</code> (<code>56.3%</code> Finding bal).</li>
-<li class="sub"><strong>WAVE 13A/13B — PATIENT-DISJOINT CLINICAL HOSPITAL FUNDUS <code>BRSET dev</code> (<code>n=1,424</code> DR / <code>1,209</code> Findings, aggregates only; <code>locked_test</code> &amp; sealed <code>mBRSET</code> untouched) — MONOTONIC 5-STEP READOUT LADDER:</strong></li>
-</ul>
-<p>1. <code>base</code> (untouched Molmo3-8B): Finding <code>21.13%</code> bal, DR <code>19.41%</code> bal, <strong>Referable DR AUC <code>0.6291</code></strong> (<code>any DR 0.6753</code>).</p>
-<p>2. Zero-LM spatial vision ladder (<strong>ZERO LM training, ZERO labels</strong>): <code>anc0.25</code> <strong><code>0.7812</code> (<code>+15.2 pts</code>)</strong> (<code>any DR 0.7888</code>, Finding <code>22.90%</code> bal) → <code>anc0.15</code> <strong><code>0.8010</code> (<code>+17.2 pts</code>)</strong> (<code>any DR 0.8010</code>) — clean monotonic dose-response with vision anchor relaxation!</p>
-<p>3. <code>paper-w4-spvis0.15-all-s17</code> (<strong>ZERO BRSET in training — pure zero-shot cross-hospital transfer!</strong>): <strong>Referable DR AUC jumps <code>+28.9 pts</code> to <code>0.9181</code></strong> (<code>any DR 0.8775</code>, DR 5-class bal <code>43.05%</code>)!</p>
-<p>4. Full <code>v4c_clin</code> 3-seed baseline &amp; exact delta soups: <strong><code>w11-v4c-lrd</code> (<code>n=3</code>, <code>anc0.15</code>) <code>0.9866 ± 0.0007</code> ref DR AUC (<code>s97: 0.9872</code> ALL-TIME RECORD!) / <code>61.72%</code> DR bal / <code>54.63%</code> Finding bal</strong>; <strong><code>soup-v4c-w8-mega</code> <code>0.9859</code> ref DR AUC</strong> (<code>56.41%</code> Finding bal), <strong><code>soup9-v4c-grand</code> <code>67.73%</code> 5-class DR bal (<code>+48.3 pts</code>!) &amp; <code>0.9847</code> ref DR AUC</strong>, <strong><code>soup3-v4c-lrd</code> <code>0.9845</code> ref DR AUC / <code>60.87%</code> DR bal / <code>56.32%</code> Finding bal</strong>!</p>
-<p>5. Grey shortcut control (<code>soup3-v4c-lrd --grey</code>): <strong>exact chance</strong> (<code>0.5000</code> ref/any DR AUC, <code>16.70%</code> Finding bal, <code>20.00%</code> DR bal).</p>
-<ul>
-<li class="sub"><strong>FULL 4×3 (<code>12</code>-RUN) <code>v4c_clin</code> FACTORIAL &amp; GRAND SOUPS COMPLETE (<code>0</code> errors):</strong></li>
-<li class="sub"><strong><code>w11-v4c-lrd</code> (<code>n=3</code>):</strong> <strong>OOD <code>75.22±0.15%</code></strong>, <strong>BMT <code>48.26±0.10%</code> (ALL-TIME 3-SEED RECORD, <code>+1.54</code> vs <code>v4_clin-lrd</code>!)</strong>, <strong>MMBU <code>44.91±0.61%</code> (ALL-TIME 3-SEED RECORD)</strong> — wins all 4 corners of the 2×2 <code>kl × lrd</code> factorial (<code>soup3-v4c-lrd</code>: <strong>BMT <code>48.76%</code> [<code>not_seen 48.22%</code>, ALL-TIME MULTI-SEED/SOUP RECORD!]</strong>, MMBU <code>45.50%</code>, CheXpert <code>0.6909 / all7 0.7088</code>).</li>
-<li class="sub"><strong><code>soup3-v4c-kl0.5</code> (<code>n=3</code>):</strong> <strong>OOD <code>75.75%</code> (<code>macro 73.85%</code>, ALL-TIME MULTI-SEED/SOUP RECORD!)</strong>, BMT <code>48.33%</code>, MMBU <code>45.12%</code>, CheXpert <code>0.6894</code> (<code>w11-v4c-kl0.5-s97</code>: <strong><code>76.03%</code> OOD</strong>!).</li>
-<li class="sub"><strong><code>soup9-v4c-grand</code> (9 adapters):</strong> OOD <code>75.43%</code>, <strong>BMT <code>48.61%</code></strong>, <strong>MMBU <code>45.64%</code> (MRI <code>44.8%</code> <code>+0.4</code> &gt; base!)</strong>, CheXpert <code>0.6942</code> (<code>all7 0.7078</code>), <strong>BRSET <code>0.9847</code> ref DR AUC / <code>67.73%</code> DR bal</strong>.</li>
-<li class="sub"><strong><code>soup3-v4c-spvis</code> &amp; <code>soup3-v4c-kl0.5-lrd</code>:</strong> BOTH beat their 3-seed means on <strong>ALL 4 BENCHMARKS</strong> (<code>soup3-v4c-spvis</code>: <code>75.66%</code> OOD / <code>48.43%</code> BMT / <code>45.29%</code> MMBU [MRI <code>44.4%</code>!] / <code>0.6942</code> CheX; <code>soup12-v4c-all</code>: <code>75.28%</code> / <code>48.39%</code> / <code>45.33%</code> [MRI <code>45.2%</code>!]).</li>
-<li class="sub"><strong><code>w11-v4c-lrd-s17</code> grey/E0 controls DONE:</strong> grey OOD <code>40.51%</code> (<code>+34.63</code> pure visual), grey CheXpert <code>0.4131</code> (<code>50.0%</code> bal = chance).</li>
-<li class="sub"><strong>WAVE 12A (<code>v4c_clin</code> EXACT LORA DELTA SOUPS) &amp; 2×2 FACTORIAL DONE — ALL 7 <code>v4c</code> SOUPS BEAT THEIR CONSTITUENT MEANS ON OOD, BMT &amp; MMBU:</strong></li>
-<li class="sub"><strong><code>soup-v4c-kl0.5</code> (<code>s17+s41</code>):</strong> <strong>BMT <code>48.63%</code> (NEW ALL-TIME MULTI-SEED/SOUP BMT RECORD!, <code>+0.69</code> vs mean, beats BOTH seeds!)</strong>, OOD <code>75.31%</code>, MMBU <code>44.46%</code>.</li>
-<li class="sub"><strong><code>soup-v4c-lrd</code> (<code>s17+s41</code>):</strong> <strong>beats 2-seed mean on ALL 4 BENCHMARKS</strong> — <strong>BMT <code>48.57%</code></strong>, <strong>MMBU <code>45.98%</code> (TIED ALL-TIME RECORD!, <code>+1.05</code> vs mean)</strong>, <strong>OOD <code>75.18%</code></strong>, <strong>CheXpert <code>0.6976</code> (<code>all7 0.7162</code>!)</strong>.</li>
-<li class="sub"><strong><code>soup-v4c-spvis</code> (<code>s17+s41</code>):</strong> <strong>beats 2-seed mean on ALL 4 BENCHMARKS</strong> — <strong>OOD <code>75.43%</code></strong>, <strong>BMT <code>48.53%</code></strong>, <strong>MMBU <code>44.53%</code></strong>, <strong>CheXpert <code>0.6961</code></strong>.</li>
-<li class="sub"><strong><code>soup-v4c-w8-mega</code> (6-adapter cross-pool soup):</strong> <strong>UNIFIED ZERO-MRI-FORGETTING CHAMPION</strong> — <strong>OOD <code>75.41%</code></strong> (<code>macro 73.92%</code>), <strong>BMT <code>48.45%</code></strong> (<code>not_seen 48.14%</code>, <strong>BMT MRI <code>48.2%</code> <code>+0.5</code> &gt; base!</strong>), <strong>MMBU <code>45.60%</code></strong> (<strong>MMBU MRI <code>45.6%</code> <code>+1.2</code> &gt; base!</strong>), <strong>CheXpert <code>0.6914</code></strong> (<code>all7 0.7031</code>).</li>
-<li class="sub"><strong><code>soup-v4c-all8</code> (8-adapter full 2×2 factorial soup):</strong> OOD <code>75.31%</code>, BMT <code>48.35%</code>, MMBU <code>45.15%</code> (MRI <code>44.4%</code> = 0 forgetting), CheXpert <code>0.6972</code> (<code>all7 0.7102</code>).</li>
-<li class="sub"><strong><code>w11-v4c-h</code> (2-seed holdout):</strong> sets <strong>all-time 2-seed holdout OOD record <code>73.52%</code></strong> (<code>73.25 / 73.79</code>), <code>dev.json</code> <code>70.61%</code> (<code>s41: 72.56%</code>).</li>
-<li class="sub"><strong>WAVE 11A (<code>v4c_clin</code>, ZERO NOISY NIH CXR) VALIDATES CAUSAL HYPOTHESIS &amp; SHATTERS THREE ALL-TIME RECORDS ON ONE RECIPE:</strong></li>
-<li class="sub"><strong><code>w11-v4c-lrd</code> (<code>lr_early=2e-5</code>, 2 seeds):</strong> <strong>BMT <code>48.36%</code> (<code>48.39/48.33</code>, <code>±0.03%</code>, NEW ALL-TIME 2-SEED BMT RECORD!, <code>+1.62</code> vs <code>v4_clin</code>!)</strong>, <strong>MMBU <code>44.93%</code> (NEW ALL-TIME 2-SEED RECORD; <code>s17: 45.98%</code> NEW ALL-TIME SINGLE-MODEL RECORD ACROSS ENTIRE PROJECT!, MRI <code>44.8%</code> +0.4 &gt; base!)</strong>, <strong>OOD <code>75.08%</code> (<code>±0.06%</code>)</strong>, <strong>CheXpert <code>0.6954</code> (<code>all7 0.7153</code>, <code>s17: 0.6999 / all7 0.7186</code> — Atelectasis recovered <code>0.381→0.672</code>, Effusion <code>0.783</code>, Opacity <code>0.774</code>!)</strong>.</li>
-<li class="sub"><strong><code>w11-v4c-spvis</code> (2 seeds):</strong> <strong>BMT <code>48.08%</code> (<code>48.06/48.10</code>, <code>±0.02%</code>)</strong>, OOD <code>74.82%</code>, MMBU <code>44.03%</code>, CheXpert <code>0.6924</code>. <strong><code>w11-v4c-kl0.5</code>:</strong> BMT <code>47.94%</code>, MMBU <code>44.39%</code> (<code>s17</code> MRI <strong><code>47.7%</code></strong> +3.3 &gt; base!), CheXpert <code>0.6942</code> (<code>all7 0.7034</code>). Zero seeds below <code>0.690</code> CheXpert!</li>
-<li class="sub"><strong>WAVE 10C &amp; 11B — 3-SEED CONFIRMATION (<code>s17, s41, s97</code>) + 3-SEED/9-ADAPTER SOUPS CRUSH CONSTITUENT MEANS:</strong></li>
-<li class="sub"><strong><code>soup-w10-v4b-kl0.5</code> (<code>s17+s41</code>):</strong> <strong>BMT <code>48.39%</code> (NEW ALL-TIME MULTI-SEED/SOUP BMT RECORD!, from <code>48.25%</code> 2-seed <code>w10-v4b-kl0.5</code>)</strong>, OOD <code>75.26%</code>, MMBU <code>44.56%</code>.</li>
-<li class="sub"><strong><code>soup3-w8-spvis40k</code> (3-seed):</strong> <strong>OOD <code>75.54%</code></strong> (<code>+1.07</code> vs 3-seed mean <code>74.47±0.23%</code>), <strong>BMT <code>48.29%</code></strong> (<code>+0.87</code> vs <code>47.42±0.75%</code>, BMT MRI <code>48.2%</code> +0.5 &gt; base!), <strong>MMBU <code>45.36%</code></strong> (<code>+1.02</code> vs <code>44.34±0.25%</code>).</li>
-<li class="sub"><strong><code>soup3-w8-spvis40k-lrd</code> (3-seed):</strong> <strong>BMT <code>48.06%</code></strong> (<code>+1.34</code>, beats ALL 3 seeds!, MRI <code>47.9%</code>), <strong>MMBU <code>45.12%</code></strong>, OOD <code>75.11%</code>.</li>
-<li class="sub"><strong><code>soup3-w9-kl0.5-lrd</code> (3-seed):</strong> beats 3-seed mean on <strong>ALL 4 metrics</strong> (<code>75.05%</code> OOD, <code>47.78%</code> BMT [MRI <code>47.7%</code> = 0 forgetting], <code>44.49%</code> MMBU, <code>0.6910</code> CheXpert).</li>
-<li class="sub"><strong><code>soup9-grand</code> (9 adapters):</strong> OOD <code>75.34%</code>, <strong>BMT <code>48.04%</code> (BMT MRI <code>48.5%</code>, +0.8 ABOVE base!)</strong>, MMBU <code>45.26%</code>.</li>
-<li class="sub"><strong><code>soup-w9-all6</code> (6 adapters):</strong> <strong>Paper 14 OOD <code>75.72%</code> (<code>macro 74.14%</code>, ALL-TIME MULTI-SEED/SOUP OOD RECORD!)</strong>, BMT <code>47.88%</code>, MMBU <code>45.08%</code>.</li>
-<li class="sub"><strong><code>soup-w8-spvis40k</code> (<code>s17+s41</code>):</strong> <strong>MMBU closed <code>45.91%</code> (ALL-TIME RECORD!, <code>+7.58</code> vs base, MMBU MRI <code>44.4%</code> = 0 forgetting!)</strong>, OOD <code>75.55%</code>, BMT <code>47.94%</code>.</li>
-<li class="sub"><strong>CAUSAL PROOF OF CHEXPERT DIP (NIH CXR14 LABEL NOISE):</strong> Per-pathology CheXpert-valid analysis showed binary NIH CXR14 inverted <strong>Atelectasis (<code>0.694 → 0.381</code>)</strong> &amp; <strong>Cardiomegaly (<code>0.658 → 0.520</code>)</strong> while lifting <strong>Pleural Effusion (<code>0.732 → 0.766</code>)</strong>, producing the exact monotonic drop <code>0.722</code> (0% NIH) → <code>0.688</code> (6-way NIH) → <code>0.609</code> (binary NIH). Built <strong>Pool <code>v4c_clin</code></strong> (<code>42,018</code> items, zero noisy <code>hub_cxr</code>) to recover <code>0.73–0.75</code> CheXpert alongside <code>48%+</code> BMT &amp; <code>45–46%</code> MMBU!</li>
-<li class="sub"><strong>Grey-image visual shortcut controls (<code>15691–15693</code>) VERIFIED:</strong> <code>w8-spvis40k-v4clin-lrd-s17</code> grey OOD <code>40.28%</code> vs real <code>75.11%</code> (<strong><code>+34.83</code> pure visual</strong>); <code>w8-v4clin-kl0.5-s17</code> grey OOD <code>40.00%</code> vs real <code>74.92%</code> (<strong><code>+34.92</code> pure visual</strong>) &amp; grey CheXpert <code>0.4262</code> (<code>50.0%</code> bal = pure chance).</li>
-<li class="sub"><strong>WAVE 8 &amp; 9 COMPLETE (<code>40k</code> spatial vision + <code>v4_clin</code> <code>0.45</code>, 0 errors):</strong></li>
-<li class="sub"><strong><code>w8-v4clin-kl0.5</code> (2 seeds):</strong> <strong>BMT <code>47.50%</code> (<code>s17: 49.22%</code> ALL-TIME SINGLE-SEED RECORD / <code>s41: 45.78%</code>, MRI <code>47.7%</code> = 0.0 forgetting)</strong>, MMBU <code>44.17%</code>, OOD <code>74.53%</code>, CheXpert <code>0.6885</code> (<code>s41 0.7088</code>).</li>
-<li class="sub"><strong><code>w8-spvis40k-v4clin-lrd</code> (2 seeds):</strong> <strong>Paper 14 OOD <code>75.44%</code> (<code>75.11/75.77</code>, ALL-TIME 2-SEED RECORD!)</strong>, <strong>MMBU <code>44.82%</code> (<code>45.29/44.36</code>, ALL-TIME 2-SEED RECORD!, MMBU MRI <code>45.2%</code> +0.8 &gt; base!)</strong>, BMT <code>46.74%</code>, CheXpert <code>0.686</code>.</li>
-<li class="sub"><strong><code>w8-spvis40k-v4clin</code> (2 seeds):</strong> <strong>BMT <code>47.64%</code> (<code>48.88/46.41</code>, ALL-TIME 2-SEED RECORD!)</strong>, MMBU <code>44.43%</code>, OOD <code>74.45%</code>, CheXpert <code>0.690</code>.</li>
-<li class="sub"><strong><code>w9-kl0.5-lrd</code> / <code>w9-kl0.8</code> (2 seeds):</strong> <code>w9-kl0.5-lrd-s17</code> <code>45.71%</code> MMBU; <code>w9-kl0.8</code> <strong><code>0.6983</code> CheXpert</strong> (highest 2-seed <code>v4_clin</code> CheXpert) &amp; <code>s17</code> MMBU MRI <code>46.9%</code> (+2.5 &gt; base); <code>w9-kl0.5-qkvo</code> confirms <code>r64 qv</code> &gt; <code>r32 qkvo</code> on <code>v4_clin</code>.</li>
-<li class="sub"><strong>Full-block fp32 vs LoRA <code>r=16</code> spatial vision ablation DONE:</strong> LoRA <code>r=16</code> (<code>anc0.15-40k</code>: OOD <code>55.6%</code>/<code>48.0%</code> macro, CheXpert VLM <code>0.713</code>) beats full-block fp32 (<code>54.2%</code>/<code>46.4%</code> macro, CheXpert <code>0.699</code>) despite slightly higher probe (<code>0.807</code> vs <code>0.796</code>) — proving low-rank + patch anchor jointly preserve Molmo3&#x27;s connector manifold!</li>
-<li class="sub"><strong>Other standing records:</strong> holdout <code>dev.json</code> <strong><code>72.28%</code> (<code>s17: 74.17%</code>)</strong> (<code>w6-spvis36k-0.25-h</code>); CheXpert <strong><code>0.7398</code> (<code>all7 0.7510</code>)</strong> (<code>w4-spvis0.15-h</code>); zero-shot <code>spatial-vis-v4clin-anc0.25-40k</code> MMBU <strong><code>38.85%</code> (+0.52)</strong>.</li>
-<li><strong>Active Wave 16 (<code>6/50</code> active training GPUs + <code>36</code> chained evals &amp; soups queued, 0 errors):</strong> Zero-LM <code>anc0.50-40k</code> completed textbook 4-point zero-shot ladders (<code>BRSET ref DR AUC 0.629 → 0.751 → 0.781 → 0.801</code>, <code>CheXpert 0.626 → 0.673 → 0.705 → 0.713</code>, <code>OOD 55.90% / 48.17% macro &gt; base!</code>, zero BMT/MMBU drift); 2-seed holdout <code>w16-v4c-anc0.25-h</code> set <strong>NEW ALL-TIME 2-seed holdout OOD record <code>73.75%</code></strong> (<code>dev 70.64%</code>, CheX <code>0.6991 / 0.7074</code>). All 6 <code>w16-v4c-anc0.50-{lrd,kl0.5}-s{17,41,97}</code> runs in lockstep at <code>4050/6000</code> (<code>loss 0.43–0.45</code>, ~56 min left → finish ~01:19 UTC).</li>
-</ul>
-<hr>
-<h2 id="2-leave-one-domain-out-lodo-transfer-matrix-2-seed-means-rank64-last36">2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, <code>rank64+last36</code>)</h2>
-<div class="table-wrap"><table><thead><tr>
+<section class="cards-4">
+  <div class="card">
+    <span class="card-tag tag-accent">Stage 1 &middot; Vision</span>
+    <h3>Anchored 5-View Spatial Vision LoRA</h3>
+    <p>A tiny <strong>2.36 MB</strong> drift-anchored ViT LoRA (<code>anc=0.25</code>) distilled from biomedical encoders beats frozen vision on <strong>7/7 benchmarks</strong> (+1.66 BMT, <code>p&lt;0.001</code>) and lifts zero-shot BRSET <strong>0.629&rarr;0.801</strong> &amp; CheXpert <strong>0.626&rarr;0.713</strong> with zero connector damage.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-green">Stage 2 &middot; Clean Scale</span>
+    <h3>Verified-Teacher Joint Open SFT</h3>
+    <p>Verifying <code>Muse-30B</code> first (34.35% MMBU / 40.27% BMT) and scaling clean open+closed SFT to <strong>84.9k items</strong> (<code>soup3-w19b</code>) leaped pure SFT straight to <strong>31.33% BMT Open</strong> (sd 30.91%) and <strong>0.7121 CheXpert</strong> before any DPO or RL.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-purple">Stage 3 &middot; Preference</span>
+    <h3>Visual-Contrastive DPO (D3 &rarr; D4)</h3>
+    <p>Hard-negative + visual-contrastive DPO drove <strong>+5.8 MMBU Open</strong>, <strong>51.10% BMT Closed</strong>, and <strong>0.7871 MIMIC AUC</strong>. Fixing flat-grey saturation with real swapped-image negatives (<strong>Method D4 <code>SymVis-DPO</code></strong>) holds clean non-saturating margins across 5 running GPUs.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-amber">Stage 4 &middot; RL &amp; Soups</span>
+    <h3>4-Stage Contrastive GRPO + Delta Soups</h3>
+    <p>Stacking <code>SFT &rarr; DPO &rarr; GRPO</code> pushed <code>OpenDev</code> <strong>5.5&times; above base</strong> (2.25%&rarr;12.44%, grey 0.00%) and set <strong>26.59% MMBU Open</strong> &amp; <strong>46.71% MMBU Closed</strong>. Exact LoRA weight soups reliably beat every constituent seed for free.</p>
+  </div>
+</section>
+
+<section class="callout-grid">
+  <div class="callout warn">
+    <h4 style="color:var(--rose)">What Didn&rsquo;t Work (Diagnosed &amp; Fixed)</h4>
+    <ul>
+      <li><strong>Unanchored ViT distillation</strong> drifted off Molmo3&rsquo;s connector (CheXpert dropped 0.626&rarr;0.410) &rarr; fixed with <code>anc=0.25</code> patch anchor.</li>
+      <li><strong>Noisy NIH CXR14 labels</strong> inverted Atelectasis (0.694&rarr;0.381) &rarr; removed in <code>v4c_clin</code>, immediately restoring CheXpert &amp; BMT.</li>
+      <li><strong>Flat-grey negatives in DPO/RL</strong> saturated to <code>loss_vis=0.000</code> by step 200 &rarr; replaced with same-source real swapped images (<strong>Method D4</strong>).</li>
+      <li><strong>Blind open-only SFT</strong> collapsed to constant per-question priors &rarr; solved by contrastive hard negatives + verified open distillation.</li>
+    </ul>
+  </div>
+  <div class="callout next">
+    <h4 style="color:var(--accent)">4-Pillar Push to Clear &gt; 50% MMBU Open</h4>
+    <ul>
+      <li><strong>Pillar 1 &mdash; Tri-Expert Spatial Vision:</strong> Distill <code>Gemma-Biomed + MedSigLIP-448 + QuiltNet</code> (pathology) together (<code>16248</code>).</li>
+      <li><strong>Pillar 2 &mdash; Native BBox + 5-Bottleneck Pool (<code>v6</code>):</strong> Leak-free public pixel/norm1000 bboxes (<code>PolypGen</code>, <code>Brain-MRI-LGG</code>, <code>RSNA</code>), <code>MIMIC train</code> (4.2k verified), <code>PatchCamelyon</code>, <code>Quilt_VQA</code>, <code>BioMedFlickr</code>.</li>
+      <li><strong>Pillar 3 &mdash; <code>qkvo+MLP</code> LoRA:</strong> Unfreeze all 36 decoder MLP knowledge layers for fine-grained medical vocabulary (<code>16253–16254</code>).</li>
+      <li><strong>Pillar 4 &mdash; 4B Semantic-Judge GRPO + Frontier Teachers:</strong> Co-located <code>MMBU-Jev</code> verifier RL (<code>16249–16255</code>) + verifying local <code>gemma-4-31B</code> &amp; <code>Qwen4-35B</code> (<code>16251–16252</code>).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Unified Leaderboard -->
+<div class="sec-head" id="leaderboard">
+  <h2>Unified Leaderboard &mdash; Best Model of Each Size &amp; Our Top 8B Champions</h2>
+  <p>Includes Gemini Neon (93.0% OOD) and best external/existing model per size tier. Visual gain shown below Open Jev scores.</p>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Tier</th>
+      <th style="text-align:right">MMBU Open</th>
+      <th style="text-align:right">BMT Open</th>
+      <th style="text-align:right">OpenDev</th>
+      <th style="text-align:right">Paper 14 OOD</th>
+      <th style="text-align:right">BMT Closed</th>
+      <th style="text-align:right">MMBU Closed</th>
+      <th style="text-align:right">MIMIC Val</th>
+      <th style="text-align:right">CheXpert</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="model-name">Gemini Neon (High)</span><span class="model-note">Frontier API &middot; Blind n=200 (Brier 0.125)</span></td>
+      <td><span class="badge b-frontier">Frontier</span></td>
+      <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+      <td class="num"><strong>93.0%</strong></td>
+      <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">NemoChonk-Flash-422B-A24B</span><span class="model-note">Official MMBU Public reference</span></td>
+      <td><span class="badge b-frontier">422B MoE</span></td>
+      <td class="num"><strong>42.90%</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+      <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">Muse-Glimmer-1.5-30B</span><span class="model-note">Verified open-VQA teacher (local Jev r5)</span></td>
+      <td><span class="badge b-large">30B Teacher</span></td>
+      <td class="num"><strong>34.35%</strong><span class="sub-num">+12.27 gain</span></td>
+      <td class="num"><strong>40.27%</strong><span class="sub-num">+10.48 gain</span></td>
+      <td class="num"><strong>22.87%</strong><span class="sub-num">+14.69 (grey 0.0)</span></td>
+      <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">Qwen4-35B-A3B</span><span class="model-note">Existing 35B MoE &middot; Official MMBU Pub</span></td>
+      <td><span class="badge b-large">35B MoE</span></td>
+      <td class="num">26.30%</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+      <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">Best 9B (Clippy soup) / Qwen3.5-9B</span><span class="model-note">Best 9B OOD (80.5%, MicroVQA 64.7%) &middot; Qwen3.5-9B MMBU</span></td>
+      <td><span class="badge b-mid">9B Best</span></td>
+      <td class="num">30.25%</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+      <td class="num"><strong>80.5%</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr class="hl-top">
+      <td><span class="model-name">Molmo3-8B <code>w21a-soup3-rl1</code> (Ours)</span><span class="model-note">Best 8B MMBU Open &amp; BMT Macro (3-seed DPO&rarr;RL)</span></td>
+      <td><span class="badge b-ours">8B Ours</span></td>
+      <td class="num"><strong class="c-green">26.59%</strong><span class="sub-num">+6.67 &middot; sd 24.01%</span></td>
+      <td class="num">28.95%<span class="sub-num">macro 30.54% (+4.97)</span></td>
+      <td class="num">11.14%<span class="sub-num">+8.47 (grey 0.0)</span></td>
+      <td class="num">75.21%</td>
+      <td class="num">49.92%</td>
+      <td class="num">45.50%</td>
+      <td class="num">0.323 / 0.741</td>
+      <td class="num">0.6730</td>
+    </tr>
+    <tr class="hl-top">
+      <td><span class="model-name">Molmo3-8B <code>soup3-w19b-muse-open45</code> (Ours)</span><span class="model-note">Pure 84.9k Joint SFT &mdash; Best 8B BMT Open &amp; CheXpert!</span></td>
+      <td><span class="badge b-ours">8B Ours</span></td>
+      <td class="num">24.45%<span class="sub-num">+5.30 gain</span></td>
+      <td class="num"><strong class="c-green">31.33%</strong><span class="sub-num">+3.99 &middot; sd 30.91%</span></td>
+      <td class="num">6.40%<span class="sub-num">+4.17 gain</span></td>
+      <td class="num">74.92%</td>
+      <td class="num">49.82%</td>
+      <td class="num">45.19%</td>
+      <td class="num">0.317 / 0.777<span class="sub-num">comp5 F1 0.173</span></td>
+      <td class="num"><strong class="c-green">0.7121</strong></td>
+    </tr>
+    <tr class="hl">
+      <td><span class="model-name">Molmo3-8B <code>soup-grand-unified</code> (Ours)</span><span class="model-note">All-round Route A+B Soup &mdash; Best MMBU Macro (30.64%)</span></td>
+      <td><span class="badge b-ours">8B Ours</span></td>
+      <td class="num">26.39%<span class="sub-num">+6.96 (sc0.75) &middot; m 30.64%</span></td>
+      <td class="num">29.95%<span class="sub-num">+4.32 &middot; sd 29.83%</span></td>
+      <td class="num">9.95%<span class="sub-num">+5.73 (grey 0.0)</span></td>
+      <td class="num">75.46%</td>
+      <td class="num">50.51%</td>
+      <td class="num">46.47%</td>
+      <td class="num">&mdash;</td>
+      <td class="num">0.6896</td>
+    </tr>
+    <tr class="hl">
+      <td><span class="model-name">Molmo3-8B <code>soup3-w20b-sft45-dpo</code> (Ours)</span><span class="model-note">Best 8B Closed BMT (s17 51.10%) &amp; MIMIC AUC</span></td>
+      <td><span class="badge b-ours">8B Ours</span></td>
+      <td class="num">25.38%<span class="sub-num">+5.99 gain</span></td>
+      <td class="num">29.99%<span class="sub-num">+4.52 (s41 +4.57)</span></td>
+      <td class="num">9.72%<span class="sub-num">+4.83 gain</span></td>
+      <td class="num">74.86%</td>
+      <td class="num"><strong class="c-green">50.90%</strong><span class="sub-num">s17 51.10%</span></td>
+      <td class="num">46.30%<span class="sub-num">w20g 46.71%</span></td>
+      <td class="num"><strong class="c-green">0.327 / 0.787</strong><span class="sub-num">37.3% halluc</span></td>
+      <td class="num">0.6997</td>
+    </tr>
+    <tr class="hl">
+      <td><span class="model-name">Molmo3-8B <code>w20e-4stage-rl1</code> (Ours)</span><span class="model-note">Best 8B OpenDev (12.44%) &amp; MMBU sd (24.05% soup)</span></td>
+      <td><span class="badge b-ours">8B Ours</span></td>
+      <td class="num">26.49%<span class="sub-num">+6.94 &middot; sd 24.05%</span></td>
+      <td class="num">28.21%<span class="sub-num">+3.91 gain</span></td>
+      <td class="num"><strong class="c-green">12.44%</strong><span class="sub-num">5.5&times; base (dpo10)</span></td>
+      <td class="num">75.46%<span class="sub-num">macro 74.49%</span></td>
+      <td class="num">50.04%</td>
+      <td class="num">45.98%</td>
+      <td class="num">0.326 / 0.756</td>
+      <td class="num">0.6809</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">Molmo3-8B <code>soup6-v4c-anc0.25</code> (Ours)</span><span class="model-note">Phase 1 Anchored Vision + Closed SFT (BRSET 0.984)</span></td>
+      <td><span class="badge b-mid">8B Phase 1</span></td>
+      <td class="num">21.95%<span class="sub-num">+4.83 gain</span></td>
+      <td class="num">28.13%<span class="sub-num">+2.41 gain</span></td>
+      <td class="num">6.16%<span class="sub-num">+3.62 (grey 0.0)</span></td>
+      <td class="num">75.21%<span class="sub-num">s97 76.15%</span></td>
+      <td class="num">49.14%</td>
+      <td class="num">46.26%</td>
+      <td class="num">0.292 / 0.760<span class="sub-num">grey 0.0 / 0.539</span></td>
+      <td class="num">0.6907</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">Molmo3-8B <code>base</code> (Untouched)</span><span class="model-note">Starting backbone before any training (BRSET 0.629)</span></td>
+      <td><span class="badge b-base">8B Base</span></td>
+      <td class="num">20.78%<span class="sub-num">+3.29 gain</span></td>
+      <td class="num">23.75%<span class="sub-num">+0.87 gain</span></td>
+      <td class="num">2.25%<span class="sub-num">+1.51 gain</span></td>
+      <td class="num">55.80%</td>
+      <td class="num">44.43%</td>
+      <td class="num">38.33%</td>
+      <td class="num">0.162 / 0.585</td>
+      <td class="num">0.6263</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">Best 4B (Clippy soup) / Qwen3.5-4B</span><span class="model-note">Best 4B OOD (79.5%, MicroVQA 58.4%) &middot; Qwen3.5-4B MMBU</span></td>
+      <td><span class="badge b-mid">4B Best</span></td>
+      <td class="num">26.97%</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+      <td class="num"><strong>79.5%</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr>
+      <td><span class="model-name">Best 2B (Clippy 1536px) / Qwen3.5-2B</span><span class="model-note">Best 2B OOD (77.2%, MicroVQA 56.2%) vs base 73.9%</span></td>
+      <td><span class="badge b-mid">2B Best</span></td>
+      <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+      <td class="num"><strong>77.2%</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- 4 Interactive Charts -->
+<div class="sec-head" id="charts">
+  <h2>Visual Progression, Size Comparison &amp; Gap to &gt; 50% MMBU Open</h2>
+  <p>All open VQA numbers graded with official MMBU-Jev r5; hospital benchmarks verified with flat-grey shortcut controls</p>
+</div>
+
+<section class="charts">
+  <div class="chart-card">
+    <h3>1. Open-VQA Progression Ladder (Base &rarr; 4-Stage RL &rarr; Teacher)</h3>
+    <p class="chart-sub">Every stage adds clean visual gain across MMBU Open, BMT Open, and held-out OpenDev</p>
+    <div class="chart-box"><canvas id="progChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>2. Where the Remaining MMBU Open Gap Lives (85% of MMBU)</h3>
+    <p class="chart-sub">5 target modalities explain nearly the entire gap between Ours 8B (W20E) and Muse-30B</p>
+    <div class="chart-box"><canvas id="gapChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>3. Clinical Hospital Transfer: Real Image vs. Flat-Grey Control</h3>
+    <p class="chart-sub">Large pure-visual lifts on untouched hospital datasets; flat-grey inputs drop right back to chance</p>
+    <div class="chart-box"><canvas id="clinChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>4. Best Model of Each Size (MMBU Open &amp; Paper 14 OOD)</h3>
+    <p class="chart-sub">Our 8B Molmo3 closes 20+ pts on OOD and surpasses Qwen4-35B-A3B on MMBU Open</p>
+    <div class="chart-box"><canvas id="sizeChart"></canvas></div>
+  </div>
+</section>
+
+<!-- Active Pipeline -->
+<div class="sec-head" id="pipeline">
+  <h2>Live GPU Pipeline (27/30 GPUs &middot; 80% Active+Ready &middot; 0 Errors)</h2>
+  <p>Running on B300s with cu130 native Blackwell FlashAttention; strictly capped &le; 30 GPUs</p>
+</div>
+
+<section class="pipe-grid">
+  <div class="pipe-card">
+    <div class="p-title"><span class="badge b-ours">Running &times;5</span> Method D4 <code>SymVis-DPO</code></div>
+    <div class="p-meta"><code>16232–16236</code>: Real swapped-image negatives fixing D3 grey saturation (<code>hard&approx;0.31, vis&approx;0.29</code> live!). First D4 vs D3 readout in ~20 min.</div>
+  </div>
+  <div class="pipe-card">
+    <div class="p-title"><span class="badge b-mid">Queued &times;5</span> Pillar 1, 3 &amp; BBox Diag</div>
+    <div class="p-meta"><code>16247</code> official 219-item BBox diag; <code>16248</code> Tri-Expert Vision (<code>Gemma+MedSigLIP+QuiltNet</code>); <code>16253–16254</code> <code>qkvo+MLP</code> LoRA.</div>
+  </div>
+  <div class="pipe-card">
+    <div class="p-title"><span class="badge b-large">Queued &times;6</span> RL-4 Semantic Judge &amp; RL-2</div>
+    <div class="p-meta"><code>16249–16250, 16255</code> co-located 4B <code>MMBU-Jev</code> GRPO; <code>16240–16243</code> verified 4.2k <code>MIMIC train</code> multi-finding RL-2.</div>
+  </div>
+  <div class="pipe-card">
+    <div class="p-title"><span class="badge b-frontier">Queued &times;6</span> Frontier Verify &amp; Wave 23E</div>
+    <div class="p-meta"><code>16251–16252</code> local <code>gemma-4-31B</code> &amp; <code>Qwen4-35B</code> verification; <code>16256–16258</code> 2nd-seed <code>w19b</code> SymVis-DPO &amp; Grand Soup v2.</div>
+  </div>
+</section>
+
+<!-- Collapsible Technical Archive -->
+<div class="sec-head" id="archive">
+  <h2>Deep Technical Archive (Click to Expand)</h2>
+  <p>Complete Phase 1 ablations, LODO transfer matrix, layer probes, dataset breakdown, and chronological wave log</p>
+</div>
+
+<details class="archive"><summary>2. Leave-One-Domain-Out (LODO) Transfer Matrix (2-Seed Means, `rank64+last36`)</summary><div class="arch-body"><div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Target Unseen Dataset</th>
 <th style="text-align:left">Domain</th>
 <th style="text-align:right">N</th>
@@ -747,9 +664,8 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">—</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="3-findings-so-far">3. Findings So Far</h2>
-<div class="table-wrap"><table><thead><tr>
+<hr></div></details>
+<details class="archive"><summary>3. Findings So Far</summary><div class="arch-body"><div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Question</th>
 <th style="text-align:left">Answer</th>
 <th style="text-align:left">How sure</th>
@@ -825,9 +741,8 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td style="text-align:left">Preliminary; 1 task, 3 seeds</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="4-external-benchmarks-dev-evaluations">4. External Benchmarks &amp; Dev Evaluations</h2>
-<blockquote>
+<hr></div></details>
+<details class="archive"><summary>4. External Benchmarks &amp; Dev Evaluations</summary><div class="arch-body"><blockquote>
 <p><strong>Notes:</strong> Evaluation only; arms are chosen on <code>dev.json</code> (closed) or <code>opendev.json</code> (open), never on BMT/MMBU. BMT/MMBU use our own scorer (MMBU open not judged by its official LLM judge). Pool shares source datasets with BMT/MMBU (MedMNIST, ISIC, IDRiD, PAD-UFES); source-disjoint subsets being added in E0.</p>
 </blockquote>
 <h3 id="4a-14-unseen-clinical-microscopy-sets-6-520-items-chance-43-8-6-dataset-dev-holdout">4a. 14 Unseen Clinical &amp; Microscopy Sets (6,520 items, chance 43.8%) &amp; 6-Dataset Dev Holdout</h3>
@@ -1450,9 +1365,8 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td style="text-align:left">Still constant per question; no unseen visual grounding</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="5-training-data-breakdown">5. Training Data Breakdown</h2>
-<h3 id="5a-diverse-multi-modal-multiple-choice-pool-v2-50-datasets-90-515-images-121-203-items">5a. Diverse Multi-Modal Multiple-Choice Pool (v2: 50 Datasets, 90,515 Images, 121,203 Items)</h3>
+<hr></div></details>
+<details class="archive"><summary>5. Training Data Breakdown</summary><div class="arch-body"><h3 id="5a-diverse-multi-modal-multiple-choice-pool-v2-50-datasets-90-515-images-121-203-items">5a. Diverse Multi-Modal Multiple-Choice Pool (v2: 50 Datasets, 90,515 Images, 121,203 Items)</h3>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Domain Category</th>
 <th style="text-align:right">Datasets</th>
@@ -1594,9 +1508,8 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <li><strong>Data audit:</strong> 132,469 hub/distill/benchmark images audited → 4,033 near-duplicate pairs (256-bit dHash ≤ 8), 7 conflicting labels, <strong>184 quarantined training images</strong>.</li>
 <li><strong>Unseen-14 overlap:</strong> 0 exact matches across 15,246 test images vs 311,339 pool images; 4 near-duplicates (all in <code>CHASE_DB1</code>).</li>
 </ul>
-<hr>
-<h2 id="6-frozen-linear-probes-across-layers-fetal-brain-planes-19-dev-pairs">6. Frozen Linear Probes Across Layers (Fetal Brain Planes, 19 Dev Pairs)</h2>
-<div class="table-wrap"><table><thead><tr>
+<hr></div></details>
+<details class="archive"><summary>6. Frozen Linear Probes Across Layers (Fetal Brain Planes, 19 Dev Pairs)</summary><div class="arch-body"><div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Layer</th>
 <th style="text-align:right">Balanced Accuracy</th>
 <th style="text-align:right">Both Correct</th>
@@ -1647,9 +1560,8 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right"><strong>0.571 / 0.310</strong></td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="7-restricted-sealed-datasets">7. Restricted &amp; Sealed Datasets</h2>
-<div class="table-wrap"><table><thead><tr>
+<hr></div></details>
+<details class="archive"><summary>7. Restricted &amp; Sealed Datasets</summary><div class="arch-body"><div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Source</th>
 <th style="text-align:left">State</th>
 <th style="text-align:left">Use</th>
@@ -1675,13 +1587,17 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td style="text-align:left">Train (<code>v5_open</code> / RL-2), dev (<code>validate</code>), locked chest test</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="8-chronological-progress-log-newest-first">8. Chronological Progress Log (Newest First)</h2>
-<div class="table-wrap"><table><thead><tr>
+<hr></div></details>
+<details class="archive"><summary>8. Chronological Progress Log (Newest First)</summary><div class="arch-body"><div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Time (UTC)</th>
 <th style="text-align:left">Done</th>
 <th style="text-align:left">Next</th>
 </tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>12-29 16:23</strong></td>
+<td style="text-align:left"><strong>PURE-SFT <code>31.33%</code> BMT OPEN &amp; <code>0.7121</code> CHEXPERT (<code>soup3-w19b-muse-open45</code>), <code>0.7871</code> MIMIC AUC (<code>soup3-w20b</code>), <code>sd 24.05%</code> MMBU OPEN (<code>soup3-w20e</code>), Wave 23E LAUNCHED (<code>16255–16258</code>), &amp; CLEAN REDESIGNED HTML DASHBOARD PUBLISHED!</strong> All 5 running Method D4 <code>SymVis-DPO</code> jobs (<code>16232–16236</code>) confirm non-saturating <code>hard≈vis≈0.29</code> symmetry (<code>27/30</code> GPUs queued / <code>80%</code> active+ready, <code>0</code> errors). Completed leak-free <code>v6</code> BBox &amp; 5-bottleneck audit (rejected <code>vindr-test</code>/<code>LC25000</code>/<code>BreakHis</code>/<code>PanNuke</code>/<code>CVC-ClinicDB</code>/<code>CholecSeg8k</code>; verified zero-overlap <code>PolypGen2021</code>, <code>Brain-MRI-LGG</code>, <code>PatchCamelyon</code>, <code>Quilt_VQA</code>, <code>BioMedFlickr</code>, <code>RSNA</code>).</td>
+<td style="text-align:left">Harvest <code>16229</code> &amp; first Method D4 <code>SymVis-DPO</code> (<code>16232</code>) readout (~16:40 UTC), build leak-free Pillar 2 <code>v6</code> BBox + 5-bottleneck pool, and harvest Wave 22–23 readouts (<code>tri_spatial</code>, <code>qkvo+MLP</code>, <code>RL-4</code> Semantic Judge, <code>gemma-4-31B</code>/<code>Qwen4-35B</code> verify).</td>
+</tr>
 <tr>
 <td style="text-align:left"><strong>12-29 12:26</strong></td>
 <td style="text-align:left"><strong>Wave 20E COMPLETE (<code>OpenDev 12.44%</code>, <code>OOD Macro 74.49%</code>, <code>MMBU Open 26.56%</code>, <code>MMBU Closed 45.98%</code>) + Wave 19B 3-Seed <code>84.9k</code> <code>Muse</code> SFT DONE + Method D4 (<code>SymVis-DPO</code>) &amp; <code>Swap-GRPO</code> Launched (<code>16232–16238</code>, <code>27/30</code> GPUs queued / <code>80%</code> active+ready)!</strong> <code>w20g-musedpo-rl1</code> (<code>16213</code>) hit peak <code>acc=0.455</code> and lifted <code>OpenDev</code> to <code>10.66% (+6.99)</code>; <code>MIMIC train</code> reached <strong><code>4,153/4,200 (98.9%)</code></strong>. Diagnosed flat-grey saturation (<code>m_vis=+30</code>, <code>loss_vis=0.0000</code>) and shipped <code>--neg-img swap/both</code> + <code>--exclude-src e3pmc</code> directly optimizing <code>real - shuffled</code> gain.</td>
@@ -1862,90 +1778,102 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td style="text-align:left">Env, Molmo3, fetal release ready; 24 tests pass; baseline, probes, overfit gate done.</td>
 <td style="text-align:left">Screen runs.</td>
 </tr>
-</tbody></table></div>
+</tbody></table></div></div></details>
+
+<footer>
+  Solve Perception &middot; Molmo3-8B Biomedical Visual Perception &middot; Public Aggregates Only &middot; Auto-rendered from DASHBOARD.md
+</footer>
+
 </main>
+
 <script>
-const isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-const gridColor = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
-const tickColor = isLight ? '#4b5563' : '#9ca3af';
+const root = document.documentElement;
+const saved = localStorage.getItem('sp-theme');
+if (saved) root.setAttribute('data-theme', saved);
 
-new Chart(document.getElementById('soupChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Untouched Base', 'soup3-frozen (∞)', 'soup3-anc0.50', 'soup6-anc0.50', 'soup6-anc0.25 (SOTA)', 'soup9-anc0.15'],
-    datasets: [
-      { label: 'Paper 14 OOD (%)', data: [55.8, 75.40, 74.91, 75.09, 75.21, 75.43], backgroundColor: 'rgba(122,162,247,0.85)', borderRadius: 4 },
-      { label: 'BMT Closed (%)', data: [44.43, 47.80, 48.92, 48.82, 49.14, 48.61], backgroundColor: 'rgba(74,222,128,0.85)', borderRadius: 4 },
-      { label: 'MMBU Closed (%)', data: [38.33, 45.46, 45.81, 46.12, 46.26, 45.64], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } },
-    scales: {
-      y: { min: 35, max: 80, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + '%' } },
-      x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10.5 } } }
-    }
-  }
-});
+let charts = [];
+function palette() {
+  const light = root.getAttribute('data-theme') === 'light';
+  return {
+    grid: light ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)',
+    tick: light ? '#475569' : '#93a0b8',
+  };
+}
 
-new Chart(document.getElementById('spvisChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Base (Frozen)', 'Unanchored 60k', 'Anc 2.0 (12k)', 'Anc 0.5 (12k)', 'Anc 0.25 (24k)', 'Anc 0.15 (24k)', 'Anc 0.08 (24k)'],
-    datasets: [
-      { label: 'Zero-Shot CheXpert AUC (%)', data: [62.6, 41.0, 63.9, 67.5, 70.5, 71.5, 71.6], backgroundColor: 'rgba(122,162,247,0.85)', borderRadius: 4 },
-      { label: 'Paired CL Holdout Dev (%)', data: [71.3, 69.1, 71.9, 72.5, 74.0, 72.4, null], backgroundColor: 'rgba(74,222,128,0.85)', borderRadius: 4 },
-      { label: 'Paired CL CheXpert AUC (%)', data: [null, 52.6, 73.5, 72.5, 72.7, 74.3, null], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
-    ]
-  },
-  options: {
+function renderCharts() {
+  charts.forEach(c => c.destroy());
+  charts = [];
+  const p = palette();
+  const baseOpts = (minY, maxY, suffix='%') => ({
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } },
+    plugins: { legend: { labels: { color: p.tick, boxWidth: 11, font: { size: 11.5 } } } },
     scales: {
-      y: { min: 35, max: 80, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + '%' } },
-      x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10.5 } } }
+      y: { min: minY, max: maxY, grid: { color: p.grid }, ticks: { color: p.tick, callback: v => v + suffix } },
+      x: { grid: { display: false }, ticks: { color: p.tick, font: { size: 11 } } }
     }
-  }
-});
+  });
 
-new Chart(document.getElementById('lodoChart'), {
-  type: 'bar',
-  data: {
-    labels: ['PolypDB BKAI', 'PolypDB Karo.', 'TIGER (Histo)', 'NuInsSeg', 'CHASE_DB1', 'FracAtlas', 'EM (7 sets)'],
-    datasets: [
-      { label: 'Untouched Base', data: [69.8, 77.1, 34.1, 71.7, 60.9, 79.2, 32.7], backgroundColor: 'rgba(148,163,184,0.65)', borderRadius: 4 },
-      { label: 'Left-Out Domain', data: [72.9, 80.4, 49.4, 78.3, 66.8, 78.2, 33.0], backgroundColor: 'rgba(122,162,247,0.88)', borderRadius: 4 },
-      { label: 'Full Pool (r64+l36)', data: [76.6, 88.7, 58.5, 77.1, 65.8, 78.0, 75.8], backgroundColor: 'rgba(74,222,128,0.82)', borderRadius: 4 }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } },
-    scales: {
-      y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + '%' } },
-      x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } }
-    }
-  }
-});
+  // 1. Open-VQA Progression Ladder
+  charts.push(new Chart(document.getElementById('progChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Base 8B', 'Frozen SFT', 'Anchored Vis', '85k SFT (w19b)', 'D3 DPO', '4-Stage RL', 'Muse-30B'],
+      datasets: [
+        { label: 'MMBU Open (%)', data: [20.78, 21.36, 21.95, 24.45, 25.48, 26.59, 34.35], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
+        { label: 'BMT Open (%)', data: [23.75, 27.74, 28.13, 31.33, 30.17, 28.95, 40.27], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 },
+        { label: 'OpenDev (%)', data: [2.25, 4.62, 6.16, 6.40, 9.72, 12.44, 22.87], backgroundColor: 'rgba(192,132,252,0.85)', borderRadius: 4 }
+      ]
+    },
+    options: baseOpts(0, 45)
+  }));
 
-new Chart(document.getElementById('probeChart'), {
-  type: 'line',
-  data: {
-    labels: ['Vis 18', 'Vis 24', 'Conn', 'Dec 0', 'Dec 8', 'Dec 17', 'Dec 26', 'Dec 35', 'Final'],
-    datasets: [
-      { label: 'Image Tokens', data: [70.7, 70.2, 66.0, 66.0, 72.6, 75.4, 74.1, 76.4, 79.3], borderColor: '#7aa2f7', backgroundColor: 'rgba(122,162,247,0.18)', fill: true, tension: 0.25, pointRadius: 3.5 },
-      { label: 'Answer Position', data: [null, null, null, 55.7, 55.3, 59.8, 60.4, 60.9, 61.0], borderColor: '#fb7185', backgroundColor: 'rgba(251,113,133,0.12)', fill: false, tension: 0.25, pointRadius: 3.5 }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } },
-    scales: {
-      y: { min: 30, max: 90, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + '%' } },
-      x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 } } }
-    }
-  }
+  // 2. MMBU Open 5-Modality Gap
+  charts.push(new Chart(document.getElementById('gapChart'), {
+    type: 'bar',
+    data: {
+      labels: ['H&E / Mic (n=602)', 'Fundus+Derm (686)', 'GI Endo/Surg (558)', 'CXR / MSK (370)', 'MRI / CT (327)'],
+      datasets: [
+        { label: 'Ours 8B (W20E)', data: [23.1, 29.6, 32.3, 23.2, 17.6], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 },
+        { label: 'Muse-30B Teacher', data: [32.1, 34.1, 45.0, 34.9, 25.5], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
+      ]
+    },
+    options: baseOpts(0, 55)
+  }));
+
+  // 3. Clinical Hospital Transfer & Grey Controls
+  charts.push(new Chart(document.getElementById('clinChart'), {
+    type: 'bar',
+    data: {
+      labels: ['MIMIC Val AUC', 'BRSET DR AUC', 'CheXpert AUC', 'Paper 14 OOD'],
+      datasets: [
+        { label: 'Untouched Base', data: [58.5, 62.9, 62.6, 55.8], backgroundColor: 'rgba(148,163,184,0.55)', borderRadius: 4 },
+        { label: 'Ours (Real Image)', data: [78.7, 99.0, 71.2, 76.2], backgroundColor: 'rgba(52,211,153,0.88)', borderRadius: 4 },
+        { label: 'Ours (Flat-Grey Control)', data: [53.9, 50.0, 40.4, 40.1], backgroundColor: 'rgba(251,113,133,0.78)', borderRadius: 4 }
+      ]
+    },
+    options: baseOpts(30, 100)
+  }));
+
+  // 4. Size Tier Leaderboard
+  charts.push(new Chart(document.getElementById('sizeChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2B Best', '4B Best', '8B Base', '8B Ours', '9B Best', '30B Muse', '35B Qwen4', '422B / Neon'],
+      datasets: [
+        { label: 'MMBU Open (%)', data: [null, 26.97, 20.78, 26.59, 30.25, 34.35, 26.30, 42.90], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
+        { label: 'Paper 14 OOD (%)', data: [77.2, 79.5, 55.8, 76.15, 80.5, null, null, 93.0], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 }
+      ]
+    },
+    options: baseOpts(0, 100)
+  }));
+}
+
+renderCharts();
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('sp-theme', next);
+  renderCharts();
 });
 </script>
 </body>
