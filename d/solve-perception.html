@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-29 14:23 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-29 14:26 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 + official <code>219</code>-item BBox IoU@0.5; stretch target <strong><code>&gt; 50%</code> MMBU Open</strong>) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="0-unified-leaderboard-frontier-gemini-neon-best-model-of-each-size-vs-existing-models">0. Unified Leaderboard — Frontier, Gemini Neon &amp; Best Model of Each Size vs. Existing Models</h2>
@@ -559,14 +559,14 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </tr>
 </tbody></table></div>
 <blockquote>
-<p>*<em>NEW Phase 2 Breakthroughs (14:23 UTC, <code>6/50</code> running + <code>22</code> queued <code>ral-</em></code> GPUs, <code>0</code> errors, Blackwell CUDA 13.0 FlashAttention):**</p>
+<p><strong>NEW Phase 2 Breakthroughs (14:26 UTC, <code>27/30</code> GPUs queued / <code>24/30 = 80%</code> active+ready on 100%-allocated cluster, <code>0</code> errors, GitHub Pages LIVE):</strong></p>
 <p>1. <strong>FOUR NEW OPEN-VQA &amp; CLOSED RECORDS IN WAVE 20G–21G (<code>14:23 UTC</code>):</strong></p>
 <p>- <strong><code>w21a-soup3-rl1</code> (<code>16217</code>):</strong> <strong>NEW ALL-TIME <code>MMBU Open 26.59%</code> (<code>+6.67</code>, <code>sd 24.01%</code> ALL-TIME <code>sd</code> RECORD!, <code>m 29.43%</code>)</strong>, <strong>NEW ALL-TIME <code>BMT Open Macro 30.54%</code> (<code>+4.97</code> gain = <code>5.7×</code> base!, <code>28.95%</code> w, <code>sd 28.36%</code>)</strong>, <code>OpenDev 11.14% (+8.47, m +8.71)</code>, <code>OOD 75.21%</code>, exact <code>0.00</code> <code>opendev_grey</code>!</p>
 <p>- <strong><code>w21g-grand-unified</code> (<code>16225</code>):</strong> <strong>NEW ALL-TIME <code>MMBU Open Macro 30.64%</code> (<code>26.28%</code> w / <code>+6.60</code>, <code>sd 23.83%</code>)</strong>, <code>BMT Open 29.80%</code> (<code>+4.38</code>, <code>sd 29.40%</code>), <code>OOD 75.23%</code>, <code>CheX 0.6896</code>!</p>
 <p>- <strong><code>w20g-musedpo-rl1</code> (<code>16213</code> DONE):</strong> <strong>NEW ALL-TIME <code>MMBU Closed 46.71%</code> (<code>+8.38</code> &gt; base!)</strong>, <code>BMT Closed 50.22%</code>, <code>BMT Open 28.64% (+4.28)</code>, exact <code>0.00</code> <code>opendev_grey</code>!</p>
 <p>- <strong><code>w21d-soup3-w20b</code> (<code>16224</code>):</strong> <strong><code>BMT Open 29.99%</code> (<code>+4.52</code> ALL-TIME BMT OPEN GAIN RECORD!, <code>sd 29.57%</code>)</strong>, <code>CheX 0.6997 / 0.7054</code>; <strong><code>w21a-v5a-sft45</code> (<code>16219</code>)</strong> hit <strong>NEW ALL-TIME <code>OpenDev Gain +8.63</code> (<code>12.09%</code>, <code>m +8.92</code>!)</strong>.</p>
 <p>2. <strong>ALL <code>MIMIC-CXR-JPG</code> SPLITS (<code>12G</code>) 100% VERIFIED (<code>16062</code> <code>4,200</code> train + <code>16063</code> <code>596</code> test):</strong> Ready for Wave 22D <code>v5open</code> multi-finding RL-2 (<code>16240–16243</code>). <code>soup3-w21a-dpo-v5a</code> (<code>16216</code> DONE) hit <code>MIMIC val 0.3219 Open F1 / 0.7414 AUC</code> &amp; <code>BMT Open Macro 30.10%</code>.</p>
-<p>3. <strong>Wave 22 Method D4 (<code>SymVis-DPO</code>: <code>--neg-img swap/both</code>, <code>--exclude-src e3pmc</code>) &amp; <code>Swap-GRPO</code> (<code>16232–16247</code>) Queued:</strong> Solves flat-grey saturation (<code>m_vis=+30</code>) using real same-source image swaps — exact differentiable surrogate of <code>real - shuffled</code> gain — alongside <code>w20b → RL-1</code> (<code>16226–16227</code>) &amp; <code>eval-w19b-open45</code> (<code>16231</code>).</p>
+<p>3. <strong>New Stretch Target (<code>&gt; 50% MMBU Open</code>) + Official <code>219</code>-Item BBox Audit (<code>16247</code>) + Wave 22 Method D4 (<code>SymVis-DPO</code> / <code>Swap-GRPO</code>, <code>16232–16247</code>):</strong> Audited <code>mmbu-public</code> (<code>3,107 = 2,888 VQA + 219 pixel [x,y,w,h] detection</code>), built <code>ral/eval/mmbu_bbox.py</code> (<code>16247</code>), and launching 4-pillar upgrade: multi-expert <code>CONCH+MedSigLIP+Gemma</code> vision distiller, <code>v6_mega_open</code> + public <code>[x,y,w,h]</code> &amp; drawn-box corpus, <code>qkvo+MLP</code> LoRA, &amp; <code>4B</code> Semantic-Judge GRPO (<code>RL-4</code>).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
