@@ -1,5 +1,15 @@
 [
   {
+    "title": "Decision Models vs. Multimodal Embeddings",
+    "path": "d/dm-v-embedding.html",
+    "date": "2026-12-29",
+    "description": "Root-cause diagnostics (Retrieval vs. CLS-ZS vs. CLS-Disc), geometry metrics, and zero-shot Noul vs. Choice jump across biomedical benchmarks",
+    "tags": [
+      "research",
+      "embeddings"
+    ]
+  },
+  {
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-29",

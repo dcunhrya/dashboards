@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Decision Models vs. Multimodal Embeddings — Research Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --accent: #2563eb; --ok: #059669; --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+    .updated { font-size: 0.8rem; color: var(--muted); background: #fff; border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .kpi .note { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 22px; }
+    .stage { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .stage .badge { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .done { background: #d1fae5; color: #065f46; }
+    .active { background: #dbeafe; color: #1e40af; }
+    .ready { background: #fef3c7; color: #92400e; }
+    .planned { background: #f1f5f9; color: #475569; }
+    .stage h3 { margin: 0 0 3px; font-size: 0.92rem; }
+    .stage p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+    section h2 { margin: 0 0 6px; font-size: 1.12rem; }
+    section p.lead { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .chart { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; font-size: 0.8rem; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    .muted { color: var(--muted); font-size: 0.78rem; }
+    .empty-state { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px 16px; font-size: 0.88rem; color: #334155; }
+    .callout { background: #eff6ff; border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.86rem; margin-bottom: 14px; }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Decision Models vs. Multimodal Embeddings</h1>
+        <p class="subtitle">Root causes of retrieval vs. classification interference &amp; controlled architectural jump on biomedical + general multimodal benchmarks</p>
+      </div>
+      <div class="updated">Updated 2026-12-29 18:18 UTC</div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">Ret ↔ CLS-ZS Corr</div><div class="val">0.854</div><div class="note">n = 21 biomedical embedders</div></div>
+      <div class="kpi"><div class="label">Ret ↔ CLS-Disc Corr</div><div class="val">0.721</div><div class="note">Linear probe diverges from retrieval</div></div>
+      <div class="kpi"><div class="label">CLS-ZS ↔ CLS-Disc</div><div class="val">0.677</div><div class="note">Two distinct classification regimes</div></div>
+      <div class="kpi"><div class="label">Frozen Eval Items</div><div class="val">6,811</div><div class="note">5,811 CLS · 1,000 Retrieval queries</div></div>
+    </div>
+
+    <div class="stages">
+      <div class="stage"><span class="badge done">Done</span><h3>Stage 0 · Asset Audit</h3><p>Inventory, Reuse Map, zero-leakage guards &amp; split hashes frozen.</p></div>
+      <div class="stage"><span class="badge active">Active</span><h3>Stage 1 · Root Cause</h3><p>21-model baseline complete; 1A GPU geometry queued; 1B trainer ready.</p></div>
+      <div class="stage"><span class="badge ready">Ready</span><h3>Stage 2 · Arch Jump</h3><p>2A zero-shot <code>Noul</code> vs. <code>Choice</code> runner ready on frozen splits.</p></div>
+      <div class="stage"><span class="badge planned">Planned</span><h3>Stage 3 · Scaling Laws</h3><p>Matched 2B → 4B → 9B → 27B quality, calibration &amp; subspace curves.</p></div>
+      <div class="stage"><span class="badge planned">Planned</span><h3>Stage 4 · Interventions</h3><p>Calibrated ranking loss, decoupled LoRA, vision adaptation, distillation.</p></div>
+    </div>
+
+    <section>
+      <h2>Stage 1A · Precomputed BioMedica-Arena Trade-Off (21 Embedders)</h2>
+      <p class="lead">Separating zero-shot text-matched classification (<code>CLS-ZS</code>) from discriminative linear probes (<code>CLS-Disc</code>) reveals clear rank inversions across biomedical embedders.</p>
+      <div class="callout">
+        <strong>Key takeaway:</strong> <code>embeddinggemma-biomed</code> leads <code>CLS-Disc</code> (0.8043) but drops to #4 on Retrieval (0.3112). <code>medsiglip-448</code> is #2 on <code>CLS-Disc</code> (0.7870) yet #10 on Retrieval (0.1411). Conversely, <code>bioloom-dfn2b</code> leads Retrieval (0.3602) and trails both on <code>CLS-Disc</code> (0.7828).
+      </div>
+      <div class="charts">
+    <svg viewBox="0 0 460 290" class="chart" role="img" aria-label="Retrieval vs. Zero-Shot Classification">
+      <rect width="460" height="290" fill="#ffffff" rx="8"/>
+      <text x="54" y="20" font-size="13" font-weight="600" fill="#0f172a">Retrieval vs. Zero-Shot Classification</text>
+      <text x="440" y="20" font-size="11" font-weight="600" fill="#2563eb" text-anchor="end">r = 0.854</text>
+      <line x1="54" y1="246.0" x2="440" y2="246.0" stroke="#e2e8f0" stroke-width="1"/><text x="46" y="250.0" font-size="10" fill="#64748b" text-anchor="end">0.30</text><text x="54.0" y="262.0" font-size="10" fill="#64748b" text-anchor="middle">0.02</text><line x1="54" y1="140.0" x2="440" y2="140.0" stroke="#e2e8f0" stroke-width="1"/><text x="46" y="144.0" font-size="10" fill="#64748b" text-anchor="end">0.42</text><text x="247.0" y="262.0" font-size="10" fill="#64748b" text-anchor="middle">0.20</text><line x1="54" y1="34.0" x2="440" y2="34.0" stroke="#e2e8f0" stroke-width="1"/><text x="46" y="38.0" font-size="10" fill="#64748b" text-anchor="end">0.54</text><text x="440.0" y="262.0" font-size="10" fill="#64748b" text-anchor="middle">0.38</text>
+      <line x1="54" y1="34" x2="54" y2="246" stroke="#94a3b8"/>
+      <line x1="54" y1="246" x2="440" y2="246" stroke="#94a3b8"/>
+      <circle cx="420.4" cy="48.1" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>bioloom-dfn2b: Retrieval Mean=0.360, CLS-ZS Mean=0.523</title></circle><text x="413.4" y="51.1" font-size="10" fill="#1e293b" text-anchor="end">bioloom-dfn2b</text><circle cx="392.8" cy="48.1" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bioloom-dfn2b-llmedit: Retrieval Mean=0.335, CLS-ZS Mean=0.523</title></circle><circle cx="390.8" cy="81.8" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bioloom-scratch: Retrieval Mean=0.333, CLS-ZS Mean=0.485</title></circle><circle cx="367.2" cy="109.9" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>embeddinggemma-biomed: Retrieval Mean=0.311, CLS-ZS Mean=0.454</title></circle><text x="360.2" y="112.9" font-size="10" fill="#1e293b" text-anchor="end">eg-biomed</text><circle cx="314.7" cy="135.8" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bmc-longclip: Retrieval Mean=0.263, CLS-ZS Mean=0.425</title></circle><circle cx="300.2" cy="155.8" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>biomedclip: Retrieval Mean=0.249, CLS-ZS Mean=0.403</title></circle><text x="307.2" y="158.8" font-size="10" fill="#1e293b" text-anchor="start">biomedclip</text><circle cx="278.5" cy="88.4" r="3.8" fill="#64748b" fill-opacity="0.88"><title>medpmc-clip: Retrieval Mean=0.229, CLS-ZS Mean=0.478</title></circle><circle cx="226.3" cy="167.2" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bmc-clip-cf: Retrieval Mean=0.181, CLS-ZS Mean=0.390</title></circle><circle cx="222.6" cy="186.1" r="3.8" fill="#64748b" fill-opacity="0.88"><title>panel2patch: Retrieval Mean=0.178, CLS-ZS Mean=0.369</title></circle><circle cx="182.5" cy="164.8" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>medsiglip-448: Retrieval Mean=0.141, CLS-ZS Mean=0.393</title></circle><text x="189.5" y="167.8" font-size="10" fill="#1e293b" text-anchor="start">medsiglip</text><circle cx="174.1" cy="231.7" r="3.8" fill="#64748b" fill-opacity="0.88"><title>embeddinggemma-2: Retrieval Mean=0.133, CLS-ZS Mean=0.319</title></circle><circle cx="152.0" cy="165.5" r="3.8" fill="#64748b" fill-opacity="0.88"><title>openclip-vit-l-14-commonpool: Retrieval Mean=0.113, CLS-ZS Mean=0.392</title></circle><circle cx="139.5" cy="154.7" r="3.8" fill="#64748b" fill-opacity="0.88"><title>eva02-clip-e-14-plus: Retrieval Mean=0.101, CLS-ZS Mean=0.404</title></circle><circle cx="128.4" cy="144.8" r="3.8" fill="#64748b" fill-opacity="0.88"><title>openclip-vit-l-14-dfn2b: Retrieval Mean=0.091, CLS-ZS Mean=0.415</title></circle><circle cx="112.3" cy="205.0" r="3.8" fill="#64748b" fill-opacity="0.88"><title>coca-vit-l-14: Retrieval Mean=0.076, CLS-ZS Mean=0.348</title></circle><circle cx="100.9" cy="161.2" r="3.8" fill="#64748b" fill-opacity="0.88"><title>pmc-clip: Retrieval Mean=0.066, CLS-ZS Mean=0.397</title></circle><circle cx="90.8" cy="225.7" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>conch: Retrieval Mean=0.057, CLS-ZS Mean=0.325</title></circle><text x="97.8" y="228.7" font-size="10" fill="#1e293b" text-anchor="start">conch</text><circle cx="87.8" cy="227.4" r="3.8" fill="#64748b" fill-opacity="0.88"><title>conch-v15-z: Retrieval Mean=0.054, CLS-ZS Mean=0.323</title></circle><circle cx="84.9" cy="208.2" r="3.8" fill="#64748b" fill-opacity="0.88"><title>quiltnet-b-16: Retrieval Mean=0.051, CLS-ZS Mean=0.345</title></circle><circle cx="62.2" cy="212.2" r="3.8" fill="#64748b" fill-opacity="0.88"><title>quiltnet-b-32: Retrieval Mean=0.030, CLS-ZS Mean=0.340</title></circle><circle cx="56.7" cy="192.0" r="3.8" fill="#64748b" fill-opacity="0.88"><title>plip: Retrieval Mean=0.025, CLS-ZS Mean=0.363</title></circle>
+      <text x="247.0" y="282" font-size="11" fill="#334155" text-anchor="middle">Retrieval Mean</text>
+      <text x="15" y="140.0" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 15 140.0)">CLS-ZS Mean</text>
+    </svg>
+    <svg viewBox="0 0 460 290" class="chart" role="img" aria-label="Retrieval vs. Discriminative Classification">
+      <rect width="460" height="290" fill="#ffffff" rx="8"/>
+      <text x="54" y="20" font-size="13" font-weight="600" fill="#0f172a">Retrieval vs. Discriminative Classification</text>
+      <text x="440" y="20" font-size="11" font-weight="600" fill="#2563eb" text-anchor="end">r = 0.721</text>
+      <line x1="54" y1="246.0" x2="440" y2="246.0" stroke="#e2e8f0" stroke-width="1"/><text x="46" y="250.0" font-size="10" fill="#64748b" text-anchor="end">0.67</text><text x="54.0" y="262.0" font-size="10" fill="#64748b" text-anchor="middle">0.02</text><line x1="54" y1="140.0" x2="440" y2="140.0" stroke="#e2e8f0" stroke-width="1"/><text x="46" y="144.0" font-size="10" fill="#64748b" text-anchor="end">0.75</text><text x="247.0" y="262.0" font-size="10" fill="#64748b" text-anchor="middle">0.20</text><line x1="54" y1="34.0" x2="440" y2="34.0" stroke="#e2e8f0" stroke-width="1"/><text x="46" y="38.0" font-size="10" fill="#64748b" text-anchor="end">0.83</text><text x="440.0" y="262.0" font-size="10" fill="#64748b" text-anchor="middle">0.38</text>
+      <line x1="54" y1="34" x2="54" y2="246" stroke="#94a3b8"/>
+      <line x1="54" y1="246" x2="440" y2="246" stroke="#94a3b8"/>
+      <circle cx="420.4" cy="95.6" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>bioloom-dfn2b: Retrieval Mean=0.360, CLS-Disc (Linear Probe)=0.783</title></circle><text x="413.4" y="98.6" font-size="10" fill="#1e293b" text-anchor="end">bioloom-dfn2b</text><circle cx="392.8" cy="96.8" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bioloom-dfn2b-llmedit: Retrieval Mean=0.335, CLS-Disc (Linear Probe)=0.782</title></circle><circle cx="390.8" cy="106.2" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bioloom-scratch: Retrieval Mean=0.333, CLS-Disc (Linear Probe)=0.775</title></circle><circle cx="367.2" cy="66.6" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>embeddinggemma-biomed: Retrieval Mean=0.311, CLS-Disc (Linear Probe)=0.804</title></circle><text x="360.2" y="69.6" font-size="10" fill="#1e293b" text-anchor="end">eg-biomed</text><circle cx="314.7" cy="128.0" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bmc-longclip: Retrieval Mean=0.263, CLS-Disc (Linear Probe)=0.759</title></circle><circle cx="300.2" cy="151.0" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>biomedclip: Retrieval Mean=0.249, CLS-Disc (Linear Probe)=0.742</title></circle><text x="307.2" y="154.0" font-size="10" fill="#1e293b" text-anchor="start">biomedclip</text><circle cx="278.5" cy="105.4" r="3.8" fill="#64748b" fill-opacity="0.88"><title>medpmc-clip: Retrieval Mean=0.229, CLS-Disc (Linear Probe)=0.776</title></circle><circle cx="226.3" cy="160.9" r="3.8" fill="#64748b" fill-opacity="0.88"><title>bmc-clip-cf: Retrieval Mean=0.181, CLS-Disc (Linear Probe)=0.734</title></circle><circle cx="222.6" cy="167.4" r="3.8" fill="#64748b" fill-opacity="0.88"><title>panel2patch: Retrieval Mean=0.178, CLS-Disc (Linear Probe)=0.730</title></circle><circle cx="182.5" cy="90.0" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>medsiglip-448: Retrieval Mean=0.141, CLS-Disc (Linear Probe)=0.787</title></circle><text x="189.5" y="93.0" font-size="10" fill="#1e293b" text-anchor="start">medsiglip</text><circle cx="174.1" cy="154.5" r="3.8" fill="#64748b" fill-opacity="0.88"><title>embeddinggemma-2: Retrieval Mean=0.133, CLS-Disc (Linear Probe)=0.739</title></circle><circle cx="152.0" cy="188.5" r="3.8" fill="#64748b" fill-opacity="0.88"><title>openclip-vit-l-14-commonpool: Retrieval Mean=0.113, CLS-Disc (Linear Probe)=0.714</title></circle><circle cx="139.5" cy="152.5" r="3.8" fill="#64748b" fill-opacity="0.88"><title>eva02-clip-e-14-plus: Retrieval Mean=0.101, CLS-Disc (Linear Probe)=0.741</title></circle><circle cx="128.4" cy="177.6" r="3.8" fill="#64748b" fill-opacity="0.88"><title>openclip-vit-l-14-dfn2b: Retrieval Mean=0.091, CLS-Disc (Linear Probe)=0.722</title></circle><circle cx="112.3" cy="198.3" r="3.8" fill="#64748b" fill-opacity="0.88"><title>coca-vit-l-14: Retrieval Mean=0.076, CLS-Disc (Linear Probe)=0.707</title></circle><circle cx="100.9" cy="146.2" r="3.8" fill="#64748b" fill-opacity="0.88"><title>pmc-clip: Retrieval Mean=0.066, CLS-Disc (Linear Probe)=0.745</title></circle><circle cx="90.8" cy="146.8" r="5.5" fill="#2563eb" fill-opacity="0.88"><title>conch: Retrieval Mean=0.057, CLS-Disc (Linear Probe)=0.745</title></circle><text x="97.8" y="149.8" font-size="10" fill="#1e293b" text-anchor="start">conch</text><circle cx="87.8" cy="139.7" r="3.8" fill="#64748b" fill-opacity="0.88"><title>conch-v15-z: Retrieval Mean=0.054, CLS-Disc (Linear Probe)=0.750</title></circle><circle cx="84.9" cy="190.9" r="3.8" fill="#64748b" fill-opacity="0.88"><title>quiltnet-b-16: Retrieval Mean=0.051, CLS-Disc (Linear Probe)=0.712</title></circle><circle cx="62.2" cy="159.6" r="3.8" fill="#64748b" fill-opacity="0.88"><title>quiltnet-b-32: Retrieval Mean=0.030, CLS-Disc (Linear Probe)=0.735</title></circle><circle cx="56.7" cy="169.1" r="3.8" fill="#64748b" fill-opacity="0.88"><title>plip: Retrieval Mean=0.025, CLS-Disc (Linear Probe)=0.728</title></circle>
+      <text x="247.0" y="282" font-size="11" fill="#334155" text-anchor="middle">Retrieval Mean</text>
+      <text x="15" y="140.0" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 15 140.0)">CLS-Disc (Linear Probe)</text>
+    </svg></div>
+      <table>
+        <thead><tr><th>Model</th><th class="num">Retrieval (mean / n)</th><th class="num">CLS-ZS (mean / n)</th><th class="num">CLS-Disc (mean / n)</th></tr></thead>
+        <tbody><tr><td><code>bioloom-dfn2b</code></td><td class='num'>0.3602 <span class='muted'>(18)</span></td><td class='num'>0.5229 <span class='muted'>(111)</span></td><td class='num'>0.7828 <span class='muted'>(121)</span></td></tr><tr><td><code>bioloom-dfn2b-llmedit</code></td><td class='num'>0.3348 <span class='muted'>(18)</span></td><td class='num'>0.5230 <span class='muted'>(111)</span></td><td class='num'>0.7820 <span class='muted'>(121)</span></td></tr><tr><td><code>bioloom-scratch</code></td><td class='num'>0.3330 <span class='muted'>(18)</span></td><td class='num'>0.4854 <span class='muted'>(111)</span></td><td class='num'>0.7750 <span class='muted'>(121)</span></td></tr><tr><td><code>embeddinggemma-biomed</code></td><td class='num'>0.3112 <span class='muted'>(18)</span></td><td class='num'>0.4542 <span class='muted'>(111)</span></td><td class='num'>0.8043 <span class='muted'>(121)</span></td></tr><tr><td><code>bmc-longclip</code></td><td class='num'>0.2628 <span class='muted'>(18)</span></td><td class='num'>0.4253 <span class='muted'>(111)</span></td><td class='num'>0.7589 <span class='muted'>(121)</span></td></tr><tr><td><code>biomedclip</code></td><td class='num'>0.2495 <span class='muted'>(18)</span></td><td class='num'>0.4030 <span class='muted'>(111)</span></td><td class='num'>0.7418 <span class='muted'>(121)</span></td></tr><tr><td><code>medpmc-clip</code></td><td class='num'>0.2295 <span class='muted'>(18)</span></td><td class='num'>0.4781 <span class='muted'>(111)</span></td><td class='num'>0.7756 <span class='muted'>(121)</span></td></tr><tr><td><code>bmc-clip-cf</code></td><td class='num'>0.1814 <span class='muted'>(18)</span></td><td class='num'>0.3903 <span class='muted'>(111)</span></td><td class='num'>0.7345 <span class='muted'>(121)</span></td></tr><tr><td><code>panel2patch</code></td><td class='num'>0.1780 <span class='muted'>(18)</span></td><td class='num'>0.3693 <span class='muted'>(111)</span></td><td class='num'>0.7296 <span class='muted'>(121)</span></td></tr><tr><td><code>medsiglip-448</code></td><td class='num'>0.1411 <span class='muted'>(18)</span></td><td class='num'>0.3930 <span class='muted'>(111)</span></td><td class='num'>0.7870 <span class='muted'>(121)</span></td></tr><tr><td><code>embeddinggemma-2</code></td><td class='num'>0.1334 <span class='muted'>(16)</span></td><td class='num'>0.3185 <span class='muted'>(110)</span></td><td class='num'>0.7392 <span class='muted'>(102)</span></td></tr><tr><td><code>openclip-vit-l-14-commonpool</code></td><td class='num'>0.1130 <span class='muted'>(18)</span></td><td class='num'>0.3922 <span class='muted'>(111)</span></td><td class='num'>0.7141 <span class='muted'>(121)</span></td></tr><tr><td><code>eva02-clip-e-14-plus</code></td><td class='num'>0.1014 <span class='muted'>(18)</span></td><td class='num'>0.4042 <span class='muted'>(111)</span></td><td class='num'>0.7407 <span class='muted'>(121)</span></td></tr><tr><td><code>openclip-vit-l-14-dfn2b</code></td><td class='num'>0.0912 <span class='muted'>(18)</span></td><td class='num'>0.4153 <span class='muted'>(111)</span></td><td class='num'>0.7221 <span class='muted'>(121)</span></td></tr><tr><td><code>coca-vit-l-14</code></td><td class='num'>0.0764 <span class='muted'>(18)</span></td><td class='num'>0.3482 <span class='muted'>(111)</span></td><td class='num'>0.7068 <span class='muted'>(121)</span></td></tr><tr><td><code>pmc-clip</code></td><td class='num'>0.0659 <span class='muted'>(18)</span></td><td class='num'>0.3971 <span class='muted'>(111)</span></td><td class='num'>0.7454 <span class='muted'>(121)</span></td></tr><tr><td><code>conch</code></td><td class='num'>0.0566 <span class='muted'>(18)</span></td><td class='num'>0.3252 <span class='muted'>(111)</span></td><td class='num'>0.7449 <span class='muted'>(121)</span></td></tr><tr><td><code>conch-v15-z</code></td><td class='num'>0.0538 <span class='muted'>(18)</span></td><td class='num'>0.3232 <span class='muted'>(111)</span></td><td class='num'>0.7502 <span class='muted'>(121)</span></td></tr><tr><td><code>quiltnet-b-16</code></td><td class='num'>0.0511 <span class='muted'>(18)</span></td><td class='num'>0.3447 <span class='muted'>(111)</span></td><td class='num'>0.7122 <span class='muted'>(121)</span></td></tr><tr><td><code>quiltnet-b-32</code></td><td class='num'>0.0303 <span class='muted'>(18)</span></td><td class='num'>0.3402 <span class='muted'>(111)</span></td><td class='num'>0.7354 <span class='muted'>(121)</span></td></tr><tr><td><code>plip</code></td><td class='num'>0.0252 <span class='muted'>(18)</span></td><td class='num'>0.3627 <span class='muted'>(111)</span></td><td class='num'>0.7284 <span class='muted'>(121)</span></td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Stage 1A · Representation Geometry Diagnostics (H1.1)</h2>
+      <p class="lead">Tests whether intra-class variance, inter-class margin, Fisher discriminant ratio, and effective rank predict the Retrieval vs. Classification gap on identical frozen splits.</p>
+      <div class="empty-state"><strong>Stage 1A GPU geometry run queued</strong> — Evaluating <code>biomedclip</code>, <code>medsiglip-448</code>, <code>plip</code>, <code>quiltnet-b-16</code>, and <code>openclip-dfn2b</code> on the frozen splits. Table populates automatically upon completion.</div>
+    </section>
+
+    <section>
+      <h2>Stage 2A · Architectural Jump (Zero-Shot Noul vs. Choice)</h2>
+      <p class="lead">Directly tests pointwise Yes/No (<code>Noul</code>) vs. listwise <code>Choice</code> (A–P), calibration (ECE / Brier), prompt sensitivity, and option-order flip rate across Base &amp; Instruct Qwen3.5 backbones.</p>
+      <div class="empty-state"><strong>Stage 2A zero-shot runner ready</strong> — Compares <code>Noul</code> (pointwise Yes/No) vs. <code>Choice</code> (listwise A–P) across <code>Qwen3.5-{2B,4B,9B}-Base</code> and <code>Qwen3.5-{4B,9B}</code> Instruct on the exact same frozen splits.</div>
+    </section>
+
+    <section>
+      <h2>Frozen Evaluation Suite (Apples-to-Apples Splits)</h2>
+      <p class="lead">All Stage 1 and Stage 2 comparisons evaluate on identical SHA-256-locked official test splits. Restricted, private, and sealed datasets are strictly excluded.</p>
+      <table>
+        <thead><tr><th>Dataset</th><th>Task</th><th>Modality</th><th class="num">Frozen Count</th><th class="num">Structure</th></tr></thead>
+        <tbody><tr><td><code>bbbc021</code></td><td>CLS (Test)</td><td>fluorescence microscopy</td><td class='num'>1,000</td><td class='num'>12 classes</td></tr><tr><td><code>cellmap-organelles</code></td><td>CLS (Test)</td><td>electron microscopy</td><td class='num'>511</td><td class='num'>9 classes</td></tr><tr><td><code>kylberg-virus</code></td><td>CLS (Test)</td><td>electron microscopy</td><td class='num'>300</td><td class='num'>15 classes</td></tr><tr><td><code>nct-crc</code></td><td>CLS (Test)</td><td>histopathology</td><td class='num'>1,000</td><td class='num'>9 classes</td></tr><tr><td><code>renalcell</code></td><td>CLS (Test)</td><td>histopathology</td><td class='num'>1,000</td><td class='num'>6 classes</td></tr><tr><td><code>skincancer</code></td><td>CLS (Test)</td><td>dermatopathology</td><td class='num'>1,000</td><td class='num'>16 classes</td></tr><tr><td><code>tem-virus</code></td><td>CLS (Test)</td><td>electron microscopy</td><td class='num'>1,000</td><td class='num'>14 classes</td></tr><tr><td><code>arch-books</code></td><td>Retrieval (Top-16/32)</td><td>pathology figure</td><td class='num'>500</td><td class='num'>16 &amp; 32 cands</td></tr><tr><td><code>open-i</code></td><td>Retrieval (Top-16/32)</td><td>radiology</td><td class='num'>500</td><td class='num'>16 &amp; 32 cands</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer>dm-v-embedding · Public-safe summary · Zero restricted data, local paths, or credentials included</footer>
+  </div>
+</body>
+</html>
