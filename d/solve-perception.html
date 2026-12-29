@@ -145,7 +145,244 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-29 02:23 UTC · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-29 03:04 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+</blockquote>
+<hr>
+<h2 id="0-unified-leaderboard-frontier-gemini-neon-best-model-of-each-size-vs-existing-models">0. Unified Leaderboard — Frontier, Gemini Neon &amp; Best Model of Each Size vs. Existing Models</h2>
+<blockquote>
+<p><strong>Metrics:</strong> Open VQA is graded with official <strong><code>MMBU-Jev</code> r5</strong> (rules + calibrated <code>H2O-Lightning-4B</code> judge, $\kappa \approx 0.962$ vs Sonnet 5; visual gain = <code>real − 20-seed within-question shuffled</code>). External/neighbor reference rows note their exact benchmark harness (<code>[Blind n=200]</code> Paper 14 OOD, <code>[MMBU Pub n=3,107]</code> official MMBU-Jev open task score).</p>
+</blockquote>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">Model</th>
+<th style="text-align:left">Size / Tier</th>
+<th style="text-align:right"><strong>MMBU Open (<code>Jev</code> / gain)</strong></th>
+<th style="text-align:right"><strong>BMT Open (<code>Jev</code> / gain)</strong></th>
+<th style="text-align:right"><strong>OpenDev (<code>Jev</code> / gain)</strong></th>
+<th style="text-align:right"><strong>Paper 14 OOD</strong></th>
+<th style="text-align:right"><strong>BMT Closed</strong></th>
+<th style="text-align:right"><strong>MMBU Closed</strong></th>
+<th style="text-align:right"><strong>CheXpert (<code>comp5</code>)</strong></th>
+<th style="text-align:right"><strong>BRSET (<code>ref DR</code>)</strong></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>Gemini Neon (High)</strong> <code>[Blind n=200]</code></td>
+<td style="text-align:left">Frontier (API)</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><strong>93.0%</strong> <em>(Brier 0.125)</em></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">Gemini 3.1 Flash-Lite</td>
+<td style="text-align:left">Frontier (API)</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">84.5%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">Claude Haiku 5.5</td>
+<td style="text-align:left">Frontier (API)</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">82.2%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NemoChonk-Flash-422B-A24B</strong> <code>[MMBU Pub]</code></td>
+<td style="text-align:left"><strong>422B-A24B MoE</strong></td>
+<td class="num" style="text-align:right"><strong>42.90%</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Inkling-2-Small</strong> <code>[MMBU Pub]</code></td>
+<td style="text-align:left"><strong>MoE Frontier</strong></td>
+<td class="num" style="text-align:right"><strong>38.30%</strong></td>
+<td class="num" style="text-align:right"><em>(verifying)</em></td>
+<td class="num" style="text-align:right"><em>(verifying)</em></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Muse-Glimmer-1.5-30B</strong> <code>[MMBU Pub]</code></td>
+<td style="text-align:left"><strong>30B Dense</strong></td>
+<td class="num" style="text-align:right"><strong>35.08%</strong></td>
+<td class="num" style="text-align:right"><em>(verifying)</em></td>
+<td class="num" style="text-align:right"><em>(verifying)</em></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">MedGemma-2 (27B / 26B ref)</td>
+<td style="text-align:left">27B Existing</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">61.6%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">Qwen4-35B-A3B <code>[MMBU Pub]</code></td>
+<td style="text-align:left">35B-A3B Existing</td>
+<td class="num" style="text-align:right">26.30%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Best 9B (<code>9b_soup_v5_gm_a55</code>, Clippy)</strong></td>
+<td style="text-align:left"><strong>Best 9B</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><strong>80.5%</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">Qwen3.5-9B <code>[MMBU Pub]</code></td>
+<td style="text-align:left">9B Existing</td>
+<td class="num" style="text-align:right">30.25%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Molmo3-8B <code>soup6-v4c-anc0.25-grand</code> (Ours)</strong></td>
+<td style="text-align:left"><strong>Best 8B (Ours)</strong></td>
+<td class="num" style="text-align:right"><strong>21.95%</strong> (<code>+4.83</code>)</td>
+<td class="num" style="text-align:right"><strong>28.13%</strong> (<code>+2.41</code>)</td>
+<td class="num" style="text-align:right"><strong>6.16%</strong> (<code>+3.62</code>, grey <code>0.00</code>)</td>
+<td class="num" style="text-align:right">75.21% <em>(s97 <strong>76.15%</strong>)</em></td>
+<td class="num" style="text-align:right"><strong>49.14%</strong> <em>(ns 48.46%)</em></td>
+<td class="num" style="text-align:right"><strong>46.26%</strong> <em>(MRI 45.2%)</em></td>
+<td class="num" style="text-align:right">0.6907 <em>(spvis <strong>0.7398</strong>)</em></td>
+<td class="num" style="text-align:right">0.9840 <em>(s41 <strong>0.9895</strong>)</em></td>
+</tr>
+<tr>
+<td style="text-align:left">Molmo3-8B <code>soup3-v4c-frozen-lrd</code> (Ours)</td>
+<td style="text-align:left">8B Frozen-ViT</td>
+<td class="num" style="text-align:right">21.36% (<code>+4.21</code>)</td>
+<td class="num" style="text-align:right">27.74% (<code>+2.19</code>)</td>
+<td class="num" style="text-align:right">4.62% (<code>+2.23</code>)</td>
+<td class="num" style="text-align:right">75.40%</td>
+<td class="num" style="text-align:right">47.80%</td>
+<td class="num" style="text-align:right">45.46%</td>
+<td class="num" style="text-align:right">0.6863</td>
+<td class="num" style="text-align:right">0.9832</td>
+</tr>
+<tr>
+<td style="text-align:left">Molmo3-8B <code>paper-e3-open40v3-s17</code> (Ours)</td>
+<td style="text-align:left">8B Old Open-SFT</td>
+<td class="num" style="text-align:right"><strong>23.06%</strong> (<code>+4.48</code>)</td>
+<td class="num" style="text-align:right">23.54% (<code>+1.33</code>)</td>
+<td class="num" style="text-align:right">5.09% (<code>+2.20</code>)</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">Molmo3-8B <code>base</code> (Untouched)</td>
+<td style="text-align:left">8B Existing</td>
+<td class="num" style="text-align:right">20.78% (<code>+3.29</code>) <em>[20.53%]</em></td>
+<td class="num" style="text-align:right">23.75% (<code>+0.87</code>)</td>
+<td class="num" style="text-align:right">2.25% (<code>+1.51</code>)</td>
+<td class="num" style="text-align:right">55.80%</td>
+<td class="num" style="text-align:right">44.43%</td>
+<td class="num" style="text-align:right">38.33%</td>
+<td class="num" style="text-align:right">0.6263</td>
+<td class="num" style="text-align:right">0.6291</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Best 4B (<code>4b_soup_v4_frontier_a55</code>, Clippy)</strong></td>
+<td style="text-align:left"><strong>Best 4B</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><strong>79.5%</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">Qwen3.5-4B <code>[MMBU Pub]</code></td>
+<td style="text-align:left">4B Existing</td>
+<td class="num" style="text-align:right">26.97%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Best 2B (<code>2b_1500k_lr07_res1536</code>, Clippy)</strong></td>
+<td style="text-align:left"><strong>Best 2B</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right"><strong>77.2%</strong></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left">Qwen3.5-2B <code>base_2b</code></td>
+<td style="text-align:left">2B Existing</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">73.9%</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Active Phase 2 Surge (<code>27/30</code> GPUs = 90% utilization, CUDA 13.0 Blackwell cuDNN FlashAttention <code>3.1×</code> faster SDPA):</strong> Verifying <code>Muse-Glimmer-1.5-30B</code> &amp; <code>Inkling-2-Small</code> quality before scaling distillation; testing 4 new vision distillation methods (<code>MedSigLIP-448</code>, <code>Dual-SigLIP</code>, <code>Batch-Relational Gram/CKA</code>, <code>Tri-Teacher Gram+CONCH</code>); launching Wave 18C Joint Open+Closed SFT on new free public open pool <code>v5a_pub_open</code> (<code>MedThinkVQA</code> + <code>PathVQA</code> + <code>VQA-RAD</code> + concise <code>E3</code> + <code>v4c</code> open + <code>BRSET</code> open), Wave 18D Image-Contrastive GRPO RL-1 (<code>vis_bonus ∈ {0.0, 0.5, 1.0}</code>), and Wave 18E Visual-Contrastive Pairwise DPO; fetching prioritized patient-disjoint clinical CXR splits (<code>validate</code> → <code>train</code> → <code>test</code>).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
