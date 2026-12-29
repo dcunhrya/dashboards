@@ -1,20 +1,20 @@
 [
   {
-    "title": "Clippy v2 Decision VLM Dashboard",
-    "path": "d/clippy-v2-decision-vlm-dashboard.html",
-    "date": "2026-12-29",
-    "description": "Live 2B/4B/9B pure read-once decision VLM training, External OOD, BioMedica-Arena, and Frontier Ceiling benchmarks",
-    "tags": [
-      "clippy-v2"
-    ]
-  },
-  {
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-29",
     "description": "Live biomedical VLM realignment research dashboard (aggregates only)",
     "tags": [
       "research"
+    ]
+  },
+  {
+    "title": "Clippy v2 Decision VLM Dashboard",
+    "path": "d/clippy-v2-decision-vlm-dashboard.html",
+    "date": "2026-12-29",
+    "description": "Live 2B/4B/9B pure read-once decision VLM training, External OOD, BioMedica-Arena, and Frontier Ceiling benchmarks",
+    "tags": [
+      "clippy-v2"
     ]
   },
   {
