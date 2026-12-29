@@ -2,7 +2,7 @@
   {
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "description": "Live biomedical VLM realignment research dashboard (aggregates only)",
     "tags": [
       "research"
