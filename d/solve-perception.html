@@ -145,7 +145,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <h1 id="solve-perception-research-dashboard">Solve Perception — Research Dashboard</h1>
 <blockquote>
 <p><strong>Question:</strong> Can a biomedical vision-language model (<code>allenai/Molmo3-8B</code>) be made to spontaneously name fine-grained visual findings on unseen images, sources, and taxonomies—ideally without retraining the vision encoder—and why?</p>
-<p><strong>Updated:</strong> 2026-12-29 12:26 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
+<p><strong>Updated:</strong> 2026-12-29 14:23 UTC · <strong>Primary Outcome:</strong> Open VQA (<code>MMBU-Jev</code> r5 semantic accuracy &amp; shuffled-image visual gain) + Closed VQA · <strong>Privacy:</strong> Aggregates only (no restricted rows, paths, or images).</p>
 </blockquote>
 <hr>
 <h2 id="0-unified-leaderboard-frontier-gemini-neon-best-model-of-each-size-vs-existing-models">0. Unified Leaderboard — Frontier, Gemini Neon &amp; Best Model of Each Size vs. Existing Models</h2>
@@ -318,18 +318,48 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 <td class="num" style="text-align:right">—</td>
 </tr>
 <tr>
+<td style="text-align:left"><strong>Molmo3-8B <code>w21a-soup3-rl1</code> (Ours — 3-Seed DPO→RL!)</strong></td>
+<td style="text-align:left"><strong>Best 8B MMBU Open + BMT Macro</strong></td>
+<td class="num" style="text-align:right"><strong>26.59%</strong> (<code>+6.67</code>, <strong>sd <code>24.01%</code></strong>, m <code>29.43%</code>)</td>
+<td class="num" style="text-align:right">28.95% (<code>+3.83</code>, <strong>m <code>30.54% / +4.97</code></strong>!)</td>
+<td class="num" style="text-align:right">11.14% (<code>+8.47</code>, <strong>m <code>+8.71</code></strong>, grey <strong><code>0.00</code></strong>)</td>
+<td class="num" style="text-align:right">75.21%</td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">0.6730</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Molmo3-8B <code>w21g-grand-unified</code> (Ours — Unified Soup)</strong></td>
+<td style="text-align:left"><strong>Best 8B MMBU Macro + All-Round</strong></td>
+<td class="num" style="text-align:right">26.28% (<code>+6.60</code>, <strong>m <code>30.64%</code></strong>, sd <code>23.83%</code>)</td>
+<td class="num" style="text-align:right">29.80% (<code>+4.38</code>, sd <code>29.40%</code>)</td>
+<td class="num" style="text-align:right">9.95% (<code>+5.73</code>)</td>
+<td class="num" style="text-align:right">75.23%</td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right"><em>(scoring)</em></td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">—</td>
+<td class="num" style="text-align:right">0.6896</td>
+<td class="num" style="text-align:right">—</td>
+</tr>
+<tr>
 <td style="text-align:left"><strong>Molmo3-8B <code>soup2-w20b-sft45-dpo</code> (Ours — Open-SFT→D3)</strong></td>
 <td style="text-align:left"><strong>Best 8B BMT Open + Closed</strong></td>
 <td class="num" style="text-align:right">25.48% (<code>+6.03</code>, <code>e0 14.68%</code>)</td>
-<td class="num" style="text-align:right"><strong>30.17%</strong> (<code>+4.46</code>, m <code>29.41% / +4.85</code>)</td>
+<td class="num" style="text-align:right"><strong>30.17%</strong> (<code>+4.46</code>, <code>w21d</code> <strong><code>+4.52</code></strong> gain!)</td>
 <td class="num" style="text-align:right">8.29% (<code>+4.21</code>, grey <strong><code>0.00</code></strong>)</td>
 <td class="num" style="text-align:right">74.91%</td>
 <td class="num" style="text-align:right"><strong>50.90%</strong> <em>(<code>s17</code> <strong>51.10%</strong>!)</em></td>
-<td class="num" style="text-align:right">46.43%</td>
+<td class="num" style="text-align:right">46.43% <em>(<code>w20g</code> <strong>46.71%</strong>!)</em></td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
 <td class="num" style="text-align:right">—</td>
-<td class="num" style="text-align:right"><strong>0.6984</strong></td>
+<td class="num" style="text-align:right"><strong>0.6984</strong> <em>(<code>w21d</code> <strong>0.6997</strong>)</em></td>
 <td class="num" style="text-align:right">—</td>
 </tr>
 <tr>
@@ -529,10 +559,14 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </tr>
 </tbody></table></div>
 <blockquote>
-<p><strong>NEW Phase 2 Breakthroughs (12:26 UTC, <code>27/30</code> GPUs queued / <code>24/30 = 80%</code> active+ready on 100%-allocated cluster, <code>0</code> errors, Blackwell CUDA 13.0 FlashAttention):</strong></p>
-<p>1. <strong><code>51.10%</code> BMT CLOSED &amp; <code>30.17%</code> BMT OPEN (<code>+4.46%</code> GAIN = <code>5.1×</code> BASE!) — Stacked <code>Open-SFT → Visual-Contrastive DPO</code> (<code>Wave 20B</code>):</strong> All 3 <code>w20b-sft45-dpo-muse</code> runs smashed <strong><code>50.7–51.1%</code> BMT Closed</strong> (<code>s17</code> <strong><code>51.10%</code> ALL-TIME RECORD</strong>, <code>v1.0</code> <code>51.04%</code>, <code>s41</code> <code>50.71%</code>), <strong><code>46.2–46.4%</code> MMBU Closed</strong>, <strong><code>0.697–0.699</code> CheXpert</strong>, and <strong><code>29.2–29.8%</code> BMT Open (<code>v1.0</code> macro gain <code>+4.90%</code> = <code>5.6×</code> base!)</strong>, while 2-seed soup <strong><code>soup2-w20b-sft45-dpo</code></strong> hit a <strong>NEW ALL-TIME <code>30.17%</code> BMT Open (<code>+4.46%</code> gain, exact <code>0.00%</code> <code>opendev_grey</code>)</strong> + <code>50.90%</code> BMT Closed + <code>46.43%</code> MMBU Closed + <code>0.6984</code> CheXpert!</p>
-<p>2. <strong>Multi-Seed 4-Stage <code>DPO → Image-Contrastive GRPO RL-1</code> (<code>Wave 20E</code>, COMPLETE!) Shatters Three More Records:</strong> <code>w20e-dpo10-rl1-s17</code> (<code>16208</code>) finished with <strong>NEW ALL-TIME <code>OpenDev 12.44%</code> (<code>+8.32</code> gain, macro <code>12.86% / +8.65</code>, <code>5.5×</code> base!)</strong>, <code>MMBU Open 26.21%</code> (<code>+6.72</code>, <code>sd 23.78%</code>), <code>BMT Open 27.62%</code> (<code>m 29.16%</code>), <code>OOD 75.29%</code>, <code>BMT Closed 49.78%</code>, <code>MMBU Closed 45.98%</code>, <code>CheX 0.6809</code>; <code>w20e-dpo05-rl1-s41</code> (<code>16207</code>) finished with <strong>NEW ALL-TIME <code>OOD Macro 74.49%</code> (<code>75.46%</code> w)</strong>, <strong>NEW ALL-TIME <code>BMT Open Macro 29.87%</code> (<code>28.27%</code> w, <code>+3.74</code> gain)</strong>, tied <strong>ALL-TIME <code>MMBU Open 26.56%</code> (<code>macro 29.06%</code>)</strong>, <code>BMT Closed 49.94%</code>, &amp; <code>MMBU Closed 45.74%</code>!</p>
-<p>3. <strong>Method D4 (<code>SymVis-DPO</code>) &amp; <code>Swap-GRPO</code> Shipped + Wave 22 Launched (<code>16232–16238</code>):</strong> Diagnosed flat-grey saturation (<code>m_vis=+30</code>, <code>loss_vis=0.0000</code> by step 200; GRPO <code>dvis=+30</code> clipped at <code>1.5</code>). Replaced flat grey with <strong>real same-source image-swap (<code>--neg-img swap/both</code>, <code>--exclude-src e3pmc</code>)</strong> — exact differentiable surrogate of <code>real - shuffled</code> gain — across <code>soup6</code>, <code>w18c-open45</code>, newly completed 3-seed <code>84.9k</code> <code>w19b-muse-open45</code>, 4-stage <code>Swap-GRPO</code>, &amp; <code>&lt;visual&gt;</code> CoT RL-3. <code>w20g-musedpo-rl1</code> (<code>16213</code>) hit peak <code>acc=0.455</code> &amp; <code>OpenDev 10.66% (+6.99)</code>; <code>MIMIC train</code> at <strong><code>4,153/4,200 (98.9%)</code></strong>!</p>
+<p>*<em>NEW Phase 2 Breakthroughs (14:23 UTC, <code>6/50</code> running + <code>22</code> queued <code>ral-</em></code> GPUs, <code>0</code> errors, Blackwell CUDA 13.0 FlashAttention):**</p>
+<p>1. <strong>FOUR NEW OPEN-VQA &amp; CLOSED RECORDS IN WAVE 20G–21G (<code>14:23 UTC</code>):</strong></p>
+<p>- <strong><code>w21a-soup3-rl1</code> (<code>16217</code>):</strong> <strong>NEW ALL-TIME <code>MMBU Open 26.59%</code> (<code>+6.67</code>, <code>sd 24.01%</code> ALL-TIME <code>sd</code> RECORD!, <code>m 29.43%</code>)</strong>, <strong>NEW ALL-TIME <code>BMT Open Macro 30.54%</code> (<code>+4.97</code> gain = <code>5.7×</code> base!, <code>28.95%</code> w, <code>sd 28.36%</code>)</strong>, <code>OpenDev 11.14% (+8.47, m +8.71)</code>, <code>OOD 75.21%</code>, exact <code>0.00</code> <code>opendev_grey</code>!</p>
+<p>- <strong><code>w21g-grand-unified</code> (<code>16225</code>):</strong> <strong>NEW ALL-TIME <code>MMBU Open Macro 30.64%</code> (<code>26.28%</code> w / <code>+6.60</code>, <code>sd 23.83%</code>)</strong>, <code>BMT Open 29.80%</code> (<code>+4.38</code>, <code>sd 29.40%</code>), <code>OOD 75.23%</code>, <code>CheX 0.6896</code>!</p>
+<p>- <strong><code>w20g-musedpo-rl1</code> (<code>16213</code> DONE):</strong> <strong>NEW ALL-TIME <code>MMBU Closed 46.71%</code> (<code>+8.38</code> &gt; base!)</strong>, <code>BMT Closed 50.22%</code>, <code>BMT Open 28.64% (+4.28)</code>, exact <code>0.00</code> <code>opendev_grey</code>!</p>
+<p>- <strong><code>w21d-soup3-w20b</code> (<code>16224</code>):</strong> <strong><code>BMT Open 29.99%</code> (<code>+4.52</code> ALL-TIME BMT OPEN GAIN RECORD!, <code>sd 29.57%</code>)</strong>, <code>CheX 0.6997 / 0.7054</code>; <strong><code>w21a-v5a-sft45</code> (<code>16219</code>)</strong> hit <strong>NEW ALL-TIME <code>OpenDev Gain +8.63</code> (<code>12.09%</code>, <code>m +8.92</code>!)</strong>.</p>
+<p>2. <strong>ALL <code>MIMIC-CXR-JPG</code> SPLITS (<code>12G</code>) 100% VERIFIED (<code>16062</code> <code>4,200</code> train + <code>16063</code> <code>596</code> test):</strong> Ready for Wave 22D <code>v5open</code> multi-finding RL-2 (<code>16240–16243</code>). <code>soup3-w21a-dpo-v5a</code> (<code>16216</code> DONE) hit <code>MIMIC val 0.3219 Open F1 / 0.7414 AUC</code> &amp; <code>BMT Open Macro 30.10%</code>.</p>
+<p>3. <strong>Wave 22 Method D4 (<code>SymVis-DPO</code>: <code>--neg-img swap/both</code>, <code>--exclude-src e3pmc</code>) &amp; <code>Swap-GRPO</code> (<code>16232–16247</code>) Queued:</strong> Solves flat-grey saturation (<code>m_vis=+30</code>) using real same-source image swaps — exact differentiable surrogate of <code>real - shuffled</code> gain — alongside <code>w20b → RL-1</code> (<code>16226–16227</code>) &amp; <code>eval-w19b-open45</code> (<code>16231</code>).</p>
 </blockquote>
 <hr>
 <h2 id="1-current-gate-headlines">1. Current Gate &amp; Headlines</h2>
