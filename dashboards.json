@@ -3,7 +3,7 @@
     "title": "Solve Perception \u2014 Molmo3-8B Biomedical VLM Research",
     "path": "d/solve-perception.html",
     "date": "2026-12-30",
-    "description": "Wave 25 14:23 UTC update: final run 16318 (VCSFT 1g) finished training & running final evals before full 8/8 audit",
+    "description": "Wave 25 8/8 complete (0 active GPUs, 11+ all-time records, ready for executive audit & Wave 26)",
     "tags": [
       "research"
     ]
