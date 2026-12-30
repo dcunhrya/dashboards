@@ -245,7 +245,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     </div>
   </div>
   <div class="meta-line">
-    <span><strong>Updated:</strong> 2026-12-30 10:23 UTC</span>
+    <span><strong>Updated:</strong> 2026-12-30 12:23 UTC</span>
     <span><strong>Grader:</strong> Official <code>MMBU-Jev</code> r5 + 20-seed shuffled visual gain + official 219-item BBox IoU@0.5</span>
     <span><strong>Privacy:</strong> Aggregates only (no restricted rows, IDs, or images)</span>
   </div>
@@ -285,9 +285,9 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
   </div>
   <div class="kpi">
     <div class="label">Paper 14 OOD &amp; MMBU Closed</div>
-    <div class="val c-accent">76.53% &middot; 47.99%</div>
-    <div class="delta c-accent">All-Time OOD (Macro 76.95%!) &middot; MMBU Closed (+9.7)</div>
-    <div class="desc"><code>16291</code> 4g <strong>max_crops=12</strong> smashes OOD to <strong>76.53% / 76.95% Macro</strong> (+20.7 vs base!) &amp; <strong>47.99% MMBU Closed</strong> (+1.28 vs LoRA).</div>
+    <div class="val c-accent">76.53% &middot; 48.27%</div>
+    <div class="delta c-accent">All-Time OOD (Macro 76.95%!) &middot; MMBU Closed (+9.94!)</div>
+    <div class="desc"><code>16291</code> HR-12 hits <strong>OOD 76.53% / 76.95% Macro</strong> (+20.7 vs base); <code>16295</code> <strong>BiomedFusionBridge</strong> smashes <strong>48.27% MMBU Closed</strong>!</div>
   </div>
   <div class="kpi">
     <div class="label">Clinical Hospital Transfer</div>
@@ -402,6 +402,18 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
       <td><span class="badge b-mid">9B Best</span></td>
       <td class="num">30.25%</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
       <td class="num"><strong>80.5%</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr class="hl-top">
+      <td><span class="model-name">Molmo3-8B <code>w25c-fusion-vcsft-4g</code> (Ours &mdash; <code>BiomedFusionBridge</code>!)</span><span class="model-note">NEW RECORD &mdash; MedSigLIP-448 + QuiltNet-B-16 grafted at layer 0 + VCSFT</span></td>
+      <td><span class="badge b-ours">8B Fusion</span></td>
+      <td class="num">26.28%<span class="sub-num"><strong>m 30.35%!</strong> &middot; 1g e0 16.59%</span></td>
+      <td class="num">33.23%<span class="sub-num">sd 32.35% &middot; m +5.07</span></td>
+      <td class="num">&mdash;<span class="sub-num">in-domain</span></td>
+      <td class="num">75.55%<span class="sub-num">macro 75.89%</span></td>
+      <td class="num">51.65%</td>
+      <td class="num"><strong class="c-green">48.27%</strong><span class="sub-num">+9.94 vs base!</span></td>
+      <td class="num">0.485 / 0.848<span class="sub-num">macro F1 0.245</span></td>
+      <td class="num">0.7775</td>
     </tr>
     <tr class="hl-top">
       <td><span class="model-name">Molmo3-8B <code>w25b-fullft-hires12-4gpu</code> (Ours &mdash; Full 8.7B HR-12!)</span><span class="model-note">NEW RECORDS &mdash; 4&times;B300 DDP <strong>max_crops=12</strong> (Zero DPO/RL!)</span></td>
@@ -570,26 +582,26 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
 
 <!-- Active Pipeline -->
 <div class="sec-head" id="pipeline">
-  <h2>Live Radical Perception Suite (10 GPUs Running &middot; 0 Queued &middot; Queue Freeze)</h2>
-  <p>4/8 radical runs complete (smashing 9 all-time records!); final 4 architectures all running now (16303 &amp; 16295 entering evals in 18&ndash;45m!) before full audit</p>
+  <h2>Live Radical Perception Suite (7/8 Complete &middot; 1 GPU Running, 0 Queued &middot; Queue Freeze)</h2>
+  <p>Full 8.7B FT, HR-12, BiomedFusionBridge, &amp; Tri-Vision+VCSFT smashed 11 all-time records! Only 16318 (1g VCSFT, ~1.9h left) remains before full executive audit</p>
 </div>
 
 <section class="pipe-grid">
   <div class="pipe-card">
     <div class="p-title"><span class="badge b-ours">Done &times;4</span> Full 8.7B FT &amp; HR-12</div>
-    <div class="p-meta"><code>16291</code> HR-12: <strong>OOD 76.53%/76.95%</strong>, <strong>MMBU Closed 47.99%</strong>, <strong>MIMIC AUC 0.8516</strong>! <code>16290</code>: <strong>BMT Open 34.13%</strong>, <strong>CheX 0.7849</strong>; <code>16315</code>: <strong>BMT Closed 52.84%</strong>.</div>
+    <div class="p-meta"><code>16291</code> HR-12: <strong>OOD 76.53%/76.95%</strong>, <strong>MIMIC AUC 0.8516</strong>; <code>16290</code>: <strong>BMT Open 34.13%</strong>, <strong>CheX 0.7849</strong>; <code>16315</code>: <strong>BMT Closed 52.84%</strong>.</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Final 18m &times;4g</span> Tri-Vision + <code>VCSFT</code></div>
-    <div class="p-meta"><code>16303</code> 4g DDP at <strong>6340/6710</strong> (loss 0.41&ndash;0.46, <strong><code>m_vis=+1.32</code></strong>!) &mdash; entering evals ~10:42 UTC.</div>
+    <div class="p-title"><span class="badge b-ours">Done &times;2</span> <code>BiomedFusionBridge</code> Proven!</div>
+    <div class="p-meta"><code>16295</code> 4g Fusion+VCSFT: <strong>ALL-TIME MMBU Closed 48.27%</strong> &amp; <strong>30.35% 4g MMBU Macro</strong>! <code>16317</code> 1g: <strong>ALL-TIME MMBU e0 16.59%</strong> &amp; +1.24 OOD vs 16315!</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Final 45m &times;5g</span> <code>BiomedFusionBridge</code></div>
-    <div class="p-meta"><code>16295</code> 4g Fusion+VCSFT (<strong>5060/5817</strong>, <code>m_vis=+1.03</code>, <code>gate=+0.0048</code>); <code>16317</code> 1g Fusion (<strong>3680/4500</strong>, ~65m left).</div>
+    <div class="p-title"><span class="badge b-ours">Done &times;1</span> Tri-Vision + <code>VCSFT</code></div>
+    <div class="p-meta"><code>16303</code> 4g DDP: <strong>ALL-TIME MIMIC F1 0.4863</strong> (halluc cut to <strong>33.9%</strong>), <strong>OOD 76.18%/76.77%</strong>, <strong>CheX 0.7815</strong>, <strong>BBox IoU@0.25 16.89%</strong>!</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-large">Running &times;1g</span> Final Run (<code>VCSFT</code> 1g)</div>
-    <div class="p-meta"><code>16318</code> 1g VCSFT running cleanly at <strong>1280/4000</strong> (<code>m_vis=+0.57</code>, ~3.85h left) + <strong>546k+</strong> clean corpus ready for audit sign-off!</div>
+    <div class="p-title"><span class="badge b-large">Final Run &times;1g</span> <code>16318</code> (<code>VCSFT</code> 1g)</div>
+    <div class="p-meta">Step <strong>2680/4000</strong> (<code>m_vis=+0.71</code>, ~1.9h left) &mdash; <code>16187</code> BioMedFlickr done (+9.6k &rarr; <strong>556k+</strong> clean corpus ready for audit sign-off!).</div>
   </div>
 </section>
 
