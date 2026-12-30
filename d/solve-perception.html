@@ -229,7 +229,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     <a href="#archive">Archive</a>
   </nav>
   <div class="topbar-right">
-    <span class="status-pill">23 GPUs &middot; Radical Suite (Queue Freeze)</span>
+    <span class="status-pill">0 GPUs &middot; 8/8 Complete &middot; Paused for Audit</span>
     <button class="theme-btn" id="themeToggle" type="button">Light / Dark</button>
   </div>
 </div>
@@ -299,50 +299,50 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
 
 <!-- What Has Been Working -->
 <div class="sec-head" id="working">
-  <h2>What Has Been Working</h2>
-  <p>Four compounding levers turned a 20.8% base VLM into an 8B model beating 35B MoE baselines</p>
+  <h2>What Has Genuinely Worked (Wave 25 Radical Audit)</h2>
+  <p>Four compounding full-parameter &amp; architectural levers smashed 11 all-time records &mdash; before any post-FT RL</p>
 </div>
 
 <section class="cards-4">
   <div class="card">
-    <span class="card-tag tag-accent">Stage 1 &middot; Vision</span>
-    <h3>Anchored 5-View Spatial Vision LoRA</h3>
-    <p>A tiny <strong>2.36 MB</strong> drift-anchored ViT LoRA (<code>anc=0.25</code>) distilled from biomedical encoders beats frozen vision on <strong>7/7 benchmarks</strong> (+1.66 BMT, <code>p&lt;0.001</code>) and lifts zero-shot BRSET <strong>0.629&rarr;0.801</strong> &amp; CheXpert <strong>0.626&rarr;0.713</strong> with zero connector damage.</p>
+    <span class="card-tag tag-green">Lever 1 &middot; Scale</span>
+    <h3>Full 8.7B End-to-End Fine-Tuning</h3>
+    <p>Unfreezing ViT + connector + LLM (<code>16290/16315</code>) shattered the LoRA ceiling in pure 1-stage SFT: unseen <strong>CheXpert 0.7849 (+7.3 vs LoRA)</strong>, <strong>BMT Open 34.13% (+2.8)</strong>, <strong>BMT Closed 52.84% (+1.7)</strong>, and <strong>+1.01 MMBU Open</strong> over frozen-ViT control (<code>16316</code>).</p>
   </div>
   <div class="card">
-    <span class="card-tag tag-green">Stage 2 &middot; Clean Scale</span>
-    <h3>Verified-Teacher Joint Open SFT</h3>
-    <p>Verifying <code>Muse-30B</code> first (34.35% MMBU / 40.27% BMT) and scaling clean open+closed SFT to <strong>84.9k items</strong> (<code>soup3-w19b</code>) leaped pure SFT straight to <strong>31.33% BMT Open</strong> (sd 30.91%) and <strong>0.7121 CheXpert</strong> before any DPO or RL.</p>
+    <span class="card-tag tag-accent">Lever 2 &middot; Resolution</span>
+    <h3>High-Res Vision (<code>max_crops=12</code>)</h3>
+    <p>Raising Molmo3 tile budget from 8&rarr;12 crops (<code>16291</code>) delivered clean controlled gains across the board: <strong>All-Time Paper 14 OOD 76.53% / 76.95% Macro</strong> (+1.3), <strong>MIMIC AUC 0.8516</strong> (+1.2), <strong>MMBU Open +0.83 / Macro +2.38</strong>, and <strong>Digital Pathology 40.0%</strong> (4&times; base).</p>
   </div>
   <div class="card">
-    <span class="card-tag tag-purple">Stage 3 &middot; Method D4</span>
-    <h3>SymVis-DPO (Swapped-Image Negatives)</h3>
-    <p>Replacing saturated flat-grey negatives (<code>vis=0.000</code>) with real same-source swapped images swept Method D3 across every run: <strong>13.15% OpenDev (+9.16 gain, 5.8&times; base)</strong>, <strong>+7.01 MMBU visual gain</strong>, and <strong>0.7077 DPO CheXpert</strong>.</p>
+    <span class="card-tag tag-purple">Lever 3 &middot; Architecture</span>
+    <h3><code>BiomedFusionBridge</code> Graft</h3>
+    <p>Grafting <strong>MedSigLIP-448 + QuiltNet-B-16</strong> into Molmo3 layer 0 worked cleanly at both 1g (<code>16317</code>: <strong>All-Time MMBU e0 16.59%</strong>, +1.24 OOD, +1.42 CheX) and 4g (<code>16295</code>: <strong>All-Time MMBU Closed 48.27%</strong> [+9.9 vs base] &amp; <strong>30.35% 4g MMBU Macro</strong>).</p>
   </div>
   <div class="card">
-    <span class="card-tag tag-amber">Stage 4 &middot; Swap-GRPO</span>
-    <h3>Swap-GRPO &amp; Exact Delta Soups</h3>
-    <p>Switching GRPO from saturated grey (<code>dvis=+30</code>) to swapped-image contrast (<code>dvis&approx;3.5</code>) immediately smashed <strong>MMBU Open to 27.22%</strong> (<strong>Macro 31.78%</strong>, <strong>sd 24.78%</strong>) in a single run, beating 35B MoE &amp; 4B Qwen3.5 baselines!</p>
+    <span class="card-tag tag-amber">Lever 4 &middot; Grounding</span>
+    <h3>Swapped-Image Grounding (<code>VCSFT</code> &amp; <code>Swap-GRPO</code>)</h3>
+    <p>Training against real same-source swapped images cut MIMIC hallucination by <strong>&minus;3.0 to &minus;3.2 pts</strong> on both 1g (<code>16318</code>: 36.2%) &amp; 4g (<code>16303</code>: 33.9%) while lifting OOD (+1.2 macro). On LoRA, <strong>Swap-GRPO</strong> (<code>16237</code>) added <strong>+2.77 MMBU Open (27.22%)</strong> &mdash; not yet applied to Full-FT!</p>
   </div>
 </section>
 
 <section class="callout-grid">
   <div class="callout warn">
-    <h4 style="color:var(--rose)">What Didn&rsquo;t Work (Diagnosed &amp; Fixed)</h4>
+    <h4 style="color:var(--rose)">Single Biggest Blocker to &gt; 50% MMBU Open</h4>
     <ul>
-      <li><strong>Unanchored ViT distillation</strong> drifted off Molmo3&rsquo;s connector (CheXpert dropped 0.626&rarr;0.410) &rarr; fixed with <code>anc=0.25</code> patch anchor.</li>
-      <li><strong>Noisy NIH CXR14 labels</strong> inverted Atelectasis (0.694&rarr;0.381) &rarr; removed in <code>v4c_clin</code>, immediately restoring CheXpert &amp; BMT.</li>
-      <li><strong>Flat-grey negatives in DPO/RL</strong> saturated to <code>loss_vis=0.000</code> by step 200 &rarr; replaced with same-source real swapped images (<strong>Method D4</strong>).</li>
-      <li><strong>Blind open-only SFT</strong> collapsed to constant per-question priors &rarr; solved by contrastive hard negatives + verified open distillation.</li>
+      <li><strong>All 8 Wave 25 architectures converged to 25.3&ndash;26.5% MMBU Open</strong> while smashing BMT/CheX/OOD/MIMIC &rarr; <strong>bottleneck is now data, task coverage &amp; teacher ceiling, not model capacity</strong>.</li>
+      <li><strong>Zero training coverage on ~40% of MMBU tasks:</strong> colored-contour ROI (<code>from_seg</code>, ~18% of MMBU), native <code>norm1000</code> bounding boxes (219 items; 0-shot jumped 25&times; to 16.9% IoU@0.25), &amp; weak MRI/light-microscopy/endoscopy open Q&amp;A.</li>
+      <li><strong>34.35% Teacher Ceiling:</strong> Open-VQA distillation used <code>Muse-30B</code> (34.35% MMBU) &mdash; cannot reach &gt;50% distilling from a 34% ceiling.</li>
+      <li><strong>Over-repeating 286k pool &amp; zero Post-FT RL:</strong> 0.5 ep (26.49%) beat 1.5 ep (25.62%) on MMBU Open, and Full-FT has had 0 steps of <code>Swap-GRPO</code> yet.</li>
     </ul>
   </div>
   <div class="callout next">
-    <h4 style="color:var(--accent)">4-Pillar Push to Clear &gt; 50% MMBU Open</h4>
+    <h4 style="color:var(--accent)">Proposed Wave 26 Broad-Stroke Plan (Awaiting Sign-Off)</h4>
     <ul>
-      <li><strong>Pillar 1 &mdash; Tri-Expert Spatial Vision:</strong> Distill <code>Gemma-Biomed + MedSigLIP-448 + QuiltNet</code> (pathology) together (<code>16248</code>).</li>
-      <li><strong>Pillar 2 &mdash; Native BBox + 5-Bottleneck Pool (<code>v6</code>):</strong> Leak-free public pixel/norm1000 bboxes (<code>PolypGen</code>, <code>Brain-MRI-LGG</code>, <code>RSNA</code>), <code>MIMIC train</code> (4.2k verified), <code>PatchCamelyon</code>, <code>Quilt_VQA</code>, <code>BioMedFlickr</code>.</li>
-      <li><strong>Pillar 3 &mdash; <code>qkvo+MLP</code> LoRA:</strong> Unfreeze all 36 decoder MLP knowledge layers for fine-grained medical vocabulary (<code>16253–16254</code>).</li>
-      <li><strong>Pillar 4 &mdash; 4B Semantic-Judge GRPO + Frontier Teachers:</strong> Co-located <code>MMBU-Jev</code> verifier RL (<code>16249–16255</code>) + verifying local <code>gemma-4-31B</code> &amp; <code>Qwen4-35B</code> (<code>16251–16252</code>).</li>
+      <li><strong>1. Flagship Fusion Recipe:</strong> Combine all 4 proven Wave 25 winners in one run: <strong>Full 8.7B FT + <code>max_crops=12</code> + <code>BiomedFusionBridge</code> + <code>VCSFT</code></strong>.</li>
+      <li><strong>2. 3&times; Clean Open-VQA Scale (~800k&ndash;1M items, 1 ep):</strong> Activate <strong>+269k</strong> new items already on disk (<code>PubMedVision 200k</code> + <code>ROCOv2 60k</code> + <code>BioMedFlickr 9.6k</code>) + ingest <code>PMC-VQA</code> (227k) &amp; <code>SLAKE</code>.</li>
+      <li><strong>3. Close Structural MMBU Blind Spots:</strong> Synthesize colored-contour ROI tasks (<code>from_seg</code>-style) + native Molmo3 <code>norm1000</code> bbox grounding from public segmentation/detection masks.</li>
+      <li><strong>4. Break the 34% Teacher Ceiling + Post-FT RL:</strong> Lean on ground-truth clinical corpora + stronger local teachers (<code>NemoChonk-422B</code> 42.9% / <code>Inkling-2</code> 38.3%), then run <strong>Full-FT <code>SymVis-DPO &rarr; Swap-GRPO</code></strong>.</li>
     </ul>
   </div>
 </section>
@@ -1875,27 +1875,28 @@ function renderCharts() {
   charts.push(new Chart(document.getElementById('progChart'), {
     type: 'bar',
     data: {
-      labels: ['Base 8B', 'Frozen SFT', 'Anchored Vis', '85k SFT (w19b)', 'D4 SymVis', 'Swap-GRPO', 'Muse-30B'],
+      labels: ['Base 8B', 'Anchored Vis', '85k LoRA SFT', 'LoRA Swap-GRPO', 'W25 Full-FT 4g', 'W25 HR-12 / Fus', 'Muse-30B'],
       datasets: [
-        { label: 'MMBU Open (%)', data: [20.78, 21.36, 21.95, 24.45, 26.14, 27.22, 34.35], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
-        { label: 'BMT Open (%)', data: [23.75, 27.74, 28.13, 31.33, 27.85, 28.72, 40.27], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 },
-        { label: 'OpenDev (%)', data: [2.25, 4.62, 6.16, 6.40, 13.15, 12.32, 22.87], backgroundColor: 'rgba(192,132,252,0.85)', borderRadius: 4 }
+        { label: 'MMBU Open (%)', data: [20.78, 21.95, 24.45, 27.22, 25.62, 26.45, 34.35], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
+        { label: 'BMT Open (%)', data: [23.75, 28.13, 31.33, 28.72, 34.13, 33.23, 40.27], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 },
+        { label: 'MMBU Closed (%)', data: [38.33, 46.26, 45.19, 46.02, 47.44, 48.27, null], backgroundColor: 'rgba(192,132,252,0.85)', borderRadius: 4 }
       ]
     },
-    options: baseOpts(0, 45)
+    options: baseOpts(0, 52)
   }));
 
-  // 2. MMBU Open 5-Modality Gap
+  // 2. MMBU Open Modality Breakdown (Exact Verified Runs)
   charts.push(new Chart(document.getElementById('gapChart'), {
     type: 'bar',
     data: {
-      labels: ['H&E / Mic (n=602)', 'Fundus+Derm (686)', 'GI Endo/Surg (558)', 'CXR / MSK (370)', 'MRI / CT (327)'],
+      labels: ['Optical/Derm (686)', 'Light Mic (602)', 'Endoscopy (558)', 'X-Ray (370)', 'MRI (239)', 'CT (88)', 'Dig Path (30)'],
       datasets: [
-        { label: 'Ours 8B (W20E)', data: [23.1, 29.6, 32.3, 23.2, 17.6], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 },
-        { label: 'Muse-30B Teacher', data: [32.1, 34.1, 45.0, 34.9, 25.5], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
+        { label: 'Base 8B', data: [18.2, 18.3, 33.2, 16.2, 14.6, 17.0, 10.0], backgroundColor: 'rgba(148,163,184,0.55)', borderRadius: 4 },
+        { label: 'W25 HR-12 / Fusion (Pure SFT)', data: [29.0, 21.6, 31.7, 28.6, 15.9, 25.0, 40.0], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
+        { label: 'Muse-30B Teacher', data: [34.1, 32.1, 45.0, 34.9, 25.5, 28.4, 13.3], backgroundColor: 'rgba(251,191,36,0.85)', borderRadius: 4 }
       ]
     },
-    options: baseOpts(0, 55)
+    options: baseOpts(0, 50)
   }));
 
   // 3. Clinical Hospital Transfer & Grey Controls
@@ -1905,8 +1906,9 @@ function renderCharts() {
       labels: ['MIMIC Val AUC', 'BRSET DR AUC', 'CheXpert AUC', 'Paper 14 OOD'],
       datasets: [
         { label: 'Untouched Base', data: [58.5, 62.9, 62.6, 55.8], backgroundColor: 'rgba(148,163,184,0.55)', borderRadius: 4 },
-        { label: 'Ours (Real Image)', data: [78.7, 99.0, 71.2, 76.2], backgroundColor: 'rgba(52,211,153,0.88)', borderRadius: 4 },
-        { label: 'Ours (Flat-Grey Control)', data: [53.9, 50.0, 40.4, 40.1], backgroundColor: 'rgba(251,113,133,0.78)', borderRadius: 4 }
+        { label: 'LoRA Best (Phase 1-2)', data: [78.7, 99.0, 71.2, 76.2], backgroundColor: 'rgba(110,168,254,0.80)', borderRadius: 4 },
+        { label: 'Wave 25 Full 8.7B FT', data: [85.2, 99.0, 78.5, 76.5], backgroundColor: 'rgba(52,211,153,0.90)', borderRadius: 4 },
+        { label: 'Flat-Grey Control', data: [53.9, 50.0, 40.4, 40.1], backgroundColor: 'rgba(251,113,133,0.78)', borderRadius: 4 }
       ]
     },
     options: baseOpts(30, 100)
@@ -1919,7 +1921,7 @@ function renderCharts() {
       labels: ['2B Best', '4B Best', '8B Base', '8B Ours', '9B Best', '30B Muse', '35B Qwen4', '422B / Neon'],
       datasets: [
         { label: 'MMBU Open (%)', data: [null, 26.97, 20.78, 27.22, 30.25, 34.35, 26.30, 42.90], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
-        { label: 'Paper 14 OOD (%)', data: [77.2, 79.5, 55.8, 76.15, 80.5, null, null, 93.0], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 }
+        { label: 'Paper 14 OOD (%)', data: [77.2, 79.5, 55.8, 76.53, 80.5, null, null, 93.0], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 }
       ]
     },
     options: baseOpts(0, 100)
