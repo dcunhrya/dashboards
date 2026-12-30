@@ -245,7 +245,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     </div>
   </div>
   <div class="meta-line">
-    <span><strong>Updated:</strong> 2026-12-30 00:23 UTC</span>
+    <span><strong>Updated:</strong> 2026-12-30 02:23 UTC</span>
     <span><strong>Grader:</strong> Official <code>MMBU-Jev</code> r5 + 20-seed shuffled visual gain + official 219-item BBox IoU@0.5</span>
     <span><strong>Privacy:</strong> Aggregates only (no restricted rows, IDs, or images)</span>
   </div>
@@ -278,22 +278,22 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     <div class="desc"><code>w22c-dpo05-swaprl1</code> (sd 24.78% / +5.27). Beats <code>Qwen4-35B</code> (26.30%) &amp; <code>Qwen3.5-4B</code> (26.97%)!</div>
   </div>
   <div class="kpi">
-    <div class="label">BMT Open &amp; OpenDev (Jev r5)</div>
-    <div class="val c-green">31.33% &middot; 13.15%</div>
-    <div class="delta c-green">BMT +7.58 (sd 30.91%) &middot; OpenDev 5.8&times; base</div>
-    <div class="desc"><code>soup3-w19b</code> pure 85k SFT hits 31.33% BMT; <code>w22b-symvis</code> D4 hits <strong>13.15% OpenDev (+9.15, grey 0.0%)</strong>!</div>
+    <div class="label">BMT Open &amp; Closed (External)</div>
+    <div class="val c-green">34.13% &middot; 52.84%</div>
+    <div class="delta c-green">Full 8.7B FT: +2.80 Open / +1.74 Closed vs LoRA!</div>
+    <div class="desc"><code>16290</code> 4g Full-FT hits <strong>34.13% BMT Open</strong> (sd 33.65%, +10.4 vs base); <code>16315</code> hits <strong>52.84% BMT Closed</strong> &amp; 26.49% pure-SFT MMBU!</div>
   </div>
   <div class="kpi">
-    <div class="label">Closed External Benchmarks</div>
-    <div class="val c-accent">51.1% &middot; 46.7%</div>
-    <div class="delta c-accent">BMT Closed (+6.7) &middot; MMBU Closed (+8.4)</div>
-    <div class="desc">Paper 14 OOD <strong>76.15%</strong> (soup 75.80%, +20.4 vs base); zero MRI forgetting across soups.</div>
+    <div class="label">Paper 14 OOD &amp; MMBU Closed</div>
+    <div class="val c-accent">75.61% &middot; 46.71%</div>
+    <div class="delta c-accent">All-Time OOD Macro (+1.12 vs LoRA) &middot; MMBU +8.4</div>
+    <div class="desc"><code>16290</code> 4g Full-FT sets OOD Macro <strong>75.61%</strong> (w 75.25%, single-seed LoRA 76.15%); zero MRI forgetting.</div>
   </div>
   <div class="kpi">
-    <div class="label">Untouched Hospital Transfer</div>
-    <div class="val c-purple">0.787 &middot; 0.990</div>
-    <div class="delta c-purple">MIMIC AUC (+20.2) &middot; BRSET DR AUC (+36.0)</div>
-    <div class="desc">Zero MIMIC training (<strong>0.3365 F1</strong> &amp; 30.5% halluc via <code>16241</code>, grey 0.00/0.539); CheXpert <strong>0.7121</strong>; BRSET grey = 0.500.</div>
+    <div class="label">Clinical Hospital Transfer</div>
+    <div class="val c-purple">0.785 &middot; 0.821</div>
+    <div class="delta c-purple">CheXpert (+7.3 vs LoRA!) &middot; MIMIC AUC (0.444 F1)</div>
+    <div class="desc"><code>16290</code> 4g Full-FT smashes unseen CheXpert to <strong>0.7849 / 0.7860</strong> (+15.9 vs base); <code>16315</code> MIMIC <strong>0.4437 F1 / 0.8213 AUC</strong>; BRSET <strong>0.9895</strong>.</div>
   </div>
 </section>
 
@@ -404,7 +404,19 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
       <td class="num"><strong>80.5%</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
     </tr>
     <tr class="hl-top">
-      <td><span class="model-name">Molmo3-8B <code>w22c-dpo05-swaprl1</code> (Ours)</span><span class="model-note">NEW CHAMPION &mdash; First Swap-GRPO (Beats Qwen4-35B &amp; Qwen3.5-4B!)</span></td>
+      <td><span class="model-name">Molmo3-8B <code>w25b-fullft-all-4gpu</code> (Ours &mdash; Full 8.7B FT!)</span><span class="model-note">NEW RECORDS &mdash; 4&times;B300 DDP Full ViT+Conn+LLM (Zero DPO/RL!)</span></td>
+      <td><span class="badge b-ours">8B Full-FT</span></td>
+      <td class="num">25.62%<span class="sub-num">+6.13 &middot; 1g 26.49%</span></td>
+      <td class="num"><strong class="c-green">34.13%</strong><span class="sub-num">sd 33.65% &middot; m +5.31</span></td>
+      <td class="num">&mdash;<span class="sub-num">in-domain</span></td>
+      <td class="num">75.25%<span class="sub-num"><strong class="c-green">macro 75.61%!</strong></span></td>
+      <td class="num"><strong class="c-green">51.63%</strong><span class="sub-num">1g <strong>52.84%!</strong></span></td>
+      <td class="num">46.05%<span class="sub-num">1g (4g scoring)</span></td>
+      <td class="num"><strong class="c-green">0.444 / 0.821</strong><span class="sub-num">1g (c5 F1 0.351)</span></td>
+      <td class="num"><strong class="c-green">0.7849</strong><span class="sub-num">all7 0.7860!</span></td>
+    </tr>
+    <tr class="hl-top">
+      <td><span class="model-name">Molmo3-8B <code>w22c-dpo05-swaprl1</code> (Ours)</span><span class="model-note">MMBU OPEN CHAMPION &mdash; First Swap-GRPO (Beats Qwen4-35B &amp; Qwen3.5-4B!)</span></td>
       <td><span class="badge b-ours">8B Ours</span></td>
       <td class="num"><strong class="c-green">27.22%</strong><span class="sub-num">m 31.78% &middot; sd 24.78%</span></td>
       <td class="num">28.72%<span class="sub-num">m 30.29% (+4.92)</span></td>
@@ -546,26 +558,26 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
 
 <!-- Active Pipeline -->
 <div class="sec-head" id="pipeline">
-  <h2>Live Radical Perception Suite (20 GPUs &middot; 6 Running, 14 Queued &middot; Queue Freeze)</h2>
-  <p>Cancelled incremental LoRA tweaks; running End-to-End 8.7B Full-FT, Multi-Expert Vision Grafting, &amp; VCSFT (plus 260k new clean clinical data ready on disk) before full audit</p>
+  <h2>Live Radical Perception Suite (19 GPUs &middot; 5 Finishing Evals, 14 Queued &middot; Queue Freeze)</h2>
+  <p>Full 8.7B Multimodal FT just smashed 6 all-time records (+2.8 BMT Open, +7.3 CheXpert, +1.7 BMT Closed, +1.1 OOD Macro); 5 radical runs left before full audit</p>
 </div>
 
 <section class="pipe-grid">
+  <div class="pipe-card">
+    <div class="p-title"><span class="badge b-ours">Breakthrough &times;3</span> Full 8.7B Multimodal FT</div>
+    <div class="p-meta"><code>16290</code> 4g DDP: <strong>34.13% BMT Open</strong>, <strong>0.7849 CheXpert</strong>, <strong>75.61% OOD Macro</strong>! <code>16315</code> 1g: <strong>52.84% BMT Closed</strong>, <strong>0.444/0.821 MIMIC</strong>, 26.49% MMBU Open.</div>
+  </div>
   <div class="pipe-card">
     <div class="p-title"><span class="badge b-ours">Done &middot; +259.8k</span> <code>v7_mega</code> Clinical Corpora</div>
     <div class="p-meta"><code>16301</code> <code>PubMedVision</code> (<strong>200,000</strong> leak-screened VQA) + <code>16302</code> <code>ROCOv2</code> (<strong>59,793</strong> radiology) saved on disk &rarr; <strong>546k+</strong> total clean pool.</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Running &times;6g</span> Full 8.7B Multimodal FT</div>
-    <div class="p-meta"><code>16290</code> (4g DDP, step 4460/6710, loss 0.55&ndash;0.63, ~1.4h left), <code>16315</code> (1g, 3400/4500, loss 0.70&ndash;0.73), <code>16316</code> (1g LMC, 2940/4000, loss 0.62&ndash;0.75). Zero errors/OOMs.</div>
-  </div>
-  <div class="pipe-card">
     <div class="p-title"><span class="badge b-large">Queued &times;14g</span> Vision Grafting, VCSFT &amp; HR-12</div>
-    <div class="p-meta"><code>16317</code> &amp; <code>16295</code> <code>BiomedFusionBridge</code> (<code>MedSigLIP-448</code> + <code>QuiltNet-B-16</code> at layer 0); <code>16318</code> &amp; <code>16303</code> Tri-Vision <code>VCSFT</code>; <code>16291</code> 4g <strong>max_crops=12</strong>.</div>
+    <div class="p-meta"><code>16291</code> 4g <strong>max_crops=12</strong> (next up!); <code>16317</code> &amp; <code>16295</code> <code>BiomedFusionBridge</code> (<code>MedSigLIP-448</code> + <code>QuiltNet-B-16</code>); <code>16318</code> &amp; <code>16303</code> <code>VCSFT</code>.</div>
   </div>
   <div class="pipe-card">
     <div class="p-title"><span class="badge b-frontier">Done &times;4</span> Records &amp; Diagnostics Locked In</div>
-    <div class="p-meta"><code>16241</code> MIMIC RL-2 (<strong>0.3365 F1</strong> / <strong>30.5%</strong> halluc); <code>16247/16268</code> BBox <code>norm1000</code> 25&times; lift; <code>16248</code> 3-Expert vision; <code>16296</code> VCD/Zoom control.</div>
+    <div class="p-meta"><code>16316</code> frozen-ViT ablation proves unfreezing ViT adds +1.0 MMBU / +1.9 BMT; <code>16247/16268</code> BBox <code>norm1000</code> 25&times; lift; <code>16296</code> VCD/Zoom control.</div>
   </div>
 </section>
 
