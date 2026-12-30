@@ -3,9 +3,9 @@
     "title": "Solve Perception \u2014 Molmo3-8B Realignment",
     "path": "d/solve-perception.html",
     "date": "2026-12-30",
-    "description": "Open-VQA + Closed-VQA realignment leaderboard (Swap-GRPO 27.22% MMBU Open, MIMIC RL-2 0.3365 F1, 3 Full 8.7B FT runs in final hour)",
+    "description": "Molmo3-8B biomedical visual perception: Full 8.7B FT, BiomedFusionBridge, VCSFT, Swap-GRPO & clinical transfer",
     "tags": [
-      "solve-perception"
+      "research"
     ]
   },
   {
