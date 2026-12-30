@@ -245,7 +245,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     </div>
   </div>
   <div class="meta-line">
-    <span><strong>Updated:</strong> 2026-12-30 04:23 UTC</span>
+    <span><strong>Updated:</strong> 2026-12-30 06:23 UTC</span>
     <span><strong>Grader:</strong> Official <code>MMBU-Jev</code> r5 + 20-seed shuffled visual gain + official 219-item BBox IoU@0.5</span>
     <span><strong>Privacy:</strong> Aggregates only (no restricted rows, IDs, or images)</span>
   </div>
@@ -558,8 +558,8 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
 
 <!-- Active Pipeline -->
 <div class="sec-head" id="pipeline">
-  <h2>Live Radical Perception Suite (14 GPUs &middot; 4 Running, 10 Queued &middot; Queue Freeze)</h2>
-  <p>Full 8.7B Multimodal FT smashed 7 all-time records (+2.8 BMT Open, +7.3 CheXpert, +0.73 MMBU Closed, 0.486/0.840 MIMIC); max_crops=12 running + 4 radical runs queued</p>
+  <h2>Live Radical Perception Suite (14 GPUs &middot; 13 Running, 1 Queued &middot; Queue Freeze)</h2>
+  <p>Full 8.7B FT smashed 7 all-time records; 4 radical architectures now training in parallel (max_crops=12, BiomedFusionBridge, Tri-Vision, VCSFT) with only 1 job left queued</p>
 </div>
 
 <section class="pipe-grid">
@@ -569,11 +569,11 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
   </div>
   <div class="pipe-card">
     <div class="p-title"><span class="badge b-ours">Running &times;4g</span> High-Res <code>max_crops=12</code></div>
-    <div class="p-meta"><code>16291</code> 4g DDP flying at step <strong>1840/5369</strong> (3.11 s/st, loss 0.54&ndash;0.68, zero OOMs, ~3.1h train left).</div>
+    <div class="p-meta"><code>16291</code> 4g DDP in final hour: step <strong>4120/5369</strong> (3.16 s/st, loss 0.49&ndash;0.52, ~1.1h left before evals!).</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-large">Queued &times;10g</span> Vision Grafting &amp; VCSFT</div>
-    <div class="p-meta"><code>16295</code> 4g <code>BiomedFusionBridge+VCSFT</code> (next up!); <code>16303</code> 4g Tri-Vision <code>VCSFT</code>; <code>16317</code> 1g Fusion; <code>16318</code> 1g <code>VCSFT</code>.</div>
+    <div class="p-title"><span class="badge b-ours">Running &times;9g</span> Vision Grafting &amp; VCSFT</div>
+    <div class="p-meta"><code>16295</code> 4g Fusion+VCSFT (1160/5817, <code>m_vis=+0.64</code>); <code>16303</code> 4g Tri-Vision+VCSFT (1400/6710, <code>m_vis=+0.74</code>); <code>16317</code> 1g Fusion (660/4500). Only <code>16318</code> 1g queued!</div>
   </div>
   <div class="pipe-card">
     <div class="p-title"><span class="badge b-frontier">Done &middot; +259.8k</span> <code>v7_mega</code> Ready for Wave 26</div>
