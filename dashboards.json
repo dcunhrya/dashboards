@@ -3,7 +3,7 @@
     "title": "Decision Models vs. Multimodal Embeddings",
     "path": "d/dm-v-embedding.html",
     "date": "2026-12-31",
-    "description": "Stage 1 & 2 complete: root-cause diagnostics, LoRA cosine conflict (-0.038 vs +0.029), Noul vs Choice, and vit_lora breakthrough",
+    "description": "Stage 1 & 2 Reports: LoRA cosine conflict (-0.038 vs +0.029), pooling/FN ablations, 8-model 2B/2C/2D matrix, and vit_lora breakthrough",
     "tags": [
       "research",
       "embeddings"
