@@ -229,7 +229,7 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     <a href="#archive">Archive</a>
   </nav>
   <div class="topbar-right">
-    <span class="status-pill">0 GPUs &middot; 8/8 Complete &middot; Paused for Audit</span>
+    <span class="status-pill">30/30 GPUs &middot; Wave 26 Live (27.8% MMBU / 34.4% BMT!)</span>
     <button class="theme-btn" id="themeToggle" type="button">Light / Dark</button>
   </div>
 </div>
@@ -245,24 +245,24 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
     </div>
   </div>
   <div class="meta-line">
-    <span><strong>Updated:</strong> 2026-12-30 15:07 UTC</span>
+    <span><strong>Updated:</strong> 2026-12-31 16:23 UTC</span>
     <span><strong>Grader:</strong> Official <code>MMBU-Jev</code> r5 + 20-seed shuffled visual gain + official 219-item BBox IoU@0.5</span>
     <span><strong>Privacy:</strong> Aggregates only (no restricted rows, IDs, or images)</span>
   </div>
 
   <div class="goal-track">
     <div class="goal-head">
-      <strong>Stretch Target: Clear &gt; 50% on MMBU Open (Now 27.22% at 8B, beating Qwen4-35B &amp; Qwen3.5-4B!)</strong>
-      <span>+6.44 pts gained so far &middot; Macro 31.78% &middot; 30B teacher at 34.35%</span>
+      <strong>Stretch Target: Clear &gt; 50% on MMBU Open (NEW RECORD 27.80% at 8B &mdash; +8.60% Visual Gain!)</strong>
+      <span>+7.02 pts gained so far &middot; Beats Qwen4-35B (+1.50) &amp; Qwen3.5-4B (+0.83) &middot; 730k+ corpus live</span>
     </div>
     <div class="bar-bg">
-      <div class="bar-ours"></div>
+      <div class="bar-ours" style="width:55.6%"></div>
       <div class="bar-base"></div>
       <div class="bar-teacher" title="Muse-Glimmer-1.5-30B Teacher: 34.35%"></div>
     </div>
     <div class="goal-milestones">
       <span>Base 8B: <b>20.78%</b></span>
-      <span>Ours 8B (Swap-GRPO): <b class="c-green">27.22%</b> (sd 24.78%)</span>
+      <span>Ours 8B (Post-Full-FT RL/DPO): <b class="c-green">27.80%</b> (gain +8.60%)</span>
       <span>Muse-30B Teacher: <b class="c-amber">34.35%</b></span>
       <span>Goal: <b class="c-accent">50.0%+</b></span>
     </div>
@@ -273,21 +273,21 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
 <section class="kpis">
   <div class="kpi">
     <div class="label">MMBU Open (Jev r5)</div>
-    <div class="val c-green">27.22%</div>
-    <div class="delta c-green">+6.44 vs base &middot; Macro 31.78% (+7.18)</div>
-    <div class="desc"><code>w22c-dpo05-swaprl1</code> (sd 24.78% / +5.27). Beats <code>Qwen4-35B</code> (26.30%) &amp; <code>Qwen3.5-4B</code> (26.97%)!</div>
+    <div class="val c-green">27.80%</div>
+    <div class="delta c-green">+7.02 vs base &middot; ALL-TIME Visual Gain +8.60%!</div>
+    <div class="desc"><code>16510</code> Post-Full-FT <strong>Swap-GRPO</strong> hits <strong>27.56% / tsuf 27.80%</strong>; <code>16514</code> <strong>SymVis-DPO</strong> hits <strong>27.60% (+8.60% gain, m 30.36%)</strong>!</div>
   </div>
   <div class="kpi">
     <div class="label">BMT Open &amp; Closed (External)</div>
-    <div class="val c-green">34.13% &middot; 52.84%</div>
-    <div class="delta c-green">Full 8.7B FT: +2.80 Open / +1.74 Closed vs LoRA!</div>
-    <div class="desc"><code>16290</code> 4g Full-FT hits <strong>34.13% BMT Open</strong> (sd 33.65%, +10.4 vs base); <code>16315</code> hits <strong>52.84% BMT Closed</strong> &amp; 26.49% pure-SFT MMBU!</div>
+    <div class="val c-green">34.43% &middot; 52.84%</div>
+    <div class="delta c-green">ALL-TIME BMT Open (+5.88 gain = 6.8&times; base!)</div>
+    <div class="desc"><code>16510</code> Post-Full-FT <strong>Swap-GRPO</strong> smashes <strong>34.43% BMT Open</strong> (m_gain +6.31%!); <code>16315</code> holds <strong>52.84% BMT Closed</strong>!</div>
   </div>
   <div class="kpi">
     <div class="label">Paper 14 OOD &amp; MMBU Closed</div>
-    <div class="val c-accent">76.53% &middot; 48.27%</div>
-    <div class="delta c-accent">All-Time OOD (Macro 76.95%!) &middot; MMBU Closed (+9.94!)</div>
-    <div class="desc"><code>16291</code> HR-12 hits <strong>OOD 76.53% / 76.95% Macro</strong> (+20.7 vs base); <code>16295</code> <strong>BiomedFusionBridge</strong> smashes <strong>48.27% MMBU Closed</strong>!</div>
+    <div class="val c-accent">76.60% &middot; 48.27%</div>
+    <div class="delta c-accent">FIRST &gt;77% OOD Macro (77.04%!) &middot; MMBU Closed (+9.94!)</div>
+    <div class="desc"><code>16511</code> Post-Full-FT <strong>RL-4 SemJudge</strong> hits <strong>76.60% / 77.04% Macro OOD</strong>; <code>16295</code> <strong>BiomedFusionBridge</strong> holds <strong>48.27% MMBU Closed</strong>!</div>
   </div>
   <div class="kpi">
     <div class="label">Clinical Hospital Transfer</div>
@@ -402,6 +402,42 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
       <td><span class="badge b-mid">9B Best</span></td>
       <td class="num">30.25%</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
       <td class="num"><strong>80.5%</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+    </tr>
+    <tr class="hl-top">
+      <td><span class="model-name">Molmo3-8B <code>w26b-hr12-swaprl1</code> (Ours &mdash; Post-Full-FT <code>Swap-GRPO</code>!)</span><span class="model-note">NEW RECORDS &mdash; Full 8.7B HR-12 &rarr; Swap-GRPO (Beats Qwen4-35B +1.5 &amp; Qwen3.5-4B!)</span></td>
+      <td><span class="badge b-ours">8B W26 RL</span></td>
+      <td class="num"><strong class="c-green">27.80%</strong><span class="sub-num">std 27.56% &middot; m +7.65!</span></td>
+      <td class="num"><strong class="c-green">34.43%</strong><span class="sub-num">gain +5.88! &middot; m +6.31</span></td>
+      <td class="num">&mdash;<span class="sub-num">in-domain</span></td>
+      <td class="num">76.55%<span class="sub-num">macro 76.83%</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">0.7666<span class="sub-num">all7 0.7746</span></td>
+    </tr>
+    <tr class="hl-top">
+      <td><span class="model-name">Molmo3-8B <code>w26b-hr12-symvis-dpo</code> (Ours &mdash; Post-Full-FT <code>SymVis-DPO</code>!)</span><span class="model-note">NEW RECORDS &mdash; Full 8.7B HR-12 &rarr; qkvomlp SymVis-DPO (+8.60% Visual Gain!)</span></td>
+      <td><span class="badge b-ours">8B W26 DPO</span></td>
+      <td class="num"><strong class="c-green">27.60%</strong><span class="sub-num"><strong>+8.60 gain!</strong> &middot; m 30.36%</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">in-domain</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;</td>
+    </tr>
+    <tr class="hl-top">
+      <td><span class="model-name">Molmo3-8B <code>w26b-hr12-rl4-sem</code> (Ours &mdash; Post-Full-FT <code>RL-4 SemJudge</code>!)</span><span class="model-note">NEW RECORD &mdash; Full 8.7B HR-12 &rarr; Co-Located 4B Semantic-Judge GRPO</span></td>
+      <td><span class="badge b-ours">8B W26 RL4</span></td>
+      <td class="num">26.94%<span class="sub-num">+6.65 &middot; e0 16.55%</span></td>
+      <td class="num">34.05%<span class="sub-num">+5.31 &middot; sd 32.94%</span></td>
+      <td class="num">&mdash;<span class="sub-num">in-domain</span></td>
+      <td class="num"><strong class="c-green">76.60%</strong><span class="sub-num"><strong class="c-green">macro 77.04%!</strong></span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">&mdash;<span class="sub-num">scoring</span></td>
+      <td class="num">0.7688<span class="sub-num">all7 0.7770</span></td>
     </tr>
     <tr class="hl-top">
       <td><span class="model-name">Molmo3-8B <code>w25c-fusion-vcsft-4g</code> (Ours &mdash; <code>BiomedFusionBridge</code>!)</span><span class="model-note">NEW RECORD &mdash; MedSigLIP-448 + QuiltNet-B-16 grafted at layer 0 + VCSFT</span></td>
@@ -582,26 +618,26 @@ footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--d
 
 <!-- Active Pipeline -->
 <div class="sec-head" id="pipeline">
-  <h2>Wave 25 Radical Perception Suite (8/8 COMPLETE &middot; 0 GPUs Running, 0 Queued &middot; Paused for Audit)</h2>
-  <p>All 8/8 radical runs finished with 0 errors and smashed 11+ all-time records! Queue frozen at 0 GPUs pending executive audit &amp; Wave 26 approval</p>
+  <h2>Live Wave 26 Radical Perception Suite (30/30 GPUs Committed &middot; 10 Running, 20 Queued)</h2>
+  <p>Post-Full-FT RL/DPO smashed 3 all-time records on first readouts; 730k+ clean corpus (incl. 158k PMC-VQA + from_seg/norm1000 BBox) now training!</p>
 </div>
 
 <section class="pipe-grid">
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Done &times;4</span> Full 8.7B FT &amp; HR-12</div>
-    <div class="p-meta"><code>16291</code> HR-12: <strong>OOD 76.53%/76.95%</strong>, <strong>MIMIC AUC 0.8516</strong>; <code>16290</code>: <strong>BMT Open 34.13%</strong>, <strong>CheX 0.7849</strong>; <code>16315</code>: <strong>BMT Closed 52.84%</strong>.</div>
+    <div class="p-title"><span class="badge b-ours">Live &times;6g</span> Post-Full-FT RL &amp; DPO</div>
+    <div class="p-meta"><code>16510</code> Swap-GRPO: <strong>27.80% MMBU / 34.43% BMT</strong>! <code>16514</code> SymVis-DPO: <strong>27.60% (+8.60 gain!)</strong>! <code>16511</code> RL-4: <strong>76.60%/77.04% OOD</strong>! <code>16512/13/15</code> finishing!</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Done &times;2</span> <code>BiomedFusionBridge</code> Proven!</div>
-    <div class="p-meta"><code>16295</code> 4g Fusion+VCSFT: <strong>ALL-TIME MMBU Closed 48.27%</strong> &amp; <strong>30.35% 4g MMBU Macro</strong>! <code>16317</code> 1g: <strong>ALL-TIME MMBU e0 16.59%</strong> &amp; +1.24 OOD vs 16315!</div>
+    <div class="p-title"><span class="badge b-ours">Live &times;4g</span> <code>16475</code> 556k Flagship</div>
+    <div class="p-meta"><strong>Full 8.7B + HR-12 + BiomedFusionBridge + VCSFT</strong> on 556k items: step <strong>860/7500</strong> (4.9s/st, loss 1.28, m_vis +0.35&ndash;0.47).</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Done &times;1</span> Tri-Vision + <code>VCSFT</code></div>
-    <div class="p-meta"><code>16303</code> 4g DDP: <strong>ALL-TIME MIMIC F1 0.4863</strong> (halluc cut to <strong>33.9%</strong>), <strong>OOD 76.18%/76.77%</strong>, <strong>CheX 0.7815</strong>, <strong>BBox IoU@0.25 16.89%</strong>!</div>
+    <div class="p-title"><span class="badge b-mid">Queued &times;20g</span> 556k &amp; 730k Ultra Mega</div>
+    <div class="p-meta"><code>16506–16509</code> (556k HR-12, Fusion-8c, Tri-Vis, Zero-Muse GT) + <strong><code>w26f</code> 730k Ultra-Flagship</strong> (with <code>158k PMC-VQA + SLAKE + 2&times; from_seg/norm1000 BBox</code>!).</div>
   </div>
   <div class="pipe-card">
-    <div class="p-title"><span class="badge b-ours">Done &times;1</span> <code>16318</code> (<code>VCSFT</code> 1g)</div>
-    <div class="p-meta">100% DONE: <strong>BMT Closed 52.57%</strong>, OOD <strong>73.70%</strong> (+0.46), MIMIC F1 <strong>0.4465</strong> with halluc cut <strong>-3.0 pts (36.2%)</strong> &mdash; <strong>556k+</strong> corpus ready for Wave 26!</div>
+    <div class="p-title"><span class="badge b-ours">Done CPU</span> 730k+ Clean Corpus</div>
+    <div class="p-meta"><code>16488</code>: <strong>+157,738 PMC-VQA</strong>; <code>16536</code>: <strong>5,488 Brain-MRI from_seg/BBox</strong> + 4k PCam + 9.2k BioMedFlickr + <strong>2,921 SLAKE</strong> (all dHash leak-screened).</div>
   </div>
 </section>
 
@@ -1875,11 +1911,11 @@ function renderCharts() {
   charts.push(new Chart(document.getElementById('progChart'), {
     type: 'bar',
     data: {
-      labels: ['Base 8B', 'Anchored Vis', '85k LoRA SFT', 'LoRA Swap-GRPO', 'W25 Full-FT 4g', 'W25 HR-12 / Fus', 'Muse-30B'],
+      labels: ['Base 8B', 'Anchored Vis', 'LoRA SwapRL', 'W25 Full-FT', 'W26 PostFT RL', 'W26 PostFT DPO', 'Muse-30B'],
       datasets: [
-        { label: 'MMBU Open (%)', data: [20.78, 21.95, 24.45, 27.22, 25.62, 26.45, 34.35], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
-        { label: 'BMT Open (%)', data: [23.75, 28.13, 31.33, 28.72, 34.13, 33.23, 40.27], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 },
-        { label: 'MMBU Closed (%)', data: [38.33, 46.26, 45.19, 46.02, 47.44, 48.27, null], backgroundColor: 'rgba(192,132,252,0.85)', borderRadius: 4 }
+        { label: 'MMBU Open (%)', data: [20.78, 21.95, 27.22, 26.45, 27.80, 27.60, 34.35], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
+        { label: 'BMT Open (%)', data: [23.75, 28.13, 28.72, 34.13, 34.43, null, 40.27], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 },
+        { label: 'MMBU Closed (%)', data: [38.33, 46.26, 46.02, 48.27, null, null, null], backgroundColor: 'rgba(192,132,252,0.85)', borderRadius: 4 }
       ]
     },
     options: baseOpts(0, 52)
@@ -1920,8 +1956,8 @@ function renderCharts() {
     data: {
       labels: ['2B Best', '4B Best', '8B Base', '8B Ours', '9B Best', '30B Muse', '35B Qwen4', '422B / Neon'],
       datasets: [
-        { label: 'MMBU Open (%)', data: [null, 26.97, 20.78, 27.22, 30.25, 34.35, 26.30, 42.90], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
-        { label: 'Paper 14 OOD (%)', data: [77.2, 79.5, 55.8, 76.53, 80.5, null, null, 93.0], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 }
+        { label: 'MMBU Open (%)', data: [null, 26.97, 20.78, 27.80, 30.25, 34.35, 26.30, 42.90], backgroundColor: 'rgba(52,211,153,0.85)', borderRadius: 4 },
+        { label: 'Paper 14 OOD (%)', data: [77.2, 79.5, 55.8, 76.60, 80.5, null, null, 93.0], backgroundColor: 'rgba(110,168,254,0.85)', borderRadius: 4 }
       ]
     },
     options: baseOpts(0, 100)
