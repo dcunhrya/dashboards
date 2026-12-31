@@ -3,7 +3,7 @@
     "title": "Decision Models vs. Multimodal Embeddings",
     "path": "d/dm-v-embedding.html",
     "date": "2026-12-31",
-    "description": "Stage 1 & 2 Reports: LoRA cosine conflict (-0.038 vs +0.029), pooling/FN ablations, 8-model 2B/2C/2D matrix, and vit_lora breakthrough",
+    "description": "Stages 1\u20133 Complete: 2B/4B/9B vit_lora scaling laws, 1B/1C MLLM embedding eval, LoRA cosine conflict, and Stage 4 roadmap",
     "tags": [
       "research",
       "embeddings"
