@@ -53,7 +53,7 @@
         <h1>Decision Models vs. Multimodal Embeddings</h1>
         <p class="subtitle">Root causes of retrieval vs. classification interference &amp; controlled architectural jump on biomedical + general multimodal benchmarks</p>
       </div>
-      <div class="updated">Updated 2026-12-29 18:18 UTC</div>
+      <div class="updated">Updated 2026-12-31 14:13 UTC</div>
     </header>
 
     <div class="kpi-grid">
@@ -109,13 +109,13 @@
     <section>
       <h2>Stage 1A · Representation Geometry Diagnostics (H1.1)</h2>
       <p class="lead">Tests whether intra-class variance, inter-class margin, Fisher discriminant ratio, and effective rank predict the Retrieval vs. Classification gap on identical frozen splits.</p>
-      <div class="empty-state"><strong>Stage 1A GPU geometry run queued</strong> — Evaluating <code>biomedclip</code>, <code>medsiglip-448</code>, <code>plip</code>, <code>quiltnet-b-16</code>, and <code>openclip-dfn2b</code> on the frozen splits. Table populates automatically upon completion.</div>
+      <table><thead><tr><th>Model</th><th class='num'>Ret R@1 (top-16)</th><th class='num'>CLS-ZS</th><th class='num'>CLS-Disc (Centroid)</th><th class='num'>Fisher Ratio</th><th class='num'>Effective Rank</th></tr></thead><tbody><tr><td><code>biomedclip</code></td><td class='num'>0.3290</td><td class='num'>0.2138</td><td class='num'>0.6751</td><td class='num'>1.355</td><td class='num'>87.1</td></tr><tr><td><code>medsiglip-448</code></td><td class='num'>0.3990</td><td class='num'>0.1273</td><td class='num'>0.7412</td><td class='num'>1.544</td><td class='num'>264.9</td></tr></tbody></table>
     </section>
 
     <section>
       <h2>Stage 2A · Architectural Jump (Zero-Shot Noul vs. Choice)</h2>
       <p class="lead">Directly tests pointwise Yes/No (<code>Noul</code>) vs. listwise <code>Choice</code> (A–P), calibration (ECE / Brier), prompt sensitivity, and option-order flip rate across Base &amp; Instruct Qwen3.5 backbones.</p>
-      <div class="empty-state"><strong>Stage 2A zero-shot runner ready</strong> — Compares <code>Noul</code> (pointwise Yes/No) vs. <code>Choice</code> (listwise A–P) across <code>Qwen3.5-{2B,4B,9B}-Base</code> and <code>Qwen3.5-{4B,9B}</code> Instruct on the exact same frozen splits.</div>
+      <table><thead><tr><th>Model</th><th class='num'>CLS Choice Acc</th><th class='num'>CLS ECE</th><th class='num'>Ret Choice R@1</th><th class='num'>Order Flip Rate</th><th class='num'>Ret Noul R@1</th></tr></thead><tbody><tr><td><code>qwen35-2b-base</code></td><td class='num'>0.1236</td><td class='num'>0.2478</td><td class='num'>0.0700</td><td class='num'>0.917</td><td class='num'>0.1367</td></tr><tr><td><code>qwen35-4b-base</code></td><td class='num'>0.2057</td><td class='num'>0.1690</td><td class='num'>0.0767</td><td class='num'>0.923</td><td class='num'>0.1200</td></tr><tr><td><code>qwen35-4b-instruct</code></td><td class='num'>0.1129</td><td class='num'>0.5414</td><td class='num'>0.0600</td><td class='num'>0.937</td><td class='num'>0.1167</td></tr></tbody></table>
     </section>
 
     <section>

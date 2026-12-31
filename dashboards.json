@@ -1,21 +1,21 @@
 [
   {
+    "title": "Decision Models vs. Multimodal Embeddings",
+    "path": "d/dm-v-embedding.html",
+    "date": "2026-12-31",
+    "description": "Stage 1 & 2 complete: root-cause diagnostics, LoRA cosine conflict (-0.038 vs +0.029), Noul vs Choice, and vit_lora breakthrough",
+    "tags": [
+      "research",
+      "embeddings"
+    ]
+  },
+  {
     "title": "Solve Perception \u2014 Molmo3-8B Biomedical VLM Research",
     "path": "d/solve-perception.html",
     "date": "2026-12-30",
     "description": "Wave 25 8/8 complete (0 active GPUs, 11+ all-time records, ready for executive audit & Wave 26)",
     "tags": [
       "research"
-    ]
-  },
-  {
-    "title": "Decision Models vs. Multimodal Embeddings",
-    "path": "d/dm-v-embedding.html",
-    "date": "2026-12-29",
-    "description": "Root-cause diagnostics (Retrieval vs. CLS-ZS vs. CLS-Disc), geometry metrics, and zero-shot Noul vs. Choice jump across biomedical benchmarks",
-    "tags": [
-      "research",
-      "embeddings"
     ]
   },
   {
