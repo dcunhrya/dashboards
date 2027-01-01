@@ -2,8 +2,8 @@
   {
     "title": "Decision Models vs. Multimodal Embeddings",
     "path": "d/dm-v-embedding.html",
-    "date": "2026-12-31",
-    "description": "Stages 1\u20133 Complete: 2B/4B/9B vit_lora scaling laws, 1B/1C MLLM embedding eval, LoRA cosine conflict, and Stage 4 roadmap",
+    "date": "2027-01-01",
+    "description": "Stages 0\u20134 Complete: Root causes, 2B/4B/9B scaling, order-invariant parallel branches (0% flip, beats BiomedCLIP & MedSigLIP), and calibration",
     "tags": [
       "research",
       "embeddings"
